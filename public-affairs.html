@@ -52,8 +52,9 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
+            <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden min-h-[240px]">
                 <img id="lightbox-img" src="" alt="Public Affairs Media Showcase" class="max-h-[75vh] w-auto object-contain">
+                <p id="lightbox-missing" class="hidden text-slate-400 text-sm p-6 text-center">Image file not found in folder. Check the file name and path.</p>
             </div>
             <div class="px-5 py-3 bg-chp-navy border-t border-chp-border flex justify-between items-center text-xs text-slate-400">
                 <span id="lightbox-caption">California Highway Patrol — Public Affairs Office</span>
@@ -175,7 +176,11 @@
             </div>
 
             <div class="rounded-2xl overflow-hidden border-2 border-chp-gold/45 bg-chp-card shadow-2xl cursor-pointer" onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Most Recent Channel Media', 'Discord Channel: 1431416920770482258 / 1431416922976682125')">
-                <img id="recent-channel-img" src="Screenshot_2026-07-18_001622.png" alt="Most Recent Image from CHP Discord Channel" class="w-full max-h-[560px] object-cover">
+                <img id="recent-channel-img" src="Screenshot_2026-07-18_001622.png" alt="Most Recent Image from CHP Discord Channel" onerror="handleImageFallback(this)" class="w-full max-h-[560px] object-cover">
+                <div class="img-fallback hidden w-full min-h-[240px] flex-col items-center justify-center p-6 text-center bg-chp-card">
+                    <span class="font-tactical text-xl font-bold text-chp-goldLight uppercase">Most Recent Channel Image</span>
+                    <span class="text-xs text-slate-400 mt-1">Screenshot_2026-07-18_001622.png</span>
+                </div>
                 <div class="p-4 sm:p-5 bg-chp-surface border-t border-chp-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
                     <span class="text-slate-200 font-semibold">Latest Channel Capture: <span class="text-chp-goldLight">Screenshot_2026-07-18_001622.png</span></span>
                     <span class="text-slate-400">Click image to expand</span>
@@ -191,7 +196,7 @@
                     More Department Media
                 </h2>
                 <p class="text-slate-400 text-sm mt-1">
-                    Additional division showcases, recruitment graphics, and patrol photography from the Public Affairs collection[cite: 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].
+                    All repository images from the Public Affairs collection.
                 </p>
             </div>
 
@@ -217,19 +222,36 @@
         const recentChannelImage = 'Screenshot_2026-07-18_001622.png';
 
         const paoMedia = [
-            { src: 'Screenshot_2026-07-18_001622.png', title: 'CHP Patrol SUV — Night Duty', caption: 'Safety, Service and Security — Field Cruiser' },
-            { src: 'Black_Beige_and_Red_Bold_Portfolio_Presentation_2.jpeg', title: 'CHP Panda Unit', caption: 'Safety, Service and Security — #JoinTheCHP1000' },
-            { src: 'Just_Keep.png', title: 'Safety, Service and Security Fleet Lineup', caption: 'California Highway Patrol cruisers and troopers' },
-            { src: '9.png', title: 'California Highway Patrol Official Seal', caption: 'CHP Emblem & Cruiser Showcase' },
-            { src: '25_2.png', title: 'Investigative Service Unit', caption: 'Become a Detective Today — CHP ISU' },
-            { src: '24_2.png', title: 'Be a Hero, Be CHP', caption: 'Join CHP at .gg/lachp' },
-            { src: 'image_4.png', title: 'CHP Strategic Response Tactical Unit', caption: 'Armored Tactical Vehicle & Operators' },
-            { src: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png', title: 'California Department of Fish and Wildlife', caption: 'Safety, Service and Security — Warden Patrol' },
-            { src: 'image (1)_2.png', title: 'CHP Drone Unit & Commercial Vehicle Enforcement', caption: 'Aerial Support & CVE Patrol' },
-            { src: 'image (2).png', title: 'California Highway Patrol — Apply Today!', caption: 'Department Recruitment Banner' }
+            { src: 'Screenshot_2026-07-18_001622.png', title: 'Channel Media — Screenshot_2026-07-18_001622.png', caption: 'California Highway Patrol — Public Affairs' },
+            { src: 'Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', title: 'CHP High Speed & Panda Unit', caption: 'Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg' },
+            { src: 'Just_Keep.png', title: 'CHP Fleet Lineup', caption: 'Just_Keep.png' },
+            { src: '9.png', title: 'CHP Seal & Cruiser', caption: '9.png' },
+            { src: 'CHP_.png', title: 'CHP Tactical & Patrol Showcase', caption: 'CHP_.png' },
+            { src: 'C.O.S._1.png', title: 'Commercial Operations Sector', caption: 'C.O.S._1.png' },
+            { src: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png', title: 'California Department of Fish and Wildlife', caption: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png' },
+            { src: 'Skarmbild_2026-07-28_134643.png', title: 'Investigative Services Unit', caption: 'Skarmbild_2026-07-28_134643.png' },
+            { src: '535897423_2534724415_1789605647588.png', title: 'MAIT / Field Capture', caption: '535897423_2534724415_1789605647588.png' },
+            { src: '535897423_2534724415_1789428728114.png', title: 'Field Capture', caption: '535897423_2534724415_1789428728114.png' },
+            { src: '10000141479_2534724415_1796839960533.png', title: 'Field Capture', caption: '10000141479_2534724415_1796839960533.png' },
+            { src: '4C985585-6F7E-4F63-AFB7-0A0A433811E7.png', title: 'Field Capture', caption: '4C985585-6F7E-4F63-AFB7-0A0A433811E7.png' },
+            { src: '4.png', title: 'Department Showcase — 4.png', caption: '4.png' },
+            { src: '11.png', title: 'Department Showcase — 11.png', caption: '11.png' },
+            { src: '18.png', title: 'Department Showcase — 18.png', caption: '18.png' },
+            { src: '24.png', title: 'Department Showcase — 24.png', caption: '24.png' },
+            { src: '25.png', title: 'Department Showcase — 25.png', caption: '25.png' },
+            { src: 'image.png', title: 'California Highway Patrol — Apply Today', caption: 'image.png' }
         ];
 
         const chiefAvatarUrl = '';
+
+        function handleImageFallback(img) {
+            img.classList.add('hidden');
+            const fallback = img.parentElement && img.parentElement.querySelector('.img-fallback');
+            if (fallback) {
+                fallback.classList.remove('hidden');
+                fallback.classList.add('flex');
+            }
+        }
 
         function renderPaoGallery() {
             const recentImg = document.getElementById('recent-channel-img');
@@ -247,8 +269,12 @@
             const grid = document.getElementById('pao-gallery');
             grid.innerHTML = paoMedia.map(item => `
                 <button onclick="openLightbox('${item.src}', '${item.title.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition shadow-lg">
-                    <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-chp-navy/95 via-chp-navy/70 to-transparent">
+                    <img src="${item.src}" alt="${item.title}" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-chp-card">
+                        <span class="text-xs font-bold text-chp-goldLight">${item.title}</span>
+                        <span class="text-[11px] text-slate-400 mt-1">${item.src}</span>
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-chp-navy/95 via-chp-navy/70 to-transparent pointer-events-none">
                         <span class="block text-xs font-bold text-chp-goldLight truncate">${item.title}</span>
                         <span class="block text-[11px] text-slate-300 truncate">${item.src}</span>
                     </div>
@@ -257,7 +283,20 @@
         }
 
         function openLightbox(src, title, caption) {
-            document.getElementById('lightbox-img').src = src;
+            const img = document.getElementById('lightbox-img');
+            const missing = document.getElementById('lightbox-missing');
+            missing.classList.add('hidden');
+            img.classList.remove('hidden');
+            img.onload = () => {
+                missing.classList.add('hidden');
+                img.classList.remove('hidden');
+            };
+            img.onerror = () => {
+                img.classList.add('hidden');
+                missing.textContent = `Could not load "${src}". Make sure the file exists in your project folder.`;
+                missing.classList.remove('hidden');
+            };
+            img.src = src;
             document.getElementById('lightbox-title').textContent = title;
             document.getElementById('lightbox-caption').textContent = caption;
             document.getElementById('lightbox-modal').classList.remove('hidden');
