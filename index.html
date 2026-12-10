@@ -90,18 +90,22 @@
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-1">
+                <nav class="hidden xl:flex items-center gap-1">
                     <a href="#command" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Executive Board</a>
                     <a href="#chain" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Chain of Command</a>
                     <a href="#divisions" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Divisions</a>
                     <a href="#codes" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">10 &amp; 11 Codes</a>
+                    <a href="#events" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Upcoming Events</a>
                     <a href="#policy" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Use of Force</a>
-                    <a href="#gallery" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Media</a>
                 </nav>
 
                 <!-- Desktop & Mobile Right Actions -->
-                <div class="flex items-center gap-2.5">
-                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
+                <div class="flex items-center gap-2">
+                    <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                        <span>Public Affairs Office</span>
+                    </a>
+                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
                         <i data-lucide="message-square" class="w-4 h-4 text-chp-gold"></i>
                         <span>CHP Discord</span>
                     </a>
@@ -109,23 +113,23 @@
                         <span>Apply Now</span>
                         <i data-lucide="external-link" class="w-4 h-4"></i>
                     </a>
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-chp-card border border-chp-border text-slate-200 hover:text-chp-gold transition" aria-label="Toggle Menu">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-chp-card border border-chp-border text-slate-200 hover:text-chp-gold transition" aria-label="Toggle Menu">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Mobile Dropdown Menu -->
-            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-chp-border/70">
+            <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-chp-border/70">
                 <div class="grid grid-cols-2 gap-2">
                     <a href="#command" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Executive Board</a>
                     <a href="#chain" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Chain of Command</a>
                     <a href="#divisions" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Divisions</a>
                     <a href="#codes" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">10 &amp; 11 Codes</a>
+                    <a href="#events" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Upcoming Events</a>
                     <a href="#policy" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Use of Force</a>
-                    <a href="#gallery" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Media Showcase</a>
+                    <a href="public-affairs.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Public Affairs Office</a>
                     <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-chp-goldLight border border-chp-border/50">CHP Discord</a>
-                    <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-blue-300 border border-chp-border/50">Main Server</a>
                 </div>
             </div>
         </div>
@@ -191,8 +195,8 @@
 
                 <!-- Right Column: Featured Patrol Visual -->
                 <div class="lg:col-span-6">
-                    <div class="relative rounded-2xl overflow-hidden border-2 border-chp-gold/40 bg-chp-surface shadow-2xl group cursor-pointer" onclick="openLightbox('image.png', 'California Highway Patrol — Patrol Operations', 'Official ER:LC CHP Fleet & Personnel')">
-                        <img src="image.png" alt="California Highway Patrol Apply Today" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-chp-gold/40 bg-chp-surface shadow-2xl group cursor-pointer" onclick="openLightbox('image (2).png', 'California Highway Patrol — Apply Today', 'Official ER:LC CHP Fleet & Personnel')">
+                        <img src="image (2).png" alt="California Highway Patrol Apply Today" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-chp-navy/90 via-transparent to-transparent flex items-end justify-between p-5">
                             <div>
                                 <span class="px-2.5 py-1 rounded-md bg-chp-gold text-chp-navy text-xs font-extrabold uppercase tracking-wider">Official Fleet</span>
@@ -209,11 +213,11 @@
                         <button onclick="openLightbox('9.png', 'California Highway Patrol — Official Seal & Cruiser', 'Department Showcase')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
                             <img src="9.png" alt="CHP Seal" class="w-full h-full object-cover">
                         </button>
-                        <button onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', 'CHP High Speed & Panda Unit', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg" alt="CHP Panda Unit" class="w-full h-full object-cover">
+                        <button onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation_2.jpeg', 'CHP High Speed & Panda Unit', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
+                            <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation_2.jpeg" alt="CHP Panda Unit" class="w-full h-full object-cover">
                         </button>
-                        <button onclick="openLightbox('11.png', 'CHP SWAT Tactical Entry', 'Slow is smooth, smooth is fast')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="11.png" alt="CHP SWAT" class="w-full h-full object-cover">
+                        <button onclick="openLightbox('image_4.png', 'CHP SWAT Tactical Unit', 'Strategic Response Vehicle & Operators')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
+                            <img src="image_4.png" alt="CHP SWAT" class="w-full h-full object-cover">
                         </button>
                         <button onclick="openLightbox('Just_Keep.png', 'CHP Fleet Lineup', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
                             <img src="Just_Keep.png" alt="CHP Fleet Lineup" class="w-full h-full object-cover">
@@ -297,8 +301,9 @@
                         <div>
                             <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-001</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-chp-gold/20 border border-chp-gold flex items-center justify-center text-chp-goldLight shrink-0">
+                                <div class="relative w-14 h-14 rounded-2xl bg-chp-gold/20 border border-chp-gold flex items-center justify-center text-chp-goldLight shrink-0 overflow-hidden">
                                     <i data-lucide="star" class="w-7 h-7 fill-chp-gold/40"></i>
+                                    <img data-discord-id="902016995820716042" src="" alt="1577HP Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-chp-gold">Commissioner</span>
@@ -320,8 +325,9 @@
                         <div>
                             <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-002</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0">
+                                <div class="relative w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0 overflow-hidden">
                                     <i data-lucide="shield" class="w-7 h-7"></i>
+                                    <img data-discord-id="539152876761776149" src="" alt="nummnutsfr Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-chp-goldLight">Deputy Commissioner</span>
@@ -343,8 +349,9 @@
                         <div>
                             <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-003</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0">
+                                <div class="relative w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0 overflow-hidden">
                                     <i data-lucide="shield" class="w-7 h-7"></i>
+                                    <img data-discord-id="1502410633352839168" src="" alt="texanboy203 Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-chp-goldLight">Assistant Commissioner</span>
@@ -381,8 +388,9 @@
                         <div>
                             <div class="absolute top-0 right-0 px-3 py-1 bg-blue-600 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-006</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/50 flex items-center justify-center text-blue-300 shrink-0">
+                                <div class="relative w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/50 flex items-center justify-center text-blue-300 shrink-0 overflow-hidden">
                                     <i data-lucide="chevrons-up" class="w-7 h-7"></i>
+                                    <img data-discord-id="1463650953377874046" src="" alt="SimplyDazed Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Chief</span>
@@ -404,8 +412,9 @@
                         <div>
                             <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-004</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0">
+                                <div class="relative w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0 overflow-hidden">
                                     <i data-lucide="chevron-up" class="w-7 h-7"></i>
+                                    <img data-discord-id="1445529638062391387" src="" alt="helooopppo Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Assistant Chief</span>
@@ -427,8 +436,9 @@
                         <div>
                             <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-005</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0">
+                                <div class="relative w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0 overflow-hidden">
                                     <i data-lucide="chevron-up" class="w-7 h-7"></i>
+                                    <img data-discord-id="788882753742962759" src="" alt="Arthur Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div>
                                     <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Assistant Chief</span>
@@ -522,10 +532,33 @@
         </div>
     </section>
 
+    <!-- UPCOMING EVENTS SECTION -->
+    <section id="events" class="py-16 lg:py-20 border-b border-chp-border">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Department Schedule</span>
+                <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
+                    Upcoming Events
+                </h2>
+            </div>
+
+            <div class="rounded-2xl bg-chp-card border border-chp-border p-8 sm:p-10 text-center shadow-lg space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-chp-surface border border-chp-gold/30 text-chp-goldLight flex items-center justify-center mx-auto">
+                    <i data-lucide="calendar-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">
+                    No Current Events Happening
+                </h3>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
+                    There are no current events happening at this time. Check back later or join the CHP Discord server for future announcements.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- CHP USE OF FORCE POLICY SECTION -->
     <section id="policy" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <!-- Section Header -->
             <div class="text-center max-w-3xl mx-auto">
                 <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Safety, Service, and Security</span>
                 <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
@@ -536,13 +569,11 @@
                 </p>
             </div>
 
-            <!-- Introduction Card -->
             <div class="rounded-2xl bg-chp-card border border-chp-gold/40 p-6 sm:p-8 shadow-xl space-y-6">
                 <blockquote class="border-l-4 border-chp-gold pl-4 sm:pl-5 text-slate-200 text-sm sm:text-base leading-relaxed">
                     <strong class="text-chp-goldLight">What is Use of Force?</strong> Use of force is a highly important policy used across departments across the United States. This explains how Troopers are supposed to escalate with different stages and how to properly handle situations. However, California is unique and has something called reasonable versus necessary. What does this change you may ask? This means that California has a strict policy where deadly force is authorized to defend a human life whether your own or another rather than reasonable. Troopers are required to attempt de-escalation methods unless the threat is imminent.
                 </blockquote>
 
-                <!-- Escalation Continuum Ladder -->
                 <div class="space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-chp-goldLight">Escalation Stages (Top to Bottom):</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -568,7 +599,6 @@
                     </p>
                 </div>
 
-                <!-- Separate Field Rules & Directives -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-chp-border/80">
                     <div class="p-4 rounded-xl bg-red-950/25 border border-red-500/35 text-xs sm:text-sm text-slate-200 leading-relaxed">
                         <strong class="text-red-300 block uppercase text-xs tracking-wider mb-1">Last Resort Directive</strong>
@@ -589,130 +619,73 @@
                 </div>
             </div>
 
-            <!-- Stages A, B, C, D Split into Separate Cards -->
+            <!-- Stages A–D -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- A. Use of Physical Force -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg flex flex-col justify-between space-y-5 transition">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">A. Use of Physical Force</h3>
-                            <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 1</span>
-                        </div>
-                        <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
-                            Physical Force is the act of using your body to restrain someone, and the amount of physical force may vary depending on situation to situation, but the amount should <strong>ALWAYS</strong> be reasonable. Physical Force shall only be authorized if the following scenarios occur:
-                        </blockquote>
-                        <ul class="space-y-2 text-sm text-slate-200">
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Suspect is Attempting or is Resisting Arrest</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Refusing to Cooperate</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Attempting/intending to physically injure a Civilian or Officer</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Restraining a Suspect</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Use of Pepper Spray</span>
-                            </li>
-                        </ul>
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">A. Use of Physical Force</h3>
+                        <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 1</span>
                     </div>
+                    <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        Physical Force is the act of using your body to restrain someone, and the amount of physical force may vary depending on situation to situation, but the amount should <strong>ALWAYS</strong> be reasonable. Physical Force shall only be authorized if the following scenarios occur:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Suspect is Attempting or is Resisting Arrest</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Refusing to Cooperate</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Attempting/intending to physically injure a Civilian or Officer</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Restraining a Suspect</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Use of Pepper Spray</span></li>
+                    </ul>
                 </div>
 
-                <!-- B. Use of Pepper Spray -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg flex flex-col justify-between space-y-5 transition">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">B. Use of Pepper Spray</h3>
-                            <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 2</span>
-                        </div>
-                        <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
-                            Pepper Spray is a non-lethal weapon causing a burning sensation inside of someone's eyes once sprayed, causing them temporary blindness or a burning feeling. This should be used before a taser and if one of the following happens:
-                        </blockquote>
-                        <ul class="space-y-2 text-sm text-slate-200">
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Suspect is attempting to Flee</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Suspect is extremely hostile towards you and another civilian</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i>
-                                <span>Poses a threat to you, another Officer, or a Civilian</span>
-                            </li>
-                        </ul>
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">B. Use of Pepper Spray</h3>
+                        <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 2</span>
                     </div>
+                    <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        Pepper Spray is a non-lethal weapon causing a burning sensation inside of someone's eyes once sprayed, causing them temporary blindness or a burning feeling. This should be used before a taser and if one of the following happens:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Suspect is attempting to Flee</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Suspect is extremely hostile towards you and another civilian</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Poses a threat to you, another Officer, or a Civilian</span></li>
+                    </ul>
                 </div>
 
-                <!-- C. Deployment of a Taser -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg flex flex-col justify-between space-y-5 transition">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">C. Deployment of a Taser</h3>
-                            <span class="px-2.5 py-1 rounded-md bg-blue-500/15 border border-blue-400/35 text-blue-300 text-xs font-bold uppercase">Stage 3</span>
-                        </div>
-                        <blockquote class="border-l-2 border-blue-400 pl-3.5 text-sm text-slate-300 leading-relaxed">
-                            A taser is a non-lethal weapon used to end foot pursuits and restrain suspects from assaulting another person. This is a high-voltage weapon causing paralysis for a short amount of time. This should <strong>NOT</strong> be a first resort to any situation unless necessary and should only be used <strong>IF</strong>:
-                        </blockquote>
-                        <ul class="space-y-2 text-sm text-slate-200">
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                                <span>Suspect is actively fleeing by foot</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                                <span>Suspect is in possession of a Melee with intent to use it against you or others to cause great bodily harm or death</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                                <span>Suspect has intent to assault you, another Officer, or a Civilian</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                                <span>Suspect is failing to comply, however this should be rarely used at this high of a stage</span>
-                            </li>
-                        </ul>
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">C. Deployment of a Taser</h3>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/15 border border-blue-400/35 text-blue-300 text-xs font-bold uppercase">Stage 3</span>
                     </div>
+                    <blockquote class="border-l-2 border-blue-400 pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        A taser is a non-lethal weapon used to end foot pursuits and restrain suspects from assaulting another person. This is a high-voltage weapon causing paralysis for a short amount of time. This should <strong>NOT</strong> be a first resort to any situation unless necessary and should only be used <strong>IF</strong>:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect is actively fleeing by foot</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect is in possession of a Melee with intent to use it against you or others to cause great bodily harm or death</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect has intent to assault you, another Officer, or a Civilian</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect is failing to comply, however this should be rarely used at this high of a stage</span></li>
+                    </ul>
                 </div>
 
-                <!-- D. Deadly Force / Discharge of a Firearm -->
-                <div class="rounded-2xl bg-chp-card border border-red-500/45 p-6 shadow-lg flex flex-col justify-between space-y-5 transition">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">D. Deadly Force / Discharge of a Firearm</h3>
-                            <span class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase">Stage 4 • Final Resort</span>
-                        </div>
-                        <blockquote class="border-l-2 border-red-400 pl-3.5 text-sm text-slate-300 leading-relaxed">
-                            Deadly force is the discharge and firing of a gun. <strong>This is the LAST and FINAL resort option.</strong> This is only used if the steps before are way past and the suspect poses an immediate danger in which another LEO or Civilian can be killed or the aggression/intent to do so. Please remember: you must at least attempt de-escalation methods before firing unless you are not given the option to. This should be used if:
-                        </blockquote>
-                        <ul class="space-y-2 text-sm text-slate-200">
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
-                                <span>Suspect is posing an immediate danger or threat to you or someone else that may cause great bodily harm or death</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
-                                <span>Suspect has intent to use deadly force</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i>
-                                <span>Suspect is attempting to flee after committing a major felony and poses an immediate danger to the public upon escape or to you (Tennessee v. Garner)</span>
-                            </li>
-                        </ul>
+                <div class="rounded-2xl bg-chp-card border border-red-500/45 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">D. Deadly Force / Discharge of a Firearm</h3>
+                        <span class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase">Stage 4 • Final Resort</span>
                     </div>
+                    <blockquote class="border-l-2 border-red-400 pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        Deadly force is the discharge and firing of a gun. <strong>This is the LAST and FINAL resort option.</strong> This is only used if the steps before are way past and the suspect poses an immediate danger in which another LEO or Civilian can be killed or the aggression/intent to do so. Please remember: you must at least attempt de-escalation methods before firing unless you are not given the option to. This should be used if:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i><span>Suspect is posing an immediate danger or threat to you or someone else that may cause great bodily harm or death</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i><span>Suspect has intent to use deadly force</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i><span>Suspect is attempting to flee after committing a major felony and poses an immediate danger to the public upon escape or to you (Tennessee v. Garner)</span></li>
+                    </ul>
                 </div>
             </div>
 
-            <!-- E. What is Tennessee v. Garner? (Separate Card & Split Points) -->
+            <!-- E. What is Tennessee v. Garner? -->
             <div class="rounded-2xl bg-gradient-to-br from-chp-card via-chp-surface to-chp-card border-2 border-chp-gold/45 p-6 sm:p-8 shadow-2xl space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <h3 class="font-tactical text-2xl sm:text-3xl font-bold text-chp-goldLight uppercase tracking-wide">
@@ -762,32 +735,38 @@
     <!-- MEDIA GALLERY SECTION -->
     <section id="gallery" class="py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Field Captures</span>
-                <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                    Department Media Showcase
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base mt-2">
-                    Click any screenshot to inspect it in full view.
-                </p>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Field Captures</span>
+                    <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
+                        Department Media Showcase
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Click any screenshot to inspect it in full view, or open the Public Affairs Office for more media.
+                    </p>
+                </div>
+                <a href="public-affairs.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 border border-blue-400/40 text-sm font-semibold transition self-start sm:self-auto">
+                    <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                    <span>Visit Public Affairs Office</span>
+                </a>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <button onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Department Recruitment Banner')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
-                    <img src="image.png" alt="image.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image.png</span>
+                <button onclick="openLightbox('image (2).png', 'California Highway Patrol — Apply Today', 'Department Recruitment Banner')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="image (2).png" alt="image (2).png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image (2).png</span>
                 </button>
                 <button onclick="openLightbox('Just_Keep.png', 'Safety, Service and Security Lineup', 'CHP Cruisers & Troopers')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
                     <img src="Just_Keep.png" alt="Just_Keep.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">Just_Keep.png</span>
                 </button>
-                <button onclick="openLightbox('CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png', 'California Department of Fish and Wildlife', 'Wildlife & Natural Resource Enforcement')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
-                    <img src="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png" alt="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png</span>
+                <button onclick="openLightbox('CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png', 'California Department of Fish and Wildlife', 'Wildlife & Natural Resource Enforcement')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png" alt="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png</span>
                 </button>
-                <button onclick="openLightbox('10000141479_2534724415_1796839960533.png', 'Highway Patrol K-9 & Cruisers', 'Field Patrol & Unit Showcase')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
-                    <img src="10000141479_2534724415_1796839960533.png" alt="10000141479_2534724415_1796839960533.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">10000141479_2534724415_1796839960533.png</span>
+                <button onclick="openLightbox('image (1)_2.png', 'Highway Patrol Drone Unit', 'Field Patrol & Unit Showcase')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="image (1)_2.png" alt="image (1)_2.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image (1)_2.png</span>
                 </button>
             </div>
         </div>
@@ -830,43 +809,43 @@
             {
                 name: 'Commercial Operations Sector',
                 tag: 'C.O.S.',
-                img: 'C.O.S._1.png',
+                img: 'Screenshot_2026-07-18_001622.png',
                 desc: 'Manages commercial corridors, traffic control operations, and specialized sector logistics.'
             },
             {
                 name: 'High Speed Unit',
                 tag: 'HSU',
-                img: 'image_2.png',
+                img: 'image_3.png',
                 desc: 'High-performance pursuit and highway speed enforcement interceptors.'
             },
             {
                 name: 'SWAT',
                 tag: 'Tactical',
-                img: '11.png',
+                img: 'image_4.png',
                 desc: 'Special Weapons and Tactics unit for high-risk warrants, active threats, and tactical entry.'
             },
             {
                 name: 'Investigative Services Unit',
                 tag: 'ISU',
-                img: '9.png',
+                img: 'Skarmbild_2026-07-28_134643.png',
                 desc: 'Conducts criminal investigations, case follow-ups, and intelligence gathering.'
             },
             {
                 name: 'Multidisciplinary Accident Investigation Team',
                 tag: 'MAIT',
-                img: '10000141479_2534724415_1796839960533.png',
+                img: '10000141479_2534724415_1796839960533_2.png',
                 desc: 'Investigates severe, complex, and fatal collisions across highway jurisdictions.'
             },
             {
                 name: 'California Department of Fish and Wildlife',
                 tag: 'CDFW',
-                img: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png',
+                img: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png',
                 desc: 'Protects natural resources, wildlife, and outdoor enforcement areas alongside patrol units.'
             },
             {
                 name: 'Commercial Vehicle Enforcement',
                 tag: 'CVE',
-                img: 'Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg',
+                img: 'image (1)_2.png',
                 desc: 'Enforces commercial weight, safety, and regulatory compliance across roadways.'
             }
         ];
@@ -927,8 +906,29 @@
             { code: '11-99', meaning: 'Officer requires help, emergency.', urgent: true }
         ];
 
+        // Add direct Discord CDN avatar URLs or local avatar files (e.g., 'avatars/902016995820716042.png')
+        const discordAvatars = {
+            '902016995820716042': '',
+            '539152876761776149': '',
+            '1502410633352839168': '',
+            '1463650953377874046': '',
+            '1445529638062391387': '',
+            '788882753742962759': ''
+        };
+
         let chainDescending = true;
         let currentCodeFilter = 'all';
+
+        function initDiscordAvatars() {
+            document.querySelectorAll('.discord-avatar').forEach(img => {
+                const userId = img.dataset.discordId;
+                const url = discordAvatars[userId];
+                if (!url) return;
+                img.onload = () => img.classList.remove('hidden');
+                img.onerror = () => img.classList.add('hidden');
+                img.src = url;
+            });
+        }
 
         function toggleMobileMenu() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
@@ -1047,6 +1047,7 @@
         renderChainOfCommand();
         renderDivisions();
         renderCodes();
+        initDiscordAvatars();
         lucide.createIcons();
     </script>
 </body>
