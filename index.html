@@ -55,8 +55,9 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
+            <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden min-h-[240px]">
                 <img id="lightbox-img" src="" alt="CHP Department Showcase" class="max-h-[75vh] w-auto object-contain">
+                <p id="lightbox-missing" class="hidden text-slate-400 text-sm p-6 text-center">Image file not found in folder. Check the file name and path.</p>
             </div>
             <div class="px-5 py-3 bg-chp-navy border-t border-chp-border flex justify-between items-center text-xs text-slate-400">
                 <span id="lightbox-caption">California Highway Patrol — Safety, Service, and Security</span>
@@ -195,9 +196,13 @@
 
                 <!-- Right Column: Featured Patrol Visual -->
                 <div class="lg:col-span-6">
-                    <div class="relative rounded-2xl overflow-hidden border-2 border-chp-gold/40 bg-chp-surface shadow-2xl group cursor-pointer" onclick="openLightbox('image (2).png', 'California Highway Patrol — Apply Today', 'Official ER:LC CHP Fleet & Personnel')">
-                        <img src="image (2).png" alt="California Highway Patrol Apply Today" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-chp-navy/90 via-transparent to-transparent flex items-end justify-between p-5">
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-chp-gold/40 bg-chp-surface shadow-2xl group cursor-pointer aspect-video" onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Official ER:LC CHP Fleet & Personnel')">
+                        <img src="image.png" alt="California Highway Patrol Apply Today" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500">
+                        <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-chp-card">
+                            <span class="font-tactical text-xl font-bold text-chp-goldLight uppercase">California Highway Patrol</span>
+                            <span class="text-xs text-slate-400 mt-1">image.png</span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-chp-navy/90 via-transparent to-transparent flex items-end justify-between p-5 pointer-events-none">
                             <div>
                                 <span class="px-2.5 py-1 rounded-md bg-chp-gold text-chp-navy text-xs font-extrabold uppercase tracking-wider">Official Fleet</span>
                                 <p class="text-white font-semibold text-sm mt-1.5">Statewide Highway Enforcement &amp; Tactical Response</p>
@@ -210,17 +215,21 @@
 
                     <!-- Mini Preview Strip of Department Photos -->
                     <div class="grid grid-cols-4 gap-2.5 mt-3">
-                        <button onclick="openLightbox('9.png', 'California Highway Patrol — Official Seal & Cruiser', 'Department Showcase')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="9.png" alt="CHP Seal" class="w-full h-full object-cover">
+                        <button onclick="openLightbox('9.png', 'California Highway Patrol — Official Seal & Cruiser', 'Department Showcase')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                            <img src="9.png" alt="CHP Seal" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
+                            <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">9.png</span>
                         </button>
-                        <button onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation_2.jpeg', 'CHP High Speed & Panda Unit', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation_2.jpeg" alt="CHP Panda Unit" class="w-full h-full object-cover">
+                        <button onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', 'CHP High Speed & Panda Unit', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                            <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg" alt="CHP Panda Unit" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
+                            <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">Panda Unit</span>
                         </button>
-                        <button onclick="openLightbox('image_4.png', 'CHP SWAT Tactical Unit', 'Strategic Response Vehicle & Operators')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="image_4.png" alt="CHP SWAT" class="w-full h-full object-cover">
+                        <button onclick="openLightbox('CHP_.png', 'CHP Patrol & Tactical Showcase', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                            <img src="CHP_.png" alt="CHP Showcase" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
+                            <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">CHP_.png</span>
                         </button>
-                        <button onclick="openLightbox('Just_Keep.png', 'CHP Fleet Lineup', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="Just_Keep.png" alt="CHP Fleet Lineup" class="w-full h-full object-cover">
+                        <button onclick="openLightbox('Just_Keep.png', 'CHP Fleet Lineup', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                            <img src="Just_Keep.png" alt="CHP Fleet Lineup" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
+                            <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">Just_Keep.png</span>
                         </button>
                     </div>
                 </div>
@@ -752,21 +761,25 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <button onclick="openLightbox('image (2).png', 'California Highway Patrol — Apply Today', 'Department Recruitment Banner')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
-                    <img src="image (2).png" alt="image (2).png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image (2).png</span>
+                <button onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Department Recruitment Banner')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="image.png" alt="image.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">image.png</span>
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image.png</span>
                 </button>
                 <button onclick="openLightbox('Just_Keep.png', 'Safety, Service and Security Lineup', 'CHP Cruisers & Troopers')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
-                    <img src="Just_Keep.png" alt="Just_Keep.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="Just_Keep.png" alt="Just_Keep.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">Just_Keep.png</span>
                     <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">Just_Keep.png</span>
                 </button>
-                <button onclick="openLightbox('CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png', 'California Department of Fish and Wildlife', 'Wildlife & Natural Resource Enforcement')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
-                    <img src="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png" alt="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png</span>
+                <button onclick="openLightbox('CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png', 'California Department of Fish and Wildlife', 'Wildlife & Natural Resource Enforcement')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png" alt="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">CDFW</span>
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">CDFW</span>
                 </button>
-                <button onclick="openLightbox('image (1)_2.png', 'Highway Patrol Drone Unit', 'Field Patrol & Unit Showcase')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
-                    <img src="image (1)_2.png" alt="image (1)_2.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image (1)_2.png</span>
+                <button onclick="openLightbox('CHP_.png', 'Highway Patrol Showcase', 'Field Patrol & Unit Showcase')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="CHP_.png" alt="CHP_.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">CHP_.png</span>
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">CHP_.png</span>
                 </button>
             </div>
         </div>
@@ -809,19 +822,19 @@
             {
                 name: 'Commercial Operations Sector',
                 tag: 'C.O.S.',
-                img: 'Screenshot_2026-07-18_001622.png',
+                img: 'C.O.S._1.png',
                 desc: 'Manages commercial corridors, traffic control operations, and specialized sector logistics.'
             },
             {
                 name: 'High Speed Unit',
                 tag: 'HSU',
-                img: 'image_3.png',
+                img: 'Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg',
                 desc: 'High-performance pursuit and highway speed enforcement interceptors.'
             },
             {
                 name: 'SWAT',
                 tag: 'Tactical',
-                img: 'image_4.png',
+                img: 'CHP_.png',
                 desc: 'Special Weapons and Tactics unit for high-risk warrants, active threats, and tactical entry.'
             },
             {
@@ -833,19 +846,19 @@
             {
                 name: 'Multidisciplinary Accident Investigation Team',
                 tag: 'MAIT',
-                img: '10000141479_2534724415_1796839960533_2.png',
+                img: '535897423_2534724415_1789605647588.png',
                 desc: 'Investigates severe, complex, and fatal collisions across highway jurisdictions.'
             },
             {
                 name: 'California Department of Fish and Wildlife',
                 tag: 'CDFW',
-                img: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png',
+                img: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png',
                 desc: 'Protects natural resources, wildlife, and outdoor enforcement areas alongside patrol units.'
             },
             {
                 name: 'Commercial Vehicle Enforcement',
                 tag: 'CVE',
-                img: 'image (1)_2.png',
+                img: 'Screenshot_2026-07-18_001622.png',
                 desc: 'Enforces commercial weight, safety, and regulatory compliance across roadways.'
             }
         ];
@@ -906,7 +919,6 @@
             { code: '11-99', meaning: 'Officer requires help, emergency.', urgent: true }
         ];
 
-        // Add direct Discord CDN avatar URLs or local avatar files (e.g., 'avatars/902016995820716042.png')
         const discordAvatars = {
             '902016995820716042': '',
             '539152876761776149': '',
@@ -918,6 +930,15 @@
 
         let chainDescending = true;
         let currentCodeFilter = 'all';
+
+        function handleImageFallback(img) {
+            img.classList.add('hidden');
+            const fallback = img.parentElement && img.parentElement.querySelector('.img-fallback');
+            if (fallback) {
+                fallback.classList.remove('hidden');
+                fallback.classList.add('flex');
+            }
+        }
 
         function initDiscordAvatars() {
             document.querySelectorAll('.discord-avatar').forEach(img => {
@@ -967,8 +988,12 @@
             grid.innerHTML = divisions.map(div => `
                 <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition">
                     <div class="aspect-video bg-chp-surface overflow-hidden cursor-pointer relative" onclick="openLightbox('${div.img}', '${div.name}', '${div.desc}')">
-                        <img src="${div.img}" alt="${div.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/85 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase">${div.tag}</span>
+                        <img src="${div.img}" alt="${div.name}" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-chp-surface">
+                            <span class="font-tactical text-lg font-bold text-chp-goldLight uppercase">${div.name}</span>
+                            <span class="text-xs text-slate-400 mt-1">${div.img}</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/85 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase pointer-events-none">${div.tag}</span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
@@ -1015,7 +1040,20 @@
         }
 
         function openLightbox(src, title, caption) {
-            document.getElementById('lightbox-img').src = src;
+            const img = document.getElementById('lightbox-img');
+            const missing = document.getElementById('lightbox-missing');
+            missing.classList.add('hidden');
+            img.classList.remove('hidden');
+            img.onload = () => {
+                missing.classList.add('hidden');
+                img.classList.remove('hidden');
+            };
+            img.onerror = () => {
+                img.classList.add('hidden');
+                missing.textContent = `Could not load "${src}". Make sure the file exists in your project folder.`;
+                missing.classList.remove('hidden');
+            };
+            img.src = src;
             document.getElementById('lightbox-title').textContent = title;
             document.getElementById('lightbox-caption').textContent = caption;
             document.getElementById('lightbox-modal').classList.remove('hidden');
