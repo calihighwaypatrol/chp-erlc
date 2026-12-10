@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copyright Notice | California Highway Patrol</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani for tactical headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        chp: {
+                            navy: '#060D1A',
+                            surface: '#0C1629',
+                            card: '#111E36',
+                            border: '#1E3154',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D060',
+                            goldDark: '#A6851E',
+                            blue: '#1E40AF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
+                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                        </span>
+                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
+                            Copyright Notice
+                        </span>
+                    </div>
+                </a>
+
+                <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-chp-gold"></i>
+                    <span>Back to Main Site</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Copyright Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8">
+        <div class="space-y-2">
+            <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Intellectual Property &amp; Attribution</span>
+            <h1 class="font-tactical text-3xl sm:text-5xl font-bold text-white uppercase tracking-wide">
+                Copyright Notice
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base">
+                &copy; 2026 California Highway Patrol — California State Roleplay (ER:LC). All Rights Reserved.
+            </p>
+        </div>
+
+        <div class="space-y-6">
+            <!-- Ownership & Original Content -->
+            <section class="rounded-2xl bg-chp-card border border-chp-gold/40 p-6 sm:p-8 shadow-xl space-y-3">
+                <div class="flex items-center gap-2.5 text-chp-goldLight">
+                    <i data-lucide="copyright" class="w-5 h-5"></i>
+                    <h2 class="font-tactical text-2xl font-bold uppercase tracking-wide">1. Ownership of Website &amp; Departmental Materials</h2>
+                </div>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    All original website layout, custom graphics, departmental branding, formatting, rosters, division descriptions, and documentation created for the <strong class="text-white">California Highway Patrol</strong> division within <strong class="text-white">California State Roleplay</strong> are the exclusive property of the department and its leadership team.
+                </p>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    Unauthorized copying, redistribution, reproduction, or re-uploading of this website's code, media assets, or departmental documents without prior written permission from the Office of the Commissioners is strictly prohibited.
+                </p>
+            </section>
+
+            <!-- Non-Affiliation Disclaimer -->
+            <section class="rounded-2xl bg-chp-card border border-chp-border p-6 sm:p-8 shadow-lg space-y-3">
+                <div class="flex items-center gap-2.5 text-chp-goldLight">
+                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    <h2 class="font-tactical text-2xl font-bold uppercase tracking-wide">2. Real-World Agency Non-Affiliation</h2>
+                </div>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    This website is operated solely for fictional roleplay within <strong class="text-white">Emergency Response: Liberty County (ER:LC)</strong> on Roblox. It is not affiliated with, endorsed by, sponsored by, or connected to the real-world <strong class="text-white">California Highway Patrol</strong>, the <strong class="text-white">California Department of Fish and Wildlife</strong>, or any State of California government agency.
+                </p>
+            </section>
+
+            <!-- Third-Party Trademarks -->
+            <section class="rounded-2xl bg-chp-card border border-chp-border p-6 sm:p-8 shadow-lg space-y-3">
+                <div class="flex items-center gap-2.5 text-blue-300">
+                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                    <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">3. Third-Party Trademarks &amp; Platforms</h2>
+                </div>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    All third-party names, logos, and trademarks—including Roblox, Emergency Response: Liberty County (PRC), Discord, and Melonly—remain the registered trademarks and property of their respective owners.
+                </p>
+            </section>
+
+            <!-- Contact / Inquiries -->
+            <section class="rounded-2xl bg-chp-surface border border-chp-border p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h2 class="font-tactical text-xl font-bold text-white uppercase tracking-wide">Copyright Inquiries</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        For permission requests or copyright questions, contact the Office of the Commissioners via the official CHP Discord server.
+                    </p>
+                </div>
+                <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-chp-gold/15 hover:bg-chp-gold/25 text-chp-goldLight border border-chp-gold/40 text-sm font-semibold transition shrink-0">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span>CHP Discord</span>
+                </a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-chp-surface border-t border-chp-border py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                &copy; 2026 <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-chp-goldLight hover:underline">Main Portal</a>
+                <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CHP Discord</a>
+                <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Main Server</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
