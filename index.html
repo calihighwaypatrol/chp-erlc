@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -40,7 +40,7 @@
 </head>
 <body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
 
-    <!-- Toast Notification Container (Replaces alert) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Lightbox Modal for Gallery & Division Images -->
@@ -71,7 +71,6 @@
             <div class="flex items-center justify-between h-18 py-3">
                 <!-- Brand / Logo -->
                 <a href="#top" class="flex items-center gap-3 group">
-                    <!-- Custom 7-Point CHP Star SVG -->
                     <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
                         <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
                             <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
@@ -127,7 +126,6 @@
 
     <!-- HERO SECTION -->
     <section id="top" class="relative overflow-hidden border-b border-chp-gold/20">
-        <!-- Ambient Tactical Background Accents -->
         <div class="absolute inset-0 pointer-events-none">
             <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl"></div>
             <div class="absolute top-1/3 right-0 w-96 h-96 bg-chp-gold/10 rounded-full blur-3xl"></div>
@@ -153,7 +151,6 @@
                         Welcome to the official portal of the <strong class="text-white">California Highway Patrol</strong> for Emergency Response: Liberty County. Dedicated to professional highway enforcement, specialized tactical operations, and statewide public safety.
                     </p>
 
-                    <!-- Primary Action Buttons -->
                     <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
                         <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-base shadow-lg shadow-chp-gold/25 hover:brightness-110 transition">
                             <i data-lucide="file-check-2" class="w-5 h-5"></i>
@@ -165,7 +162,6 @@
                         </a>
                     </div>
 
-                    <!-- Quick Department Highlights -->
                     <div class="grid grid-cols-3 gap-3 pt-4 border-t border-chp-border/70">
                         <div class="bg-chp-surface/80 border border-chp-border rounded-xl p-3">
                             <div class="font-tactical text-2xl font-bold text-chp-goldLight">7</div>
@@ -185,7 +181,7 @@
                 <!-- Right Column: Featured Patrol Visual -->
                 <div class="lg:col-span-6">
                     <div class="relative rounded-2xl overflow-hidden border-2 border-chp-gold/40 bg-chp-surface shadow-2xl group cursor-pointer" onclick="openLightbox('image.png', 'California Highway Patrol — Patrol Operations', 'Official ER:LC CHP Fleet & Personnel')">
-                        <img src="image.png" onerror="this.onerror=null;this.src='https://placehold.co/900x520/0C1629/D4AF37?text=California+Highway+Patrol+-+Apply+Today!';" alt="California Highway Patrol Apply Today" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
+                        <img src="image.png" alt="California Highway Patrol Apply Today" class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-chp-navy/90 via-transparent to-transparent flex items-end justify-between p-5">
                             <div>
                                 <span class="px-2.5 py-1 rounded-md bg-chp-gold text-chp-navy text-xs font-extrabold uppercase tracking-wider">Official Fleet</span>
@@ -200,16 +196,16 @@
                     <!-- Mini Preview Strip of Department Photos -->
                     <div class="grid grid-cols-4 gap-2.5 mt-3">
                         <button onclick="openLightbox('9.png', 'California Highway Patrol — Official Seal & Cruiser', 'Department Showcase')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="9.png" onerror="this.onerror=null;this.src='https://placehold.co/300x170/111E36/D4AF37?text=CHP+Seal';" alt="CHP Seal" class="w-full h-full object-cover">
+                            <img src="9.png" alt="CHP Seal" class="w-full h-full object-cover">
                         </button>
                         <button onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', 'CHP High Speed & Panda Unit', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/300x170/111E36/D4AF37?text=High+Speed+Unit';" alt="CHP Panda Unit" class="w-full h-full object-cover">
+                            <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg" alt="CHP Panda Unit" class="w-full h-full object-cover">
                         </button>
                         <button onclick="openLightbox('11.png', 'CHP SWAT Tactical Entry', 'Slow is smooth, smooth is fast')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="11.png" onerror="this.onerror=null;this.src='https://placehold.co/300x170/111E36/D4AF37?text=CHP+SWAT';" alt="CHP SWAT" class="w-full h-full object-cover">
+                            <img src="11.png" alt="CHP SWAT" class="w-full h-full object-cover">
                         </button>
                         <button onclick="openLightbox('Just_Keep.png', 'CHP Fleet Lineup', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card">
-                            <img src="Just_Keep.png" onerror="this.onerror=null;this.src='https://placehold.co/300x170/111E36/D4AF37?text=CHP+Fleet';" alt="CHP Fleet Lineup" class="w-full h-full object-cover">
+                            <img src="Just_Keep.png" alt="CHP Fleet Lineup" class="w-full h-full object-cover">
                         </button>
                     </div>
                 </div>
@@ -254,7 +250,6 @@
     <!-- EXECUTIVE COMMAND SECTION: BOARD OF COMMISSIONERS & BOARD OF CHIEFS -->
     <section id="command" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Department Leadership</span>
                 <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
@@ -278,11 +273,8 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Commissioner -->
                     <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border-2 border-chp-gold/60 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all">
-                        <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">
-                            2M-001
-                        </div>
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-001</div>
                         <div class="flex items-center gap-4 mb-4">
                             <div class="w-14 h-14 rounded-2xl bg-chp-gold/20 border border-chp-gold flex items-center justify-center text-chp-goldLight shrink-0">
                                 <i data-lucide="star" class="w-7 h-7 fill-chp-gold/40"></i>
@@ -298,11 +290,8 @@
                         </div>
                     </div>
 
-                    <!-- Deputy Commissioner -->
                     <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border border-chp-gold/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all">
-                        <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">
-                            2M-002
-                        </div>
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-002</div>
                         <div class="flex items-center gap-4 mb-4">
                             <div class="w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0">
                                 <i data-lucide="shield" class="w-7 h-7"></i>
@@ -318,11 +307,8 @@
                         </div>
                     </div>
 
-                    <!-- Assistant Commissioner -->
                     <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border border-chp-gold/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all">
-                        <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">
-                            2M-003
-                        </div>
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-003</div>
                         <div class="flex items-center gap-4 mb-4">
                             <div class="w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0">
                                 <i data-lucide="shield" class="w-7 h-7"></i>
@@ -353,11 +339,8 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <!-- Chief -->
                     <div class="rounded-2xl bg-chp-card border border-blue-400/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all">
-                        <div class="absolute top-0 right-0 px-3 py-1 bg-blue-600 text-white font-tactical font-bold text-sm rounded-bl-xl">
-                            2M-006
-                        </div>
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-blue-600 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-006</div>
                         <div class="flex items-center gap-4 mb-4">
                             <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/50 flex items-center justify-center text-blue-300 shrink-0">
                                 <i data-lucide="chevrons-up" class="w-7 h-7"></i>
@@ -373,11 +356,8 @@
                         </div>
                     </div>
 
-                    <!-- Assistant Chief (helooopppo) -->
                     <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all">
-                        <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">
-                            2M-004
-                        </div>
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-004</div>
                         <div class="flex items-center gap-4 mb-4">
                             <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0">
                                 <i data-lucide="chevron-up" class="w-7 h-7"></i>
@@ -393,11 +373,8 @@
                         </div>
                     </div>
 
-                    <!-- Assistant Chief (Arthur) -->
                     <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all">
-                        <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">
-                            2M-005
-                        </div>
+                        <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-005</div>
                         <div class="flex items-center gap-4 mb-4">
                             <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0">
                                 <i data-lucide="chevron-up" class="w-7 h-7"></i>
@@ -426,567 +403,356 @@
                     <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                         Chain of Command
                     </h2>
-                    <p class="text-slate-400 text-sm mt-1">
-                        Official departmental hierarchy from entry-level Officer to Commissioner.
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Official departmental rank order from Commissioner down to Officer.
                     </p>
                 </div>
-
-                <!-- Order Toggle Button -->
-                <button id="coc-order-btn" onclick="toggleCocOrder()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-navy border border-chp-border hover:border-chp-gold/50 text-xs sm:text-sm font-semibold text-slate-200 transition self-start sm:self-auto">
-                    <i data-lucide="arrow-up-down" class="w-4 h-4 text-chp-gold"></i>
-                    <span id="coc-order-label">Order: Highest to Lowest</span>
+                <button onclick="toggleChainOrder()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-navy text-chp-goldLight border border-chp-border hover:border-chp-gold/50 text-sm font-semibold transition self-start sm:self-auto">
+                    <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
+                    <span id="chain-order-label">Order: Highest to Lowest</span>
                 </button>
             </div>
 
-            <!-- Dynamic Chain of Command Container -->
-            <div id="coc-list" class="space-y-3">
-                <!-- Populated cleanly via JS -->
-            </div>
+            <div id="chain-list" class="space-y-2.5"></div>
         </div>
     </section>
 
     <!-- DIVISIONS SECTION -->
     <section id="divisions" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Specialized Bureaus</span>
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Specialized Units</span>
                 <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                     Department Divisions
                 </h2>
                 <p class="text-slate-400 text-sm sm:text-base mt-2">
-                    Once accepted into the California Highway Patrol, troopers can pursue specialized certifications across our seven operational units.
+                    Specialized operational units supporting highway patrol, tactical response, investigations, and commercial enforcement.
                 </p>
             </div>
 
-            <!-- 7 Divisions Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- 1. Commercial Operations Sector (C.O.S.) -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition-all">
-                    <div class="relative aspect-video bg-chp-navy overflow-hidden cursor-pointer" onclick="openLightbox('C.O.S._1.png', 'Commercial Operations Sector (C.O.S.)', 'Work zone safety, highway corridor management & commercial operations')">
-                        <img src="C.O.S._1.png" onerror="this.onerror=null;this.src='https://placehold.co/640x360/0C1629/D4AF37?text=Commercial+Operations+Sector';" alt="Commercial Operations Sector" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/90 border border-chp-gold/40 text-chp-goldLight text-xs font-bold">C.O.S.</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide group-hover:text-chp-goldLight transition">
-                            Commercial Operations Sector
-                        </h3>
-                        <p class="text-slate-400 text-sm mt-2 leading-relaxed flex-1">
-                            Manages highway corridor traffic control, construction and emergency lane closures, and coordinated commercial transit safety across major state routes.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 2. High Speed Unit (HSU) -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition-all">
-                    <div class="relative aspect-video bg-chp-navy overflow-hidden cursor-pointer" onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', 'High Speed Unit (HSU)', 'High-speed pursuit interception & highway felony stops')">
-                        <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/640x360/0C1629/D4AF37?text=High+Speed+Unit';" alt="High Speed Unit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/90 border border-chp-gold/40 text-chp-goldLight text-xs font-bold">HSU</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide group-hover:text-chp-goldLight transition">
-                            High Speed Unit
-                        </h3>
-                        <p class="text-slate-400 text-sm mt-2 leading-relaxed flex-1">
-                            Equipped with high-performance pursuit interceptors to safely track, contain, and terminate reckless felony evaders and illegal street racing operations.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 3. SWAT -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition-all">
-                    <div class="relative aspect-video bg-chp-navy overflow-hidden cursor-pointer" onclick="openLightbox('image (2).png', 'SWAT — Special Weapons and Tactics', 'Armored tactical response & high-risk warrant execution')">
-                        <img src="image (2).png" onerror="this.onerror=null;this.src='https://placehold.co/640x360/0C1629/D4AF37?text=CHP+SWAT';" alt="CHP SWAT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-red-950/90 border border-red-500/50 text-red-200 text-xs font-bold">SWAT</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide group-hover:text-chp-goldLight transition">
-                            SWAT
-                        </h3>
-                        <p class="text-slate-400 text-sm mt-2 leading-relaxed flex-1">
-                            Special Weapons and Tactics deploys armored rescue vehicles and elite operators for barricaded suspects, hostage rescues, and high-risk tactical entries.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 4. Investigative Services Unit (ISU) -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition-all">
-                    <div class="relative aspect-video bg-chp-navy overflow-hidden cursor-pointer" onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Investigative Services Unit (ISU)', 'Covert surveillance, felony casework & auto theft task force')">
-                        <img src="Screenshot_2026-07-18_001622.png" onerror="this.onerror=null;this.src='https://placehold.co/640x360/0C1629/D4AF37?text=Investigative+Services+Unit';" alt="Investigative Services Unit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/90 border border-chp-gold/40 text-chp-goldLight text-xs font-bold">ISU</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide group-hover:text-chp-goldLight transition">
-                            Investigative Services Unit
-                        </h3>
-                        <p class="text-slate-400 text-sm mt-2 leading-relaxed flex-1">
-                            Conducts plainclothes surveillance, organized vehicle theft investigations, felony warrant tracking, and complex criminal intelligence gathering.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 5. Multidisciplinary Accident Investigation Team (MAIT) -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition-all">
-                    <div class="relative aspect-video bg-chp-navy overflow-hidden cursor-pointer" onclick="openLightbox('Just_Keep.png', 'Multidisciplinary Accident Investigation Team (MAIT)', 'Major collision reconstruction & forensic roadway analysis')">
-                        <img src="Just_Keep.png" onerror="this.onerror=null;this.src='https://placehold.co/640x360/0C1629/D4AF37?text=MAIT+Collision+Team';" alt="MAIT" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/90 border border-chp-gold/40 text-chp-goldLight text-xs font-bold">MAIT</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide group-hover:text-chp-goldLight transition">
-                            Multidisciplinary Accident Investigation Team
-                        </h3>
-                        <p class="text-slate-400 text-sm mt-2 leading-relaxed flex-1">
-                            Specializes in reconstructing major injury and fatal highway collisions (11-44 / 11-80), analyzing vehicle telemetry, and documenting crash scenes.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 6. California Department of Fish and Wildlife (CDFW) -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition-all">
-                    <div class="relative aspect-video bg-chp-navy overflow-hidden cursor-pointer" onclick="openLightbox('9.png', 'California Department of Fish and Wildlife (CDFW)', 'Rural patrol, parklands protection & off-highway enforcement')">
-                        <img src="9.png" onerror="this.onerror=null;this.src='https://placehold.co/640x360/0C1629/D4AF37?text=Fish+%26+Wildlife';" alt="California Department of Fish and Wildlife" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-xs font-bold">CDFW</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide group-hover:text-chp-goldLight transition">
-                            California Department of Fish and Wildlife
-                        </h3>
-                        <p class="text-slate-400 text-sm mt-2 leading-relaxed flex-1">
-                            Patrols rural state parks, waterways, and backcountry trails, enforcing environmental laws, hunting/fishing regulations, and search-and-rescue operations.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 7. Commercial Vehicle Enforcement (CVE) -->
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition-all md:col-span-2 lg:col-span-1">
-                    <div class="relative aspect-video bg-chp-navy overflow-hidden cursor-pointer" onclick="openLightbox('image (1).png', 'Commercial Vehicle Enforcement (CVE)', 'DOT inspections, weigh stations & heavy freight safety')">
-                        <img src="image (1).png" onerror="this.onerror=null;this.src='https://placehold.co/640x360/0C1629/D4AF37?text=Commercial+Vehicle+Enforcement';" alt="Commercial Vehicle Enforcement" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/90 border border-chp-gold/40 text-chp-goldLight text-xs font-bold">CVE</span>
-                    </div>
-                    <div class="p-6 flex-1 flex flex-col">
-                        <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide group-hover:text-chp-goldLight transition">
-                            Commercial Vehicle Enforcement
-                        </h3>
-                        <p class="text-slate-400 text-sm mt-2 leading-relaxed flex-1">
-                            Conducts commercial semi-truck inspections, cargo weight verification, hazmat compliance checks, and aerial drone support along freight corridors.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
+            <div id="divisions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
-    <!-- 10 & 11 RADIO CODES REFERENCE SECTION -->
+    <!-- 10 & 11 RADIO CODES SECTION -->
     <section id="codes" class="py-16 lg:py-20 bg-chp-surface border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                 <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Communications Manual</span>
+                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Radio Communications</span>
                     <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                        CHP 10 &amp; 11 Radio Codes
+                        10 &amp; 11 Radio Codes
                     </h2>
                     <p class="text-slate-400 text-sm sm:text-base mt-1">
-                        Official radio brevity codes for ER:LC patrols. Click any code card to copy it immediately.
+                        Click any code card to copy it. Emergency and confidential codes are highlighted for quick dispatch reference.
                     </p>
                 </div>
 
                 <!-- Search & Filter Controls -->
-                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-                    <!-- Search Input -->
-                    <div class="relative flex-1 sm:w-72">
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input id="code-search" type="text" oninput="filterCodes()" placeholder="Search code or meaning (e.g. 11-99, crash)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-chp-navy border border-chp-border focus:border-chp-gold focus:outline-none text-sm text-white placeholder-slate-500">
+                        <input id="code-search" type="text" oninput="renderCodes()" placeholder="Search code or meaning..." class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl bg-chp-card border border-chp-border focus:border-chp-gold focus:outline-none text-sm text-white placeholder-slate-400">
                     </div>
-
-                    <!-- Category Filter Pills -->
-                    <div class="inline-flex p-1 rounded-xl bg-chp-navy border border-chp-border self-start sm:self-auto">
-                        <button onclick="setCodeFilter('ALL')" id="filter-ALL" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-chp-gold text-chp-navy transition">
-                            All (54)
-                        </button>
-                        <button onclick="setCodeFilter('10')" id="filter-10" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-                            10-Codes (33)
-                        </button>
-                        <button onclick="setCodeFilter('11')" id="filter-11" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
-                            11-Codes (21)
-                        </button>
+                    <div class="inline-flex rounded-xl bg-chp-card p-1 border border-chp-border">
+                        <button data-filter="all" onclick="setCodeFilter('all')" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-chp-gold text-chp-navy transition">All (54)</button>
+                        <button data-filter="10" onclick="setCodeFilter('10')" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">10-Codes</button>
+                        <button data-filter="11" onclick="setCodeFilter('11')" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">11-Codes</button>
                     </div>
                 </div>
             </div>
 
-            <!-- Results Count Info -->
-            <div class="flex items-center justify-between text-xs text-slate-400 mb-4 px-1">
-                <span id="code-count-label">Showing all 54 radio codes</span>
-                <span class="hidden sm:inline-flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-red-500"></span> High-Priority / Emergency Codes Highlighted
-                </span>
+            <div id="codes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            <p id="codes-empty" class="hidden text-center text-slate-400 py-10 text-sm">No matching radio codes found.</p>
+        </div>
+    </section>
+
+    <!-- MEDIA GALLERY SECTION -->
+    <section id="gallery" class="py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Field Captures</span>
+                <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
+                    Department Media Showcase
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    Click any screenshot to inspect it in full view.
+                </p>
             </div>
 
-            <!-- Radio Codes Grid -->
-            <div id="codes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                <!-- Populated dynamically via JS -->
-            </div>
-
-            <!-- Empty Search State -->
-            <div id="codes-empty" class="hidden text-center py-12 bg-chp-navy/60 rounded-2xl border border-chp-border">
-                <i data-lucide="radio-tower" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
-                <p class="text-slate-300 font-semibold">No radio codes matched your search.</p>
-                <button onclick="resetCodeSearch()" class="mt-3 px-4 py-2 rounded-lg bg-chp-card hover:bg-chp-border text-chp-goldLight text-xs font-bold transition">
-                    Reset Search &amp; Filters
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Department Recruitment Banner')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="image.png" alt="image.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image.png</span>
+                </button>
+                <button onclick="openLightbox('Just_Keep.png', 'Safety, Service and Security Lineup', 'CHP Cruisers & Troopers')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="Just_Keep.png" alt="Just_Keep.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">Just_Keep.png</span>
+                </button>
+                <button onclick="openLightbox('image (1).png', 'Drone Unit — 2M-001', 'Commercial Vehicle & Drone Operations')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="image (1).png" alt="image (1).png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image (1).png</span>
+                </button>
+                <button onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Patrol SUV — CA Exempt', 'Highway Patrol Cruiser')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                    <img src="Screenshot_2026-07-18_001622.png" alt="Screenshot_2026-07-18_001622.png" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">Screenshot_2026-07-18_001622.png</span>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- DEPARTMENT MEDIA GALLERY -->
-    <section id="gallery" class="py-16 lg:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">In-Game Operations</span>
-                <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                    Department Media Showcase
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base mt-2">
-                    Click any screenshot to inspect our liveries, tactical units, and highway patrol vehicles in full resolution.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today!', 'Statewide Highway Patrol Units')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="image.png" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=CHP+Patrol';" alt="CHP Patrol" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">Patrol Operations</span>
-                    </div>
-                </div>
-
-                <div onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', 'CHP High Speed Panda Unit', '#JoinTheCHP1000')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=Panda+Unit';" alt="Panda Unit" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">High Speed / Panda Unit</span>
-                    </div>
-                </div>
-
-                <div onclick="openLightbox('11.png', 'CHP SWAT Entry Team', 'Slow is smooth, smooth is fast')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="11.png" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=SWAT+Entry';" alt="SWAT Entry" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">SWAT Tactical Team</span>
-                    </div>
-                </div>
-
-                <div onclick="openLightbox('image (2).png', 'CHP Strategic Response Armored Unit', 'SWAT Heavy Operations')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="image (2).png" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=Armored+SWAT';" alt="Armored SWAT" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">Strategic Response Vehicle</span>
-                    </div>
-                </div>
-
-                <div onclick="openLightbox('image (1).png', 'CHP Drone Unit & Commercial Vehicle Enforcement', 'Callsign 2M-001 Fleet')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="image (1).png" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=Drone+Unit';" alt="Drone Unit" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">CVE &amp; Drone Unit</span>
-                    </div>
-                </div>
-
-                <div onclick="openLightbox('C.O.S._1.png', 'Commercial Operations Sector (C.O.S.)', 'Highway Corridor Traffic Control')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="C.O.S._1.png" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=C.O.S.';" alt="C.O.S." class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">Commercial Operations Sector</span>
-                    </div>
-                </div>
-
-                <div onclick="openLightbox('Just_Keep.png', 'CHP Recruitment Fleet', 'Safety, Service and Security')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="Just_Keep.png" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=Recruitment+Fleet';" alt="Recruitment Fleet" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">Recruitment Livery Lineup</span>
-                    </div>
-                </div>
-
-                <div onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'CHP Interceptor SUV', 'Safety, Service and Security')" class="group relative rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold aspect-video bg-chp-card cursor-pointer">
-                    <img src="Screenshot_2026-07-18_001622.png" onerror="this.onerror=null;this.src='https://placehold.co/600x340/111E36/D4AF37?text=CHP+SUV';" alt="CHP SUV" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
-                        <span class="text-xs font-bold text-chp-goldLight">Patrol Utility Interceptor</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- FOOTER -->
-    <footer class="bg-[#040811] border-t border-chp-gold/25 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-chp-gold/15 border border-chp-gold/40 flex items-center justify-center text-chp-gold font-tactical font-bold">
-                    CHP
-                </div>
-                <div>
-                    <p class="font-tactical font-bold text-white uppercase tracking-wider">California Highway Patrol — ER:LC Whitelisted</p>
-                    <p class="text-xs text-slate-500">Safety, Service, and Security • Not affiliated with the real-world State of California or CHP.</p>
-                </div>
+    <footer class="bg-chp-surface border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • ER:LC Whitelisted Department
             </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-                <a href="#command" class="hover:text-chp-gold transition">Executive Board</a>
-                <span>•</span>
-                <a href="#chain" class="hover:text-chp-gold transition">Chain of Command</a>
-                <span>•</span>
-                <a href="#divisions" class="hover:text-chp-gold transition">Divisions</a>
-                <span>•</span>
-                <a href="#codes" class="hover:text-chp-gold transition">10 &amp; 11 Codes</a>
-                <span>•</span>
-                <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="text-chp-goldLight font-semibold hover:underline">Apply on Melonly</a>
+            <div class="flex items-center gap-4">
+                <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="text-chp-goldLight hover:underline">Application Form</a>
+                <a href="#codes" class="hover:text-white transition">10 &amp; 11 Codes</a>
+                <a href="#command" class="hover:text-white transition">Command</a>
             </div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT DATA & INTERACTIVITY -->
     <script>
-        // 1. Chain of Command Data (Ordered Highest to Lowest)
-        const chainOfCommandData = [
-            { level: 12, rank: 'Commissioner', tier: 'Board of Commissioners', holder: '1577HP (2M-001)', badgeColor: 'bg-chp-gold text-chp-navy border-chp-goldLight' },
-            { level: 11, rank: 'Deputy Commissioner', tier: 'Board of Commissioners', holder: 'nummnutsfr (2M-002)', badgeColor: 'bg-chp-gold/85 text-chp-navy border-chp-gold' },
-            { level: 10, rank: 'Assistant Commissioner', tier: 'Board of Commissioners', holder: 'texanboy203 (2M-003)', badgeColor: 'bg-chp-gold/75 text-chp-navy border-chp-gold' },
-            { level: 9,  rank: 'Chief', tier: 'Board of Chiefs', holder: 'SimplyDazed (2M-006)', badgeColor: 'bg-blue-600 text-white border-blue-400' },
-            { level: 8,  rank: 'Assistant Chief', tier: 'Board of Chiefs', holder: 'helooopppo (2M-004) & Arthur (2M-005)', badgeColor: 'bg-blue-700 text-blue-100 border-blue-500' },
-            { level: 7,  rank: 'Captain', tier: 'Command Staff', holder: 'Division / Bureau Commander', badgeColor: 'bg-indigo-900/80 text-indigo-200 border-indigo-500/40' },
-            { level: 6,  rank: 'Lieutenant', tier: 'Command Staff', holder: 'Watch / Sector Commander', badgeColor: 'bg-indigo-900/60 text-indigo-200 border-indigo-500/30' },
-            { level: 5,  rank: 'First Sergeant', tier: 'Supervisors', holder: 'Senior Shift Supervisor', badgeColor: 'bg-slate-800 text-chp-goldLight border-chp-gold/30' },
-            { level: 4,  rank: 'Sergeant', tier: 'Supervisors', holder: 'Field Supervisor', badgeColor: 'bg-slate-800 text-slate-200 border-slate-600' },
-            { level: 3,  rank: 'Corporal', tier: 'Supervisors / FTO', holder: 'Field Training & Junior Supervisor', badgeColor: 'bg-slate-800/80 text-slate-300 border-slate-700' },
-            { level: 2,  rank: 'Senior Officer', tier: 'Patrol Division', holder: 'Experienced Highway Trooper', badgeColor: 'bg-chp-navy text-slate-300 border-chp-border' },
-            { level: 1,  rank: 'Officer', tier: 'Patrol Division', holder: 'Whitelisted Patrol Trooper', badgeColor: 'bg-chp-navy text-slate-400 border-chp-border' }
+        const chainOfCommand = [
+            { rank: 'Commissioner', tier: 'Executive Command' },
+            { rank: 'Deputy Commissioner', tier: 'Executive Command' },
+            { rank: 'Assistant Commissioner', tier: 'Executive Command' },
+            { rank: 'Chief', tier: 'Board of Chiefs' },
+            { rank: 'Assistant Chief', tier: 'Board of Chiefs' },
+            { rank: 'Captain', tier: 'Command Staff' },
+            { rank: 'Lieutenant', tier: 'Command Staff' },
+            { rank: 'First Sergeant', tier: 'Supervisory Staff' },
+            { rank: 'Sergeant', tier: 'Supervisory Staff' },
+            { rank: 'Corporal', tier: 'Field Supervision' },
+            { rank: 'Senior Officer', tier: 'Patrol Personnel' },
+            { rank: 'Officer', tier: 'Patrol Personnel' },
         ];
 
-        let cocDescending = true;
+        const divisions = [
+            {
+                name: 'Commercial Operations Sector',
+                tag: 'C.O.S.',
+                img: 'C.O.S._1.png',
+                desc: 'Manages commercial corridors, traffic control operations, and specialized sector logistics.'
+            },
+            {
+                name: 'High Speed Unit',
+                tag: 'HSU',
+                img: 'image_2.png',
+                desc: 'High-performance pursuit and highway speed enforcement interceptors.'
+            },
+            {
+                name: 'SWAT',
+                tag: 'Tactical',
+                img: '11.png',
+                desc: 'Special Weapons and Tactics unit for high-risk warrants, active threats, and tactical entry.'
+            },
+            {
+                name: 'Investigative Services Unit',
+                tag: 'ISU',
+                img: '9.png',
+                desc: 'Conducts criminal investigations, case follow-ups, and intelligence gathering.'
+            },
+            {
+                name: 'Multidisciplinary Accident Investigation Team',
+                tag: 'MAIT',
+                img: 'Screenshot_2026-07-18_001622 (1).png',
+                desc: 'Investigates severe, complex, and fatal collisions across highway jurisdictions.'
+            },
+            {
+                name: 'California Department of Fish and Wildlife',
+                tag: 'CDFW',
+                img: 'image (2).png',
+                desc: 'Protects natural resources, wildlife, and outdoor enforcement areas alongside patrol units.'
+            },
+            {
+                name: 'Commercial Vehicle Enforcement',
+                tag: 'CVE',
+                img: 'Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg',
+                desc: 'Enforces commercial weight, safety, and regulatory compliance across roadways.'
+            }
+        ];
 
-        function renderChainOfCommand() {
-            const container = document.getElementById('coc-list');
-            const items = cocDescending ? [...chainOfCommandData] : [...chainOfCommandData].reverse();
-            
-            container.innerHTML = items.map(item => `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-chp-card border border-chp-border hover:border-chp-gold/40 transition">
-                    <div class="flex items-center gap-3.5">
-                        <span class="w-9 h-9 rounded-lg flex items-center justify-center font-tactical font-bold text-sm border ${item.badgeColor} shrink-0">
-                            #${item.level}
-                        </span>
-                        <div>
-                            <h3 class="font-tactical text-lg sm:text-xl font-bold text-white uppercase tracking-wide leading-tight">
-                                ${item.rank}
-                            </h3>
-                            <span class="text-xs text-slate-400">${item.tier}</span>
-                        </div>
-                    </div>
-                    <div class="sm:text-right pl-12 sm:pl-0">
-                        <span class="inline-block px-3 py-1 rounded-lg bg-chp-navy border border-chp-border text-xs font-semibold text-chp-goldLight">
-                            ${item.holder}
-                        </span>
-                    </div>
-                </div>
-            `).join('');
+        const radioCodes = [
+            { code: '10-1', meaning: 'Reception poor.' },
+            { code: '10-2', meaning: 'Reception good.' },
+            { code: '10-4', meaning: 'Message received.' },
+            { code: '10-5', meaning: 'Relay message.' },
+            { code: '10-6', meaning: 'Busy, stand by.' },
+            { code: '10-7', meaning: 'Out of service.' },
+            { code: '10-8', meaning: 'In service.' },
+            { code: '10-9', meaning: 'Repeat transmission.' },
+            { code: '10-10', meaning: 'Off duty.' },
+            { code: '10-11', meaning: 'Identify mobile frequency - KA4993 ("S" Channel).' },
+            { code: '10-13', meaning: 'Advise road or weather conditions.' },
+            { code: '10-14', meaning: 'Provide escort.' },
+            { code: '10-15', meaning: 'Prisoner in custody.' },
+            { code: '10-17', meaning: 'Relay papers, supplies, etc.' },
+            { code: '10-19', meaning: 'Return to (specify location).' },
+            { code: '10-20', meaning: 'Location requested.' },
+            { code: '10-21', meaning: 'Telephone.' },
+            { code: '10-22', meaning: 'Disregard (message or assignment).' },
+            { code: '10-23', meaning: 'Stand by.' },
+            { code: '10-28', meaning: 'Request for registration.' },
+            { code: '10-29', meaning: 'Check for wants (person, vehicle, or object).' },
+            { code: '10-30', meaning: 'Improper radio traffic.' },
+            { code: '10-31', meaning: 'Suicidal subject.', urgent: true },
+            { code: '10-35', meaning: 'Officer needs backup, suspect is present.', urgent: true },
+            { code: '10-36', meaning: 'Confidential information.' },
+            { code: '10-36A', meaning: 'Confidential information, subject possibly armed.', urgent: true },
+            { code: '10-36F', meaning: 'Confidential information, possible felony wants.' },
+            { code: '10-36M', meaning: 'Confidential information, possible misdemeanor wants.' },
+            { code: '10-36P', meaning: 'Confidential information, subject possibly on parole, probation, or post-release community supervision.' },
+            { code: '10-37', meaning: 'What time is it?' },
+            { code: '10-39', meaning: 'Message or item delivered.' },
+            { code: '10-97', meaning: 'Arrived at scene.' },
+            { code: '10-98', meaning: 'Assignment completed.' },
+            { code: '11-10', meaning: 'Take a report.' },
+            { code: '11-24', meaning: 'Abandoned vehicle.' },
+            { code: '11-25', meaning: 'Traffic hazard (specify type).' },
+            { code: '11-26', meaning: 'Disabled vehicle, occupied.' },
+            { code: '11-27', meaning: 'DL check.' },
+            { code: '11-41', meaning: 'Ambulance.' },
+            { code: '11-44', meaning: 'Fatality.', urgent: true },
+            { code: '11-48', meaning: 'Provide transportation (person).' },
+            { code: '11-66', meaning: 'Defective traffic signals (describe).' },
+            { code: '11-79', meaning: 'Traffic crash - ambulance rolling.' },
+            { code: '11-80', meaning: 'Traffic crash - major injury.', urgent: true },
+            { code: '11-81', meaning: 'Traffic crash - minor injury.' },
+            { code: '11-82', meaning: 'Traffic crash - no injury.' },
+            { code: '11-83', meaning: 'Traffic crash - unknown injury.' },
+            { code: '11-84', meaning: 'Direct traffic.' },
+            { code: '11-85', meaning: 'Tow truck.' },
+            { code: '11-86', meaning: 'Bomb threat.', urgent: true },
+            { code: '11-87', meaning: 'Bomb found.', urgent: true },
+            { code: '11-98', meaning: 'Meet.' },
+            { code: '11-99', meaning: 'Officer requires help, emergency.', urgent: true }
+        ];
+
+        let chainDescending = true;
+        let currentCodeFilter = 'all';
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         }
 
-        function toggleCocOrder() {
-            cocDescending = !cocDescending;
-            document.getElementById('coc-order-label').textContent = cocDescending
+        function toggleChainOrder() {
+            chainDescending = !chainDescending;
+            document.getElementById('chain-order-label').textContent = chainDescending
                 ? 'Order: Highest to Lowest'
                 : 'Order: Lowest to Highest';
             renderChainOfCommand();
         }
 
-        // 2. Complete 10 & 11 Radio Codes Dataset
-        const radioCodes = [
-            { code: '10-1', category: '10', desc: 'Reception poor.', emergency: false },
-            { code: '10-2', category: '10', desc: 'Reception good.', emergency: false },
-            { code: '10-4', category: '10', desc: 'Message received.', emergency: false },
-            { code: '10-5', category: '10', desc: 'Relay message.', emergency: false },
-            { code: '10-6', category: '10', desc: 'Busy, stand by.', emergency: false },
-            { code: '10-7', category: '10', desc: 'Out of service.', emergency: false },
-            { code: '10-8', category: '10', desc: 'In service.', emergency: false },
-            { code: '10-9', category: '10', desc: 'Repeat transmission.', emergency: false },
-            { code: '10-10', category: '10', desc: 'Off duty.', emergency: false },
-            { code: '10-11', category: '10', desc: 'Identify mobile frequency - KA4993 ("S" Channel).', emergency: false },
-            { code: '10-13', category: '10', desc: 'Advise road or weather conditions.', emergency: false },
-            { code: '10-14', category: '10', desc: 'Provide escort.', emergency: false },
-            { code: '10-15', category: '10', desc: 'Prisoner in custody.', emergency: false },
-            { code: '10-17', category: '10', desc: 'Relay papers, supplies, etc.', emergency: false },
-            { code: '10-19', category: '10', desc: 'Return to (specify location).', emergency: false },
-            { code: '10-20', category: '10', desc: 'Location requested.', emergency: false },
-            { code: '10-21', category: '10', desc: 'Telephone.', emergency: false },
-            { code: '10-22', category: '10', desc: 'Disregard (message or assignment).', emergency: false },
-            { code: '10-23', category: '10', desc: 'Stand by.', emergency: false },
-            { code: '10-28', category: '10', desc: 'Request for registration.', emergency: false },
-            { code: '10-29', category: '10', desc: 'Check for wants (person, vehicle, or object).', emergency: false },
-            { code: '10-30', category: '10', desc: 'Improper radio traffic.', emergency: false },
-            { code: '10-31', category: '10', desc: 'Suicidal subject.', emergency: true },
-            { code: '10-35', category: '10', desc: 'Officer needs backup, suspect is present.', emergency: true },
-            { code: '10-36', category: '10', desc: 'Confidential information.', emergency: false },
-            { code: '10-36A', category: '10', desc: 'Confidential information, subject possibly armed.', emergency: true },
-            { code: '10-36F', category: '10', desc: 'Confidential information, possible felony wants.', emergency: false },
-            { code: '10-36M', category: '10', desc: 'Confidential information, possible misdemeanor wants.', emergency: false },
-            { code: '10-36P', category: '10', desc: 'Confidential information, subject possibly on parole, probation, or post-release community supervision.', emergency: false },
-            { code: '10-37', category: '10', desc: 'What time is it?', emergency: false },
-            { code: '10-39', category: '10', desc: 'Message or item delivered.', emergency: false },
-            { code: '10-97', category: '10', desc: 'Arrived at scene.', emergency: false },
-            { code: '10-98', category: '10', desc: 'Assignment completed.', emergency: false },
-            { code: '11-10', category: '11', desc: 'Take a report.', emergency: false },
-            { code: '11-24', category: '11', desc: 'Abandoned vehicle.', emergency: false },
-            { code: '11-25', category: '11', desc: 'Traffic hazard (specify type).', emergency: false },
-            { code: '11-26', category: '11', desc: 'Disabled vehicle, occupied.', emergency: false },
-            { code: '11-27', category: '11', desc: 'DL check.', emergency: false },
-            { code: '11-41', category: '11', desc: 'Ambulance.', emergency: false },
-            { code: '11-44', category: '11', desc: 'Fatality.', emergency: true },
-            { code: '11-48', category: '11', desc: 'Provide transportation (person).', emergency: false },
-            { code: '11-66', category: '11', desc: 'Defective traffic signals (describe).', emergency: false },
-            { code: '11-79', category: '11', desc: 'Traffic crash - ambulance rolling.', emergency: true },
-            { code: '11-80', category: '11', desc: 'Traffic crash - major injury.', emergency: true },
-            { code: '11-81', category: '11', desc: 'Traffic crash - minor injury.', emergency: false },
-            { code: '11-82', category: '11', desc: 'Traffic crash - no injury.', emergency: false },
-            { code: '11-83', category: '11', desc: 'Traffic crash - unknown injury.', emergency: false },
-            { code: '11-84', category: '11', desc: 'Direct traffic.', emergency: false },
-            { code: '11-85', category: '11', desc: 'Tow truck.', emergency: false },
-            { code: '11-86', category: '11', desc: 'Bomb threat.', emergency: true },
-            { code: '11-87', category: '11', desc: 'Bomb found.', emergency: true },
-            { code: '11-98', category: '11', desc: 'Meet.', emergency: false },
-            { code: '11-99', category: '11', desc: 'Officer requires help, emergency.', emergency: true }
-        ];
-
-        let activeCodeFilter = 'ALL';
-
-        function setCodeFilter(category) {
-            activeCodeFilter = category;
-            document.querySelectorAll('.code-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-chp-gold', 'text-chp-navy');
-                btn.classList.add('text-slate-300');
-            });
-            const activeBtn = document.getElementById(`filter-${category}`);
-            activeBtn.classList.add('bg-chp-gold', 'text-chp-navy');
-            activeBtn.classList.remove('text-slate-300');
-            filterCodes();
-        }
-
-        function resetCodeSearch() {
-            document.getElementById('code-search').value = '';
-            setCodeFilter('ALL');
-        }
-
-        function filterCodes() {
-            const query = document.getElementById('code-search').value.trim().toLowerCase();
-            const grid = document.getElementById('codes-grid');
-            const empty = document.getElementById('codes-empty');
-            const countLabel = document.getElementById('code-count-label');
-
-            const filtered = radioCodes.filter(item => {
-                const matchesCat = activeCodeFilter === 'ALL' || item.category === activeCodeFilter;
-                const matchesQuery = !query || item.code.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
-                return matchesCat && matchesQuery;
-            });
-
-            countLabel.textContent = `Showing ${filtered.length} of ${radioCodes.length} radio codes`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = '';
-                empty.classList.remove('hidden');
-                return;
-            }
-
-            empty.classList.add('hidden');
-            grid.innerHTML = filtered.map(item => {
-                const borderStyle = item.emergency
-                    ? 'border-red-500/45 bg-gradient-to-r from-red-950/25 to-chp-card hover:border-red-400'
-                    : 'border-chp-border bg-chp-card hover:border-chp-gold/50';
-                const badgeStyle = item.emergency
-                    ? 'bg-red-500/20 text-red-300 border-red-500/40'
-                    : 'bg-chp-navy text-chp-goldLight border-chp-gold/30';
-
-                const safeCopyStr = `${item.code} - ${item.desc}`.replace(/'/g, "\\'");
-
+        function renderChainOfCommand() {
+            const list = document.getElementById('chain-list');
+            const items = chainDescending ? [...chainOfCommand] : [...chainOfCommand].reverse();
+            list.innerHTML = items.map((item, idx) => {
+                const rankNumber = chainDescending ? idx + 1 : chainOfCommand.length - idx;
                 return `
-                    <div onclick="copyTextToClipboard('${safeCopyStr}', 'Copied ${item.code} to clipboard')" class="p-4 rounded-xl border ${borderStyle} transition cursor-pointer group flex items-start justify-between gap-3">
-                        <div class="flex items-start gap-3">
-                            <span class="px-2.5 py-1 rounded-lg font-tactical font-bold text-base border ${badgeStyle} shrink-0">
-                                ${item.code}
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-chp-card border border-chp-border hover:border-chp-gold/40 transition">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-chp-navy border border-chp-gold/30 flex items-center justify-center font-tactical font-bold text-chp-goldLight text-sm">
+                                ${rankNumber}
                             </span>
-                            <p class="text-sm text-slate-200 leading-snug pt-0.5">
-                                ${item.desc}
-                            </p>
+                            <span class="font-bold text-white text-base">${item.rank}</span>
                         </div>
-                        <span class="text-slate-500 group-hover:text-chp-goldLight transition shrink-0 pt-1" title="Copy code">
-                            <i data-lucide="copy" class="w-4 h-4"></i>
-                        </span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-chp-navy text-slate-300 border border-chp-border">${item.tier}</span>
                     </div>
                 `;
             }).join('');
-
             lucide.createIcons();
         }
 
-        // 3. Clipboard Helper (Uses execCommand fallback for iframe safety)
-        function copyTextToClipboard(text, message) {
-            try {
-                const tempInput = document.createElement('textarea');
-                tempInput.value = text;
-                tempInput.style.position = 'fixed';
-                tempInput.style.opacity = '0';
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                showToast(message);
-            } catch (err) {
-                showToast('Unable to copy text');
-            }
+        function renderDivisions() {
+            const grid = document.getElementById('divisions-grid');
+            grid.innerHTML = divisions.map(div => `
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition">
+                    <div class="aspect-video bg-chp-surface overflow-hidden cursor-pointer relative" onclick="openLightbox('${div.img}', '${div.name}', '${div.desc}')">
+                        <img src="${div.img}" alt="${div.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/85 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase">${div.tag}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide">${div.name}</h3>
+                            <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">${div.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
         }
 
-        // 4. Toast Notification System
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'px-4 py-3 rounded-xl bg-chp-card border border-chp-gold text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
-            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-chp-gold shrink-0"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            lucide.createIcons();
+        function setCodeFilter(filter) {
+            currentCodeFilter = filter;
+            document.querySelectorAll('.code-filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === filter;
+                btn.className = active
+                    ? 'code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-chp-gold text-chp-navy transition'
+                    : 'code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            });
+            renderCodes();
+        }
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
+        function renderCodes() {
+            const query = document.getElementById('code-search').value.trim().toLowerCase();
+            const filtered = radioCodes.filter(item => {
+                const matchesSeries = currentCodeFilter === 'all' || item.code.startsWith(currentCodeFilter + '-');
+                const matchesQuery = !query || item.code.toLowerCase().includes(query) || item.meaning.toLowerCase().includes(query);
+                return matchesSeries && matchesQuery;
             });
 
-            setTimeout(() => {
-                toast.classList.add('translate-y-2', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 2600);
+            const grid = document.getElementById('codes-grid');
+            const empty = document.getElementById('codes-empty');
+            empty.classList.toggle('hidden', filtered.length > 0);
+
+            grid.innerHTML = filtered.map(item => `
+                <button onclick="copyTextToClipboard('${item.code} - ${item.meaning.replace(/'/g, "\\'")}', 'Copied ${item.code}')" class="text-left p-4 rounded-xl bg-chp-card hover:bg-chp-navy border ${item.urgent ? 'border-red-500/50 hover:border-red-400' : 'border-chp-border hover:border-chp-gold/50'} transition flex items-start gap-3.5">
+                    <span class="px-2.5 py-1 rounded-lg font-tactical font-bold text-sm shrink-0 ${item.urgent ? 'bg-red-500/20 text-red-300 border border-red-500/40' : 'bg-chp-gold/15 text-chp-goldLight border border-chp-gold/30'}">
+                        ${item.code}
+                    </span>
+                    <span class="text-sm text-slate-200 leading-snug">${item.meaning}</span>
+                </button>
+            `).join('');
         }
 
-        // 5. Mobile Navigation Toggle
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        // 6. Lightbox Modal Functions
         function openLightbox(src, title, caption) {
-            const modal = document.getElementById('lightbox-modal');
             document.getElementById('lightbox-img').src = src;
             document.getElementById('lightbox-title').textContent = title;
             document.getElementById('lightbox-caption').textContent = caption;
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
+            document.getElementById('lightbox-modal').classList.remove('hidden');
         }
 
-        function closeLightbox() {
-            const modal = document.getElementById('lightbox-modal');
-            modal.classList.add('hidden');
-            document.body.style.overflow = '';
+        function closeLightbox(event) {
+            if (!event || event.target.id === 'lightbox-modal') {
+                document.getElementById('lightbox-modal').classList.add('hidden');
+            }
         }
 
-        document.addEventListener('keydown', (e) => {
+        function copyTextToClipboard(text, message) {
+            navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => showToast('Could not copy automatically.'));
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl bg-chp-card border border-chp-gold/50 text-white text-xs font-semibold shadow-xl';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        document.addEventListener('keydown', e => {
             if (e.key === 'Escape') closeLightbox();
         });
 
-        // Initialize Page Content
-        window.addEventListener('DOMContentLoaded', () => {
-            renderChainOfCommand();
-            filterCodes();
-            lucide.createIcons();
-        });
+        renderChainOfCommand();
+        renderDivisions();
+        renderCodes();
+        lucide.createIcons();
     </script>
 </body>
 </html>
