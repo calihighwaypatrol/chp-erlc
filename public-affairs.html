@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Affairs Office | California Highway Patrol</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani for tactical headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        chp: {
+                            navy: '#060D1A',
+                            surface: '#0C1629',
+                            card: '#111E36',
+                            border: '#1E3154',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D060',
+                            goldDark: '#A6851E',
+                            blue: '#1E40AF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-5xl w-full bg-chp-surface border border-chp-gold/40 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-chp-navy border-b border-chp-border">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-chp-gold"></span>
+                    <h3 id="lightbox-title" class="font-tactical text-lg font-bold tracking-wide text-chp-goldLight uppercase">Public Affairs Media</h3>
+                </div>
+                <button onclick="closeLightbox()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-chp-card transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="bg-black flex items-center justify-center max-h-[75vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="Public Affairs Media Showcase" class="max-h-[75vh] w-auto object-contain">
+            </div>
+            <div class="px-5 py-3 bg-chp-navy border-t border-chp-border flex justify-between items-center text-xs text-slate-400">
+                <span id="lightbox-caption">California Highway Patrol — Public Affairs Office</span>
+                <span>Click outside or press ESC to close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
+                            PUBLIC AFFAIRS <span class="text-chp-gold">OFFICE</span>
+                        </span>
+                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
+                            CHP Media &amp; Communications Team
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-chp-gold"></i>
+                        <span>Back to Main Site</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-14">
+
+        <!-- Chief of Public Affairs Office + How to Apply -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-6 rounded-2xl bg-gradient-to-br from-chp-card via-chp-surface to-chp-card border-2 border-chp-gold/45 p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                        <span>Department Media Team</span>
+                    </div>
+                    <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide">
+                        Public Affairs Office
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        The Public Affairs Office serves as the official media and visual communications team for the California Highway Patrol, capturing division operations, recruitment banners, and department showcases.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-chp-navy/90 border border-blue-400/40 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="relative w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/50 flex items-center justify-center text-blue-300 shrink-0 overflow-hidden">
+                            <i data-lucide="badge-check" class="w-7 h-7"></i>
+                            <img id="pao-chief-avatar" data-discord-id="1463650953377874046" src="" alt="SimplyDazed Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-blue-300 block">Chief of Public Affairs Office</span>
+                            <span class="text-lg font-extrabold text-white">SimplyDazed</span>
+                            <span class="block text-xs text-slate-400">Chief • Callsign: <strong class="text-blue-300">2M-006</strong></span>
+                        </div>
+                    </div>
+                    <a href="https://discord.com/users/1463650953377874046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-200 border border-blue-400/40 text-xs font-semibold transition shrink-0">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>Profile</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- How to Apply -->
+            <div class="lg:col-span-6 rounded-2xl bg-chp-card border border-chp-border p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/40 text-blue-300 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="life-buoy" class="w-3.5 h-3.5"></i>
+                        <span>How to Apply</span>
+                    </div>
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
+                        Apply via a General Support Ticket
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        To apply for the Public Affairs Office media team, open a <strong class="text-white">general support ticket</strong> in the official CHP Discord server and let command know you are applying for Public Affairs along with examples of your photography or graphic design work.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-sm sm:text-base shadow-lg hover:brightness-110 transition">
+                        <i data-lucide="message-square" class="w-4 h-4"></i>
+                        <span>Open General Support Ticket in CHP Discord</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Most Recent Image from Discord Channel -->
+        <section class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Channel Spotlight</span>
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide mt-1">
+                        Most Recent Media Channel Image
+                    </h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">
+                        Source channel: <a href="https://discord.com/channels/1431416920770482258/1431416922976682125" target="_blank" rel="noopener noreferrer" class="text-chp-goldLight underline">discord.com/channels/1431416920770482258/1431416922976682125</a>
+                    </p>
+                </div>
+                <a href="https://discord.com/channels/1431416920770482258/1431416922976682125" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-chp-card hover:bg-chp-surface text-chp-goldLight border border-chp-border hover:border-chp-gold/50 text-xs font-semibold transition self-start sm:self-auto">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>View Discord Channel</span>
+                </a>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden border-2 border-chp-gold/45 bg-chp-card shadow-2xl cursor-pointer" onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Most Recent Channel Media', 'Discord Channel: 1431416920770482258 / 1431416922976682125')">
+                <img id="recent-channel-img" src="Screenshot_2026-07-18_001622.png" alt="Most Recent Image from CHP Discord Channel" class="w-full max-h-[560px] object-cover">
+                <div class="p-4 sm:p-5 bg-chp-surface border-t border-chp-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+                    <span class="text-slate-200 font-semibold">Latest Channel Capture: <span class="text-chp-goldLight">Screenshot_2026-07-18_001622.png</span></span>
+                    <span class="text-slate-400">Click image to expand</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- More Public Affairs Media -->
+        <section class="space-y-6">
+            <div>
+                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Media Archive</span>
+                <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide mt-1">
+                    More Department Media
+                </h2>
+                <p class="text-slate-400 text-sm mt-1">
+                    Additional division showcases, recruitment graphics, and patrol photography from the Public Affairs collection[cite: 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].
+                </p>
+            </div>
+
+            <div id="pao-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-chp-surface border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Public Affairs Office
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="index.html" class="text-chp-goldLight hover:underline">Main Portal</a>
+                <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CHP Discord</a>
+                <a href="copyright.html" class="hover:text-white transition">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const recentChannelImage = 'Screenshot_2026-07-18_001622.png';
+
+        const paoMedia = [
+            { src: 'Screenshot_2026-07-18_001622.png', title: 'CHP Patrol SUV — Night Duty', caption: 'Safety, Service and Security — Field Cruiser' },
+            { src: 'Black_Beige_and_Red_Bold_Portfolio_Presentation_2.jpeg', title: 'CHP Panda Unit', caption: 'Safety, Service and Security — #JoinTheCHP1000' },
+            { src: 'Just_Keep.png', title: 'Safety, Service and Security Fleet Lineup', caption: 'California Highway Patrol cruisers and troopers' },
+            { src: '9.png', title: 'California Highway Patrol Official Seal', caption: 'CHP Emblem & Cruiser Showcase' },
+            { src: '25_2.png', title: 'Investigative Service Unit', caption: 'Become a Detective Today — CHP ISU' },
+            { src: '24_2.png', title: 'Be a Hero, Be CHP', caption: 'Join CHP at .gg/lachp' },
+            { src: 'image_4.png', title: 'CHP Strategic Response Tactical Unit', caption: 'Armored Tactical Vehicle & Operators' },
+            { src: 'CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1_2.png', title: 'California Department of Fish and Wildlife', caption: 'Safety, Service and Security — Warden Patrol' },
+            { src: 'image (1)_2.png', title: 'CHP Drone Unit & Commercial Vehicle Enforcement', caption: 'Aerial Support & CVE Patrol' },
+            { src: 'image (2).png', title: 'California Highway Patrol — Apply Today!', caption: 'Department Recruitment Banner' }
+        ];
+
+        const chiefAvatarUrl = '';
+
+        function renderPaoGallery() {
+            const recentImg = document.getElementById('recent-channel-img');
+            if (recentImg && recentChannelImage) {
+                recentImg.src = recentChannelImage;
+            }
+
+            const avatar = document.getElementById('pao-chief-avatar');
+            if (avatar && chiefAvatarUrl) {
+                avatar.onload = () => avatar.classList.remove('hidden');
+                avatar.onerror = () => avatar.classList.add('hidden');
+                avatar.src = chiefAvatarUrl;
+            }
+
+            const grid = document.getElementById('pao-gallery');
+            grid.innerHTML = paoMedia.map(item => `
+                <button onclick="openLightbox('${item.src}', '${item.title.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition shadow-lg">
+                    <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-chp-navy/95 via-chp-navy/70 to-transparent">
+                        <span class="block text-xs font-bold text-chp-goldLight truncate">${item.title}</span>
+                        <span class="block text-[11px] text-slate-300 truncate">${item.src}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openLightbox(src, title, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target.id === 'lightbox-modal') {
+                document.getElementById('lightbox-modal').classList.add('hidden');
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        renderPaoGallery();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
