@@ -33,8 +33,68 @@
             }
         }
     </script>
+
+    <style>
+        .holiday-ribbon {
+            height: 4px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #991b1b 0px,
+                #991b1b 22px,
+                #f3d060 22px,
+                #f3d060 30px,
+                #15803d 30px,
+                #15803d 52px,
+                #f3d060 52px,
+                #f3d060 60px
+            );
+        }
+
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: rgba(248, 250, 252, 0.45);
+            user-select: none;
+            animation: chpSnowFall linear infinite;
+        }
+
+        @keyframes chpSnowFall {
+            0% {
+                transform: translateY(-12px) translateX(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) translateX(24px);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden relative">
+    <div class="holiday-ribbon" aria-hidden="true"></div>
+    <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
 
     <!-- Sticky Navigation Bar -->
     <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
@@ -51,10 +111,10 @@
                     </div>
                     <div>
                         <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span> 🎄
                         </span>
                         <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            Transfer Policy
+                            Transfer Policy • Holiday Edition
                         </span>
                     </div>
                 </a>
@@ -82,17 +142,18 @@
     </header>
 
     <!-- Main Policy Content -->
-    <main class="py-14 lg:py-20">
+    <main class="relative z-10 py-14 lg:py-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
 
             <!-- Section 1: Transfer Information & Requirements -->
-            <section class="rounded-2xl bg-chp-card border border-chp-gold/45 p-6 sm:p-8 shadow-xl space-y-6">
+            <section class="rounded-2xl bg-chp-card/95 border border-chp-gold/45 p-6 sm:p-8 shadow-xl space-y-6">
                 <div class="border-b border-chp-border pb-4">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-chp-goldLight">
-                        Safety, Service, and Security
-                    </p>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
+                        <i data-lucide="snowflake" class="w-3.5 h-3.5 text-chp-goldLight"></i>
+                        <span>Safety, Service, and Security • Season's Greetings</span>
+                    </div>
                     <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                        Transfer Information &amp; Requirements
+                        Transfer Information &amp; <span class="text-chp-goldLight">Requirements</span>
                     </h1>
                 </div>
 
@@ -100,26 +161,26 @@
                     To maintain structure during departmental transfers, the following regulations have been put in place. These apply to <strong>transfers</strong> into and out of our department.
                 </blockquote>
 
-                <blockquote class="border-l-4 border-blue-400 pl-4 text-sm sm:text-base text-slate-200 leading-relaxed">
+                <blockquote class="border-l-4 border-emerald-400 pl-4 text-sm sm:text-base text-slate-200 leading-relaxed">
                     In order to begin the transfer process, please relocate yourself to the <a href="https://discord.com/channels/1431416920770482258/1431416922976682122" target="_blank" rel="noopener noreferrer" class="text-chp-goldLight underline hover:text-white font-semibold">Support channel</a>
                 </blockquote>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-chp-border space-y-1.5">
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-emerald-500/30 space-y-1.5">
                         <h2 class="font-tactical text-lg font-bold text-chp-goldLight uppercase tracking-wide">Rank Requirement</h2>
                         <p class="text-sm text-slate-200 italic leading-relaxed">
                             Must be above the rank of any probationary phase within your department, ex: cadet isn't accepted. You must be a Deputy, Officer, Trooper, etc.
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-chp-border space-y-1.5">
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-emerald-500/30 space-y-1.5">
                         <h2 class="font-tactical text-lg font-bold text-chp-goldLight uppercase tracking-wide">Service Duration</h2>
                         <p class="text-sm text-slate-200 leading-relaxed">
                             All employees must have served atleast <strong>two (2) weeks</strong> in the current department.
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-chp-border space-y-1.5">
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-red-500/30 space-y-1.5">
                         <h2 class="font-tactical text-lg font-bold text-chp-goldLight uppercase tracking-wide">Department Record</h2>
                         <p class="text-sm text-slate-200 italic leading-relaxed">
                             Must <strong>not</strong> have any major disciplinary actions in your current department, such as;
@@ -131,14 +192,14 @@
                         </ul>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-chp-border space-y-1.5">
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-red-500/30 space-y-1.5">
                         <h2 class="font-tactical text-lg font-bold text-chp-goldLight uppercase tracking-wide">Investigation(s)</h2>
                         <p class="text-sm text-slate-200 italic leading-relaxed">
                             Must <strong>not</strong> be under investigation or on administrative leave by either departments internal affairs or investigative division.
                         </p>
                     </div>
 
-                    <div class="md:col-span-2 p-4 rounded-xl bg-chp-navy/85 border border-chp-border space-y-1.5">
+                    <div class="md:col-span-2 p-4 rounded-xl bg-chp-navy/85 border border-chp-gold/30 space-y-1.5">
                         <h2 class="font-tactical text-lg font-bold text-chp-goldLight uppercase tracking-wide">Quota</h2>
                         <p class="text-sm text-slate-200 leading-relaxed">
                             Must have <strong>met</strong> their current departments quota requirements for the past 2+ weeks.
@@ -148,7 +209,7 @@
             </section>
 
             <!-- Section 2: Process, Rank Placement & External Transfers -->
-            <section class="rounded-2xl bg-chp-card border border-chp-border p-6 sm:p-8 shadow-xl space-y-6">
+            <section class="rounded-2xl bg-chp-card/95 border border-chp-border p-6 sm:p-8 shadow-xl space-y-6">
                 <div class="border-b border-chp-border pb-4">
                     <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
                         Process, Rank Placement &amp; External Transfers
@@ -205,7 +266,7 @@
             </section>
 
             <!-- Section 3: External Transfers -->
-            <section class="rounded-2xl bg-chp-card border border-chp-border p-6 sm:p-8 shadow-xl space-y-4">
+            <section class="rounded-2xl bg-chp-card/95 border border-chp-border p-6 sm:p-8 shadow-xl space-y-4">
                 <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
                     External Transfers
                 </h2>
@@ -224,12 +285,12 @@
                 </h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-chp-border">
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-emerald-500/30">
                         <div class="font-bold text-white text-base">Los Angeles County Sheriff's Department</div>
                         <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mt-1">Accepted</div>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-chp-border">
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-emerald-500/30">
                         <div class="font-bold text-white text-base">External Transfers</div>
                         <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mt-1">Accepted</div>
                     </div>
@@ -244,10 +305,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-chp-surface border-t border-chp-border py-10">
+    <footer class="relative z-10 bg-chp-surface border-t border-chp-gold/25 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Happy Holidays • California State Roleplay
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="index.html" class="hover:text-white transition">Main Page</a>
@@ -261,6 +322,21 @@
     </footer>
 
     <script>
+        (function initSnow() {
+            const snowLayer = document.getElementById('snow-layer');
+            if (!snowLayer) return;
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = (Math.random() * 100) + '%';
+                flake.style.fontSize = (Math.random() * 9 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                snowLayer.appendChild(flake);
+            }
+        })();
+
         lucide.createIcons();
     </script>
 </body>
