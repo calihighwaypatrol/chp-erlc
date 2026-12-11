@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chain of Command | California Highway Patrol</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani for tactical headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        chp: {
+                            navy: '#060D1A',
+                            surface: '#0C1629',
+                            card: '#111E36',
+                            border: '#1E3154',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D060',
+                            goldDark: '#A6851E',
+                            blue: '#1E40AF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
+                            CHAIN OF <span class="text-chp-gold">COMMAND</span>
+                        </span>
+                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
+                            California Highway Patrol Rank Structure
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                        <span>Public Affairs Office</span>
+                    </a>
+                    <a href="certifications.html" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="award" class="w-4 h-4 text-blue-300"></i>
+                        <span>Certifications</span>
+                    </a>
+                    <a href="transfer-policy.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-300"></i>
+                        <span>Transfer Policy</span>
+                    </a>
+                    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-chp-gold"></i>
+                        <span>Back to Main Site</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase tracking-wider">
+                    <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                    <span>Rank Structure</span>
+                </div>
+                <h1 class="font-tactical text-3xl sm:text-5xl font-bold text-white uppercase tracking-wide">
+                    Chain of Command
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Official departmental rank order from Commissioner down to Officer.
+                </p>
+            </div>
+            <button onclick="toggleChainOrder()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-chp-goldLight border border-chp-border hover:border-chp-gold/50 text-sm font-semibold transition self-start sm:self-auto">
+                <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
+                <span id="chain-order-label">Order: Highest to Lowest</span>
+            </button>
+        </div>
+
+        <div id="chain-list" class="space-y-2.5"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-chp-surface border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Chain of Command
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="index.html" class="text-chp-goldLight hover:underline">Main Portal</a>
+                <a href="public-affairs.html" class="hover:text-white transition">Public Affairs Office</a>
+                <a href="certifications.html" class="hover:text-white transition">Certifications</a>
+                <a href="transfer-policy.html" class="hover:text-white transition">Transfer Policy</a>
+                <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CHP Discord</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const chainOfCommand = [
+            { rank: 'Commissioner', tier: 'Board of Commissioners' },
+            { rank: 'Deputy Commissioner', tier: 'Board of Commissioners' },
+            { rank: 'Assistant Commissioner', tier: 'Board of Commissioners' },
+            { rank: 'Chief', tier: 'Board of Chiefs' },
+            { rank: 'Assistant Chief', tier: 'Board of Chiefs' },
+            { rank: 'Captain', tier: 'Administrative Personnel' },
+            { rank: 'Lieutenant', tier: 'Administrative Personnel' },
+            { rank: 'First Sergeant', tier: 'Supervisory Staff' },
+            { rank: 'Sergeant', tier: 'Supervisory Staff' },
+            { rank: 'Corporal', tier: 'Field Supervision' },
+            { rank: 'Senior Officer', tier: 'Patrol Personnel' },
+            { rank: 'Officer', tier: 'Patrol Personnel' },
+        ];
+
+        let chainDescending = true;
+
+        function toggleChainOrder() {
+            chainDescending = !chainDescending;
+            document.getElementById('chain-order-label').textContent = chainDescending
+                ? 'Order: Highest to Lowest'
+                : 'Order: Lowest to Highest';
+            renderChainOfCommand();
+        }
+
+        function renderChainOfCommand() {
+            const list = document.getElementById('chain-list');
+            const items = chainDescending ? [...chainOfCommand] : [...chainOfCommand].reverse();
+            list.innerHTML = items.map((item, idx) => {
+                const rankNumber = chainDescending ? idx + 1 : chainOfCommand.length - idx;
+                return `
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-chp-card border border-chp-border hover:border-chp-gold/40 transition">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-8 h-8 rounded-lg bg-chp-navy border border-chp-gold/30 flex items-center justify-center font-tactical font-bold text-chp-goldLight text-sm">
+                                ${rankNumber}
+                            </span>
+                            <span class="font-bold text-white text-base">${item.rank}</span>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-chp-navy text-slate-300 border border-chp-border">${item.tier}</span>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        renderChainOfCommand();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
