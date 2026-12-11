@@ -31,14 +31,53 @@
                             goldLight: '#F3D060',
                             goldDark: '#A6851E',
                             blue: '#1E40AF',
+                            holly: '#166534',
+                            crimson: '#B91C1C',
                         }
                     }
                 }
             }
         }
     </script>
+    <style>
+        @keyframes snowflakeFall {
+            0% {
+                transform: translateY(-10vh) translateX(0px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(105vh) translateX(24px);
+                opacity: 0;
+            }
+        }
+        .snowflake {
+            position: fixed;
+            top: -10vh;
+            color: rgba(248, 250, 252, 0.55);
+            pointer-events: none;
+            z-index: 30;
+            user-select: none;
+            animation-name: snowflakeFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+
+    <!-- Subtle Festive Snowflakes -->
+    <div id="snow-layer" aria-hidden="true"></div>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -66,6 +105,9 @@
         </div>
     </div>
 
+    <!-- Holiday Garland Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-red-700 via-chp-gold to-emerald-700"></div>
+
     <!-- Sticky Navigation Bar -->
     <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -84,8 +126,8 @@
                         <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
                             CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
                         </span>
-                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            ER:LC Whitelisted Division
+                        <span class="block text-[11px] font-medium tracking-widest text-emerald-300/90 uppercase mt-0.5">
+                            ER:LC Whitelisted Division • Holiday Patrol
                         </span>
                     </div>
                 </a>
@@ -168,17 +210,24 @@
     <!-- HERO SECTION -->
     <section id="top" class="relative overflow-hidden border-b border-chp-gold/20">
         <div class="absolute inset-0 pointer-events-none">
-            <div class="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl"></div>
-            <div class="absolute top-1/3 right-0 w-96 h-96 bg-chp-gold/10 rounded-full blur-3xl"></div>
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/4 left-1/3 w-80 h-80 bg-red-600/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/3 right-0 w-96 h-96 bg-chp-gold/12 rounded-full blur-3xl"></div>
         </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <!-- Left Column: Mission & CTAs -->
                 <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-chp-card border border-chp-gold/40 text-chp-goldLight text-xs font-semibold tracking-wider uppercase">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Whitelisted Department • Applications Open</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-chp-card border border-chp-gold/40 text-chp-goldLight text-xs font-semibold tracking-wider uppercase">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span>Whitelisted Department • Applications Open</span>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-950/70 border border-red-400/40 text-red-200 text-xs font-semibold tracking-wider uppercase">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-chp-goldLight"></i>
+                            <span>Season’s Greetings &amp; Safe Travels</span>
+                        </div>
                     </div>
 
                     <h1 class="font-tactical text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white uppercase leading-[1.05]">
@@ -189,7 +238,7 @@
                     </h1>
 
                     <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
-                        Welcome to the official portal of the <strong class="text-white">California Highway Patrol</strong> for Emergency Response: Liberty County inside <strong class="text-white">California State Roleplay</strong>. Dedicated to professional highway enforcement, specialized tactical operations, and statewide public safety.
+                        Welcome to the official portal of the <strong class="text-white">California Highway Patrol</strong> for Emergency Response: Liberty County inside <strong class="text-white">California State Roleplay</strong>. Wishing all troopers, staff, and citizens a safe and joyful Christmas season on the highways.
                     </p>
 
                     <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
@@ -233,8 +282,8 @@
                         </div>
                         <div class="absolute inset-0 bg-gradient-to-t from-chp-navy/90 via-transparent to-transparent flex items-end justify-between p-5 pointer-events-none">
                             <div>
-                                <span class="px-2.5 py-1 rounded-md bg-chp-gold text-chp-navy text-xs font-extrabold uppercase tracking-wider">Official Fleet</span>
-                                <p class="text-white font-semibold text-sm mt-1.5">Statewide Highway Enforcement &amp; Tactical Response</p>
+                                <span class="px-2.5 py-1 rounded-md bg-chp-gold text-chp-navy text-xs font-extrabold uppercase tracking-wider">Holiday Fleet</span>
+                                <p class="text-white font-semibold text-sm mt-1.5">Statewide Highway Enforcement &amp; Winter Safety</p>
                             </div>
                             <span class="p-2.5 rounded-xl bg-chp-navy/80 border border-chp-gold/40 text-chp-goldLight">
                                 <i data-lucide="maximize-2" class="w-4 h-4"></i>
@@ -270,12 +319,12 @@
     <section id="apply" class="py-12 bg-chp-surface border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="rounded-2xl bg-gradient-to-r from-chp-card via-[#142544] to-chp-card border border-chp-gold/40 p-6 sm:p-8 lg:p-10 shadow-xl relative overflow-hidden">
-                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-chp-gold/10 to-transparent pointer-events-none"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none"></div>
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
                     <div class="space-y-2.5 max-w-2xl">
                         <div class="inline-flex items-center gap-2 text-chp-goldLight text-xs font-bold uppercase tracking-widest">
-                            <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            <span>Whitelisted Recruitment &amp; Server Links</span>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Whitelisted Recruitment • Merry Christmas from CHP</span>
                         </div>
                         <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
                             Ready to Serve on the Highways of Liberty County?
@@ -562,21 +611,21 @@
     <section id="events" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Department Schedule</span>
+                <span class="text-emerald-400 font-bold text-xs uppercase tracking-[0.2em]">Holiday Schedule</span>
                 <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                     Upcoming Events
                 </h2>
             </div>
 
-            <div class="rounded-2xl bg-chp-card border border-chp-border p-8 sm:p-10 text-center shadow-lg space-y-3">
+            <div class="rounded-2xl bg-chp-card border border-emerald-500/30 p-8 sm:p-10 text-center shadow-lg space-y-3">
                 <div class="w-12 h-12 rounded-2xl bg-chp-surface border border-chp-gold/30 text-chp-goldLight flex items-center justify-center mx-auto">
-                    <i data-lucide="calendar-x" class="w-6 h-6"></i>
+                    <i data-lucide="tree-pine" class="w-6 h-6 text-emerald-400"></i>
                 </div>
                 <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">
                     No Current Events Happening
                 </h3>
                 <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
-                    There are no current events happening at this time. Check back later or join the CHP Discord server for future announcements.
+                    There are no current events happening at this time. Check back later or join the CHP Discord server for holiday patrol and event announcements.
                 </p>
             </div>
         </div>
@@ -633,7 +682,7 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Discord Feed</span>
+                    <span class="text-emerald-400 font-bold text-xs uppercase tracking-[0.2em]">Discord Feed</span>
                     <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                         Public Announcements
                     </h2>
@@ -733,7 +782,7 @@
     <footer class="bg-chp-navy border-t border-chp-border py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Merry Christmas &amp; Happy Holidays
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="text-chp-goldLight hover:underline">Application Form</a>
@@ -922,6 +971,23 @@
             showToast('Review posted!');
         }
 
+        function initSnowflakes() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const layer = document.getElementById('snow-layer');
+            if (!layer) return;
+            const count = 24;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = `${(i * 4.2) % 100}%`;
+                flake.style.fontSize = `${10 + (i % 4) * 4}px`;
+                flake.style.animationDuration = `${8 + (i % 7) * 2}s`;
+                flake.style.animationDelay = `${-((i * 1.3) % 10)}s`;
+                layer.appendChild(flake);
+            }
+        }
+
         function handleImageFallback(img) {
             img.classList.add('hidden');
             const fallback = img.parentElement && img.parentElement.querySelector('.img-fallback');
@@ -1012,6 +1078,7 @@
             if (e.key === 'Escape') closeLightbox();
         });
 
+        initSnowflakes();
         renderDivisions();
         initDiscordAvatars();
         loadLatestAnnouncement();
