@@ -33,8 +33,68 @@
             }
         }
     </script>
+
+    <style>
+        .holiday-ribbon {
+            height: 4px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #991b1b 0px,
+                #991b1b 22px,
+                #f3d060 22px,
+                #f3d060 30px,
+                #15803d 30px,
+                #15803d 52px,
+                #f3d060 52px,
+                #f3d060 60px
+            );
+        }
+
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: rgba(248, 250, 252, 0.45);
+            user-select: none;
+            animation: chpSnowFall linear infinite;
+        }
+
+        @keyframes chpSnowFall {
+            0% {
+                transform: translateY(-12px) translateX(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) translateX(24px);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden relative">
+    <div class="holiday-ribbon" aria-hidden="true"></div>
+    <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
 
     <!-- Sticky Navigation Bar -->
     <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
@@ -51,10 +111,10 @@
                     </div>
                     <div>
                         <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span> 🎄
                         </span>
                         <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            Chain of Command
+                            Chain of Command • Holiday Edition
                         </span>
                     </div>
                 </a>
@@ -82,19 +142,22 @@
     </header>
 
     <!-- Main Content -->
-    <main class="py-14 lg:py-20">
+    <main class="relative z-10 py-14 lg:py-20">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Rank Structure</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
+                        <i data-lucide="snowflake" class="w-3.5 h-3.5 text-chp-goldLight"></i>
+                        <span>Rank Structure • Season's Greetings</span>
+                    </div>
                     <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                        Chain of Command
+                        Chain of <span class="text-chp-goldLight">Command</span>
                     </h1>
-                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                    <p class="text-slate-300 text-sm sm:text-base mt-1">
                         Official departmental rank order from Commissioner down to Officer.
                     </p>
                 </div>
-                <button onclick="toggleChainOrder()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-chp-goldLight border border-chp-border hover:border-chp-gold/50 text-sm font-semibold transition self-start sm:self-auto">
+                <button onclick="toggleChainOrder()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card/95 hover:bg-chp-surface text-chp-goldLight border border-emerald-500/35 hover:border-chp-gold/50 text-sm font-semibold transition self-start sm:self-auto">
                     <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
                     <span id="chain-order-label">Order: Highest to Lowest</span>
                 </button>
@@ -105,10 +168,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-chp-surface border-t border-chp-border py-10">
+    <footer class="relative z-10 bg-chp-surface border-t border-chp-gold/25 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Happy Holidays • California State Roleplay
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="index.html" class="hover:text-white transition">Main Page</a>
@@ -153,19 +216,34 @@
             list.innerHTML = items.map((item, idx) => {
                 const rankNumber = chainDescending ? idx + 1 : chainOfCommand.length - idx;
                 return `
-                    <div class="flex items-center justify-between p-4 rounded-xl bg-chp-card border border-chp-border hover:border-chp-gold/40 transition">
+                    <div class="flex items-center justify-between p-4 rounded-xl bg-chp-card/95 border border-chp-border hover:border-emerald-400/50 transition">
                         <div class="flex items-center gap-3.5">
-                            <span class="w-8 h-8 rounded-lg bg-chp-navy border border-chp-gold/30 flex items-center justify-center font-tactical font-bold text-chp-goldLight text-sm">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-950/90 border border-red-500/35 flex items-center justify-center font-tactical font-bold text-chp-goldLight text-sm">
                                 ${rankNumber}
                             </span>
                             <span class="font-bold text-white text-base">${item.rank}</span>
                         </div>
-                        <span class="text-xs px-2.5 py-1 rounded-md bg-chp-navy text-slate-300 border border-chp-border">${item.tier}</span>
+                        <span class="text-xs px-2.5 py-1 rounded-md bg-chp-navy text-slate-300 border border-chp-gold/25">${item.tier}</span>
                     </div>
                 `;
             }).join('');
             lucide.createIcons();
         }
+
+        (function initSnow() {
+            const snowLayer = document.getElementById('snow-layer');
+            if (!snowLayer) return;
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = (Math.random() * 100) + '%';
+                flake.style.fontSize = (Math.random() * 9 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                snowLayer.appendChild(flake);
+            }
+        })();
 
         renderChainOfCommand();
         lucide.createIcons();
