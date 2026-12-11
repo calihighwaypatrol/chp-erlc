@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use of Force Policy | California Highway Patrol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        chp: {
+                            navy: '#060D1A',
+                            surface: '#0C1629',
+                            card: '#111E36',
+                            border: '#1E3154',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D060',
+                            goldDark: '#A6851E',
+                            blue: '#1E40AF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3 gap-3">
+                <a href="index.html" class="flex items-center gap-3 group shrink-0">
+                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
+                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                        </span>
+                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
+                            Use of Force Policy
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-chp-gold"></i>
+                        <span>Main Page</span>
+                    </a>
+                    <a href="codes.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="radio" class="w-4 h-4 text-blue-300"></i>
+                        <span>10 &amp; 11 Codes</span>
+                    </a>
+                    <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                        <span>Public Affairs Office</span>
+                    </a>
+                    <a href="chain-of-command.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-blue-300"></i>
+                        <span>Chain of Command</span>
+                    </a>
+                    <a href="transfer-policy.html" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-300"></i>
+                        <span>Transfer Policy</span>
+                    </a>
+                    <a href="divisions.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="layers" class="w-4 h-4 text-blue-300"></i>
+                        <span>Divisions</span>
+                    </a>
+                    <a href="certifications.html" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="award" class="w-4 h-4 text-blue-300"></i>
+                        <span>Certifications</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CHP USE OF FORCE POLICY SECTION -->
+    <main class="py-14 lg:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Safety, Service, and Security</span>
+                <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
+                    CHP Use of Force Policy
+                </h1>
+                <p class="text-chp-goldLight font-semibold text-sm sm:text-base mt-1">
+                    Introduction to Use of Force
+                </p>
+            </div>
+
+            <div class="rounded-2xl bg-chp-card border border-chp-gold/40 p-6 sm:p-8 shadow-xl space-y-6">
+                <blockquote class="border-l-4 border-chp-gold pl-4 sm:pl-5 text-slate-200 text-sm sm:text-base leading-relaxed">
+                    <strong class="text-chp-goldLight">What is Use of Force?</strong> Use of force is a highly important policy used across departments across the United States. This explains how Troopers are supposed to escalate with different stages and how to properly handle situations. However, California is unique and has something called reasonable versus necessary. What does this change you may ask? This means that California has a strict policy where deadly force is authorized to defend a human life whether your own or another rather than reasonable. Troopers are required to attempt de-escalation methods unless the threat is imminent.
+                </blockquote>
+
+                <div class="space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-chp-goldLight">Escalation Stages (Top to Bottom):</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-chp-border">
+                            <span class="w-7 h-7 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                            <span class="text-sm font-semibold text-white">Physical Force</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-chp-border">
+                            <span class="w-7 h-7 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                            <span class="text-sm font-semibold text-white">Use of Pepper Spray</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-chp-border">
+                            <span class="w-7 h-7 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                            <span class="text-sm font-semibold text-white">Deployment of a Taser</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-red-500/40">
+                            <span class="w-7 h-7 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-tactical font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                            <span class="text-sm font-semibold text-white">Discharging / Firing a Departmental Firearm</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Starting from the top to bottom, Troopers are expected to escalate between these stages. Some can be skipped if posed at immediate danger in which they require the use of it.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-chp-border/80">
+                    <div class="p-4 rounded-xl bg-red-950/25 border border-red-500/35 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <strong class="text-red-300 block uppercase text-xs tracking-wider mb-1">Last Resort Directive</strong>
+                        Firearms are usually the last resort where the suspect poses an immediate danger to a Trooper, another LEO department, or a Civilian.
+                    </div>
+                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-chp-border text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <strong class="text-chp-goldLight block uppercase text-xs tracking-wider mb-1">Hostage Situations</strong>
+                        An example could be a hostage situation, lethal is authorized if the hostage taker poses a threat and/or threatening the life of their hostage.
+                    </div>
+                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-chp-border text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <strong class="text-chp-goldLight block uppercase text-xs tracking-wider mb-1">Firing on Vehicles</strong>
+                        Firing on a suspect's vehicle is allowed, <strong>ONLY</strong> when necessary and should mostly be at the tires.
+                    </div>
+                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-chp-border text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        <strong class="text-chp-goldLight block uppercase text-xs tracking-wider mb-1">Post-Shooting Aid &amp; Crossfire</strong>
+                        Once a suspect is down by lethal, first aid should be immediately administered to the suspect unless loss of life. Discharging a firearm after a suspect has been shot down will result in an infraction. Crossfire should <strong>ALWAYS</strong> be watched in case other LEO or Civilians are nearby.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stages A–D -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">A. Use of Physical Force</h2>
+                        <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 1</span>
+                    </div>
+                    <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        Physical Force is the act of using your body to restrain someone, and the amount of physical force may vary depending on situation to situation, but the amount should <strong>ALWAYS</strong> be reasonable. Physical Force shall only be authorized if the following scenarios occur:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Suspect is Attempting or is Resisting Arrest</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Refusing to Cooperate</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Attempting/intending to physically injure a Civilian or Officer</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Restraining a Suspect</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Use of Pepper Spray</span></li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">B. Use of Pepper Spray</h2>
+                        <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 2</span>
+                    </div>
+                    <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        Pepper Spray is a non-lethal weapon causing a burning sensation inside of someone's eyes once sprayed, causing them temporary blindness or a burning feeling. This should be used before a taser and if one of the following happens:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Suspect is attempting to Flee</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Suspect is extremely hostile towards you and another civilian</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-chp-gold shrink-0 mt-0.5"></i><span>Poses a threat to you, another Officer, or a Civilian</span></li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">C. Deployment of a Taser</h2>
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/15 border border-blue-400/35 text-blue-300 text-xs font-bold uppercase">Stage 3</span>
+                    </div>
+                    <blockquote class="border-l-2 border-blue-400 pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        A taser is a non-lethal weapon used to end foot pursuits and restrain suspects from assaulting another person. This is a high-voltage weapon causing paralysis for a short amount of time. This should <strong>NOT</strong> be a first resort to any situation unless necessary and should only be used <strong>IF</strong>:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect is actively fleeing by foot</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect is in possession of a Melee with intent to use it against you or others to cause great bodily harm or death</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect has intent to assault you, another Officer, or a Civilian</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i><span>Suspect is failing to comply, however this should be rarely used at this high of a stage</span></li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl bg-chp-card border border-red-500/45 p-6 shadow-lg space-y-4 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">D. Deadly Force / Discharge of a Firearm</h2>
+                        <span class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase">Stage 4 • Final Resort</span>
+                    </div>
+                    <blockquote class="border-l-2 border-red-400 pl-3.5 text-sm text-slate-300 leading-relaxed">
+                        Deadly force is the discharge and firing of a gun. <strong>This is the LAST and FINAL resort option.</strong> This is only used if the steps before are way past and the suspect poses an immediate danger in which another LEO or Civilian can be killed or the aggression/intent to do so. Please remember: you must at least attempt de-escalation methods before firing unless you are not given the option to. This should be used if:
+                    </blockquote>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i><span>Suspect is posing an immediate danger or threat to you or someone else that may cause great bodily harm or death</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i><span>Suspect has intent to use deadly force</span></li>
+                        <li class="flex items-start gap-2.5"><i data-lucide="chevron-right" class="w-4 h-4 text-red-400 shrink-0 mt-0.5"></i><span>Suspect is attempting to flee after committing a major felony and poses an immediate danger to the public upon escape or to you (Tennessee v. Garner)</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- E. What is Tennessee v. Garner? -->
+            <div class="rounded-2xl bg-gradient-to-br from-chp-card via-chp-surface to-chp-card border-2 border-chp-gold/45 p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-chp-goldLight uppercase tracking-wide">
+                        E. What is Tennessee v. Garner?
+                    </h2>
+                    <span class="px-3 py-1 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase self-start sm:self-auto">
+                        1985 Federal Ruling
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-red-500/35 space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-300 block">Fleeing Non-Dangerous Suspects</span>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            Tennessee v. Garner was a federal court case held in 1985, where it was ruled Police Officers regardless of agency, cannot use deadly force to stop a fleeing unarmed and non-dangerous suspect.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-chp-gold/35 space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-chp-goldLight block">When Deadly Force Is Authorized</span>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            <strong>HOWEVER</strong> also considering this case, it was ruled that the use of Deadly Force <strong>IS</strong> authorized if the Officer believes the suspect fleeing poses a significant threat of death or great bodily harm to the Officer or other civilians.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-blue-400/35 space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-300 block">Announcement &amp; Support</span>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            If possible, a warning by the Officer or another should be announced before using your firearm. Further questions regarding this topic or confusions can be addressed via a general support ticket.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-chp-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm">
+                    <div class="text-slate-300">
+                        <strong class="text-white">Signed,</strong> <em class="text-chp-goldLight">Office of the Commissioners</em>
+                    </div>
+                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-chp-gold/15 hover:bg-chp-gold/25 text-chp-goldLight border border-chp-gold/40 font-semibold transition">
+                        <i data-lucide="life-buoy" class="w-4 h-4"></i>
+                        <span>Open General Support Ticket</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-chp-surface border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="index.html" class="hover:text-white transition">Main Page</a>
+                <a href="codes.html" class="hover:text-white transition">10 &amp; 11 Codes</a>
+                <a href="use-of-force.html" class="text-chp-goldLight hover:underline">Use of Force</a>
+                <a href="public-affairs.html" class="hover:text-white transition">Public Affairs Office</a>
+                <a href="chain-of-command.html" class="hover:text-white transition">Chain of Command</a>
+                <a href="transfer-policy.html" class="hover:text-white transition">Transfer Policy</a>
+                <a href="divisions.html" class="hover:text-white transition">Divisions</a>
+                <a href="certifications.html" class="hover:text-white transition">Certifications</a>
+                <a href="copyright.html" class="hover:text-white transition">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
