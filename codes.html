@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 &amp; 11 Radio Codes | California Highway Patrol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        chp: {
+                            navy: '#060D1A',
+                            surface: '#0C1629',
+                            card: '#111E36',
+                            border: '#1E3154',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D060',
+                            goldDark: '#A6851E',
+                            blue: '#1E40AF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3 gap-3">
+                <a href="index.html" class="flex items-center gap-3 group shrink-0">
+                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
+                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                        </span>
+                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
+                            10 &amp; 11 Radio Codes
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-chp-gold"></i>
+                        <span>Main Page</span>
+                    </a>
+                    <a href="use-of-force.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-blue-300"></i>
+                        <span>Use of Force</span>
+                    </a>
+                    <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                        <span>Public Affairs Office</span>
+                    </a>
+                    <a href="chain-of-command.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-blue-300"></i>
+                        <span>Chain of Command</span>
+                    </a>
+                    <a href="transfer-policy.html" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-300"></i>
+                        <span>Transfer Policy</span>
+                    </a>
+                    <a href="divisions.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="layers" class="w-4 h-4 text-blue-300"></i>
+                        <span>Divisions</span>
+                    </a>
+                    <a href="certifications.html" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="award" class="w-4 h-4 text-blue-300"></i>
+                        <span>Certifications</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 10 & 11 RADIO CODES SECTION -->
+    <main class="py-14 lg:py-20 bg-chp-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div>
+                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Radio Communications</span>
+                    <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
+                        10 &amp; 11 Radio Codes
+                    </h1>
+                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                        Click any code card to copy it. Emergency and confidential codes are highlighted for quick dispatch reference.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="code-search" type="text" oninput="renderCodes()" placeholder="Search code or meaning..." class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl bg-chp-card border border-chp-border focus:border-chp-gold focus:outline-none text-sm text-white placeholder-slate-400">
+                    </div>
+                    <div class="inline-flex rounded-xl bg-chp-card p-1 border border-chp-border">
+                        <button data-filter="all" onclick="setCodeFilter('all')" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-chp-gold text-chp-navy transition">All (54)</button>
+                        <button data-filter="10" onclick="setCodeFilter('10')" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">10-Codes</button>
+                        <button data-filter="11" onclick="setCodeFilter('11')" class="code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">11-Codes</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="codes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+            <p id="codes-empty" class="hidden text-center text-slate-400 py-10 text-sm">No matching radio codes found.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-chp-navy border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="index.html" class="hover:text-white transition">Main Page</a>
+                <a href="codes.html" class="text-chp-goldLight hover:underline">10 &amp; 11 Codes</a>
+                <a href="use-of-force.html" class="hover:text-white transition">Use of Force</a>
+                <a href="public-affairs.html" class="hover:text-white transition">Public Affairs Office</a>
+                <a href="chain-of-command.html" class="hover:text-white transition">Chain of Command</a>
+                <a href="transfer-policy.html" class="hover:text-white transition">Transfer Policy</a>
+                <a href="divisions.html" class="hover:text-white transition">Divisions</a>
+                <a href="certifications.html" class="hover:text-white transition">Certifications</a>
+                <a href="copyright.html" class="hover:text-white transition">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const radioCodes = [
+            { code: '10-1', meaning: 'Reception poor.' },
+            { code: '10-2', meaning: 'Reception good.' },
+            { code: '10-4', meaning: 'Message received.' },
+            { code: '10-5', meaning: 'Relay message.' },
+            { code: '10-6', meaning: 'Busy, stand by.' },
+            { code: '10-7', meaning: 'Out of service.' },
+            { code: '10-8', meaning: 'In service.' },
+            { code: '10-9', meaning: 'Repeat transmission.' },
+            { code: '10-10', meaning: 'Off duty.' },
+            { code: '10-11', meaning: 'Identify mobile frequency - KA4993 ("S" Channel).' },
+            { code: '10-13', meaning: 'Advise road or weather conditions.' },
+            { code: '10-14', meaning: 'Provide escort.' },
+            { code: '10-15', meaning: 'Prisoner in custody.' },
+            { code: '10-17', meaning: 'Relay papers, supplies, etc.' },
+            { code: '10-19', meaning: 'Return to (specify location).' },
+            { code: '10-20', meaning: 'Location requested.' },
+            { code: '10-21', meaning: 'Telephone.' },
+            { code: '10-22', meaning: 'Disregard (message or assignment).' },
+            { code: '10-23', meaning: 'Stand by.' },
+            { code: '10-28', meaning: 'Request for registration.' },
+            { code: '10-29', meaning: 'Check for wants (person, vehicle, or object).' },
+            { code: '10-30', meaning: 'Improper radio traffic.' },
+            { code: '10-31', meaning: 'Suicidal subject.', urgent: true },
+            { code: '10-35', meaning: 'Officer needs backup, suspect is present.', urgent: true },
+            { code: '10-36', meaning: 'Confidential information.' },
+            { code: '10-36A', meaning: 'Confidential information, subject possibly armed.', urgent: true },
+            { code: '10-36F', meaning: 'Confidential information, possible felony wants.' },
+            { code: '10-36M', meaning: 'Confidential information, possible misdemeanor wants.' },
+            { code: '10-36P', meaning: 'Confidential information, subject possibly on parole, probation, or post-release community supervision.' },
+            { code: '10-37', meaning: 'What time is it?' },
+            { code: '10-39', meaning: 'Message or item delivered.' },
+            { code: '10-97', meaning: 'Arrived at scene.' },
+            { code: '10-98', meaning: 'Assignment completed.' },
+            { code: '11-10', meaning: 'Take a report.' },
+            { code: '11-24', meaning: 'Abandoned vehicle.' },
+            { code: '11-25', meaning: 'Traffic hazard (specify type).' },
+            { code: '11-26', meaning: 'Disabled vehicle, occupied.' },
+            { code: '11-27', meaning: 'DL check.' },
+            { code: '11-41', meaning: 'Ambulance.' },
+            { code: '11-44', meaning: 'Fatality.', urgent: true },
+            { code: '11-48', meaning: 'Provide transportation (person).' },
+            { code: '11-66', meaning: 'Defective traffic signals (describe).' },
+            { code: '11-79', meaning: 'Traffic crash - ambulance rolling.' },
+            { code: '11-80', meaning: 'Traffic crash - major injury.', urgent: true },
+            { code: '11-81', meaning: 'Traffic crash - minor injury.' },
+            { code: '11-82', meaning: 'Traffic crash - no injury.' },
+            { code: '11-83', meaning: 'Traffic crash - unknown injury.' },
+            { code: '11-84', meaning: 'Direct traffic.' },
+            { code: '11-85', meaning: 'Tow truck.' },
+            { code: '11-86', meaning: 'Bomb threat.', urgent: true },
+            { code: '11-87', meaning: 'Bomb found.', urgent: true },
+            { code: '11-98', meaning: 'Meet.' },
+            { code: '11-99', meaning: 'Officer requires help, emergency.', urgent: true }
+        ];
+
+        let currentCodeFilter = 'all';
+
+        function setCodeFilter(filter) {
+            currentCodeFilter = filter;
+            document.querySelectorAll('.code-filter-btn').forEach(btn => {
+                const active = btn.dataset.filter === filter;
+                btn.className = active
+                    ? 'code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-chp-gold text-chp-navy transition'
+                    : 'code-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            });
+            renderCodes();
+        }
+
+        function renderCodes() {
+            const query = document.getElementById('code-search').value.trim().toLowerCase();
+            const filtered = radioCodes.filter(item => {
+                const matchesSeries = currentCodeFilter === 'all' || item.code.startsWith(currentCodeFilter + '-');
+                const matchesQuery = !query || item.code.toLowerCase().includes(query) || item.meaning.toLowerCase().includes(query);
+                return matchesSeries && matchesQuery;
+            });
+
+            const grid = document.getElementById('codes-grid');
+            const empty = document.getElementById('codes-empty');
+            empty.classList.toggle('hidden', filtered.length > 0);
+
+            grid.innerHTML = filtered.map(item => `
+                <button onclick="copyTextToClipboard('${item.code} - ${item.meaning.replace(/'/g, "\\'")}', 'Copied ${item.code}')" class="text-left p-4 rounded-xl bg-chp-card hover:bg-chp-navy border ${item.urgent ? 'border-red-500/50 hover:border-red-400' : 'border-chp-border hover:border-chp-gold/50'} transition flex items-start gap-3.5">
+                    <span class="px-2.5 py-1 rounded-lg font-tactical font-bold text-sm shrink-0 ${item.urgent ? 'bg-red-500/20 text-red-300 border border-red-500/40' : 'bg-chp-gold/15 text-chp-goldLight border border-chp-gold/30'}">
+                        ${item.code}
+                    </span>
+                    <span class="text-sm text-slate-200 leading-snug">${item.meaning}</span>
+                </button>
+            `).join('');
+        }
+
+        function copyTextToClipboard(text, message) {
+            navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => showToast('Could not copy automatically.'));
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl bg-chp-card border border-chp-gold/50 text-white text-xs font-semibold shadow-xl';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 2500);
+        }
+
+        renderCodes();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
