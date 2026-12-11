@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Changes | California Highway Patrol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        chp: {
+                            navy: '#060D1A',
+                            surface: '#0C1629',
+                            card: '#111E36',
+                            border: '#1E3154',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D060',
+                            goldDark: '#A6851E',
+                            blue: '#1E40AF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy min-h-screen flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 flex items-center justify-center shrink-0">
+                    <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)]">
+                        <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
+                        <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
+                        <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
+                        <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                    </svg>
+                </div>
+                <div>
+                    <span class="block font-tactical text-xl font-bold tracking-wider text-white leading-none">
+                        WEBSITE <span class="text-chp-gold">CHANGES</span>
+                    </span>
+                    <span class="block text-[11px] text-slate-400 uppercase tracking-widest mt-0.5">
+                        California Highway Patrol
+                    </span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2.5">
+                <a href="public-affairs.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                    <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                    <span>Public Affairs Office</span>
+                </a>
+                <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-chp-goldLight border border-chp-gold/40 font-semibold text-sm transition">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+        <div>
+            <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Change Log</span>
+            <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
+                Website Changes
+            </h1>
+            <p class="text-slate-400 text-sm sm:text-base mt-1">
+                Showing the 5 most recent <code class="text-chp-goldLight">WEBSITE CHANGE LETTER:</code> entries.
+            </p>
+        </div>
+
+        <!-- Optional Quick Logger for WEBSITE CHANGE LETTER: -->
+        <form id="change-letter-form" onsubmit="addChangeLetter(event)" class="rounded-2xl bg-chp-card border border-chp-gold/35 p-6 shadow-xl space-y-4">
+            <label for="change-letter-input" class="block text-xs font-bold uppercase tracking-wider text-chp-goldLight">
+                Log a Website Change Letter
+            </label>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input id="change-letter-input" type="text" required placeholder="WEBSITE CHANGE LETTER: Updated section..." class="flex-1 rounded-xl bg-chp-navy border border-chp-border focus:border-chp-gold focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-sm hover:brightness-110 transition shrink-0">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Add Entry</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- 5 Most Recent Change Letters -->
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">
+                    5 Most Recent Entries
+                </h2>
+                <span id="change-count" class="text-xs font-semibold text-chp-goldLight">1 / 5 shown</span>
+            </div>
+            <div id="changes-list" class="space-y-3"></div>
+        </div>
+    </main>
+
+    <footer class="bg-chp-surface border-t border-chp-border py-8 text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>California Highway Patrol • Website Changes</span>
+            <a href="index.html" class="text-chp-goldLight hover:underline">Return to Main Page</a>
+        </div>
+    </footer>
+
+    <script>
+        const CHANGES_STORAGE_KEY = 'chp_website_change_letters_v1';
+        const INITIAL_CHANGE_LETTERS = [
+            'Added website changes page, fixed buttons that are in the wrong place, added public announcements on the main page.'
+        ];
+
+        function normalizeChangeText(raw) {
+            const trimmed = String(raw || '').trim();
+            return trimmed.replace(/^WEBSITE CHANGE LETTER:\s*/i, '').trim();
+        }
+
+        function loadChangeLetters() {
+            try {
+                const raw = localStorage.getItem(CHANGES_STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(CHANGES_STORAGE_KEY, JSON.stringify(INITIAL_CHANGE_LETTERS.slice(0, 5)));
+                    return INITIAL_CHANGE_LETTERS.slice(0, 5);
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed.slice(0, 5) : INITIAL_CHANGE_LETTERS.slice(0, 5);
+            } catch {
+                return INITIAL_CHANGE_LETTERS.slice(0, 5);
+            }
+        }
+
+        function saveChangeLetters(list) {
+            try {
+                localStorage.setItem(CHANGES_STORAGE_KEY, JSON.stringify(list.slice(0, 5)));
+            } catch {
+                // Ignore storage quota errors
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function renderChangeLetters() {
+            const items = loadChangeLetters().slice(0, 5);
+            const listEl = document.getElementById('changes-list');
+            const countEl = document.getElementById('change-count');
+
+            countEl.textContent = `${items.length} / 5 shown`;
+            listEl.innerHTML = items.map((entry, index) => `
+                <article class="rounded-2xl bg-chp-card border border-chp-border p-5 shadow-md space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="font-bold uppercase tracking-wider text-chp-goldLight">WEBSITE CHANGE LETTER:</span>
+                        <span class="text-slate-400">#${index + 1}</span>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed">${escapeHtml(entry)}</p>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function addChangeLetter(event) {
+            event.preventDefault();
+            const input = document.getElementById('change-letter-input');
+            const cleaned = normalizeChangeText(input.value);
+            if (!cleaned) return;
+
+            const updated = [cleaned, ...loadChangeLetters()].slice(0, 5);
+            saveChangeLetters(updated);
+            input.value = '';
+            renderChangeLetters();
+        }
+
+        renderChangeLetters();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
