@@ -219,7 +219,7 @@
                         Post Public Affairs Media
                     </h2>
                     <p class="text-slate-200 text-xs sm:text-sm">
-                        Enter the access code to publish <strong>1 image per 24 hours</strong>. The feed automatically displays only the <strong>15 most recent images</strong>.
+                        Enter the access code to publish <strong>1 image per 24 hours</strong> to the gallery (showing the <strong>15 most recent images</strong>). Uploaded photos are automatically sized to fit browser storage.
                     </p>
                 </div>
                 <span id="daily-limit-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-200 text-xs font-semibold uppercase tracking-wider self-start sm:self-auto shrink-0">
@@ -325,14 +325,14 @@
                 </a>
             </div>
 
-            <div id="spotlight-card" class="rounded-2xl overflow-hidden border border-red-500/45 bg-chp-card shadow-2xl cursor-pointer">
+            <div class="rounded-2xl overflow-hidden border border-red-500/45 bg-chp-card shadow-2xl cursor-pointer" onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Most Recent Channel Media', 'Discord Channel: 1431416920770482258 / 1431416922976682125')">
                 <img id="recent-channel-img" src="Screenshot_2026-07-18_001622.png" alt="Most Recent Image from CHP Discord Channel" onerror="handleImageFallback(this)" class="w-full max-h-[560px] object-cover">
                 <div class="img-fallback hidden w-full min-h-[240px] flex-col items-center justify-center p-6 text-center bg-chp-card">
                     <span class="font-tactical text-xl font-bold text-red-200 uppercase">Most Recent Channel Image</span>
-                    <span id="spotlight-fallback-src" class="text-xs text-slate-400 mt-1">Screenshot_2026-07-18_001622.png</span>
+                    <span class="text-xs text-slate-400 mt-1">Screenshot_2026-07-18_001622.png</span>
                 </div>
                 <div class="p-4 sm:p-5 bg-chp-surface border-t border-chp-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="text-slate-100 font-semibold">Latest Channel Capture: <span id="spotlight-label" class="text-red-300">Screenshot_2026-07-18_001622.png</span></span>
+                    <span class="text-slate-100 font-semibold">Latest Channel Capture: <span class="text-red-300">Screenshot_2026-07-18_001622.png</span></span>
                     <span class="text-emerald-300">Click image to expand</span>
                 </div>
             </div>
@@ -369,11 +369,13 @@
     </footer>
 
     <script>
+        const recentChannelImage = 'Screenshot_2026-07-18_001622.png';
         const PAO_ACCESS_CODE = 'PAO1234SIMPLY';
         const PAO_POSTS_STORAGE_KEY = 'chp_pao_custom_posts_v1';
         const PAO_LAST_POST_STORAGE_KEY = 'chp_pao_last_post_v1';
         const ONE_DAY_MS = 24 * 60 * 60 * 1000;
         const MAX_DISPLAY_IMAGES = 15;
+        let sessionOnlyPosts = [];
 
         const paoMedia = [
             { src: 'Screenshot_2026-07-18_001622.png', title: 'Channel Media — Screenshot_2026-07-18_001622.png', caption: 'California Highway Patrol — Public Affairs' },
@@ -414,8 +416,8 @@
         }
 
         function getRecentMediaList() {
-            const customPosts = loadCustomPosts();
-            return [...customPosts, ...paoMedia].slice(0, MAX_DISPLAY_IMAGES);
+            const combined = [...sessionOnlyPosts, ...loadCustomPosts(), ...paoMedia];
+            return combined.slice(0, MAX_DISPLAY_IMAGES);
         }
 
         function getRemainingCooldownMs() {
@@ -460,35 +462,12 @@
             }
         }
 
-        function renderSpotlight(latestItem) {
-            const card = document.getElementById('spotlight-card');
-            const img = document.getElementById('recent-channel-img');
-            const fallback = card && card.querySelector('.img-fallback');
-            const fallbackSrc = document.getElementById('spotlight-fallback-src');
-            const label = document.getElementById('spotlight-label');
-            if (!card || !img || !latestItem) return;
-
-            if (fallback) {
-                fallback.classList.add('hidden');
-                fallback.classList.remove('flex');
-            }
-            img.classList.remove('hidden');
-            img.src = latestItem.src;
-            img.alt = latestItem.title;
-
-            if (fallbackSrc) {
-                fallbackSrc.textContent = latestItem.src.startsWith('data:') ? latestItem.title : latestItem.src;
-            }
-            if (label) {
-                label.textContent = latestItem.src.startsWith('data:') ? latestItem.title : latestItem.src;
-            }
-
-            card.onclick = () => {
-                openLightbox(latestItem.src, latestItem.title, latestItem.caption);
-            };
-        }
-
         function renderPaoGallery() {
+            const recentImg = document.getElementById('recent-channel-img');
+            if (recentImg && recentChannelImage) {
+                recentImg.src = recentChannelImage;
+            }
+
             const avatar = document.getElementById('pao-chief-avatar');
             if (avatar && chiefAvatarUrl) {
                 avatar.onload = () => avatar.classList.remove('hidden');
@@ -497,10 +476,6 @@
             }
 
             const recentList = getRecentMediaList();
-            if (recentList.length > 0) {
-                renderSpotlight(recentList[0]);
-            }
-
             const grid = document.getElementById('pao-gallery');
             grid.innerHTML = recentList.map(item => {
                 const subText = item.src.startsWith('data:') ? 'Uploaded Image' : item.src;
@@ -520,10 +495,31 @@
             }).join('');
         }
 
-        function readFileAsDataUrl(file) {
+        function compressImageFile(file, maxWidth = 1280, quality = 0.78) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            resolve(reader.result);
+                            return;
+                        }
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = () => reject(new Error('Could not decode image file.'));
+                    img.src = reader.result;
+                };
                 reader.onerror = () => reject(new Error('Could not read file.'));
                 reader.readAsDataURL(file);
             });
@@ -561,10 +557,10 @@
             let imageSrc = typedUrl;
             if (selectedFile) {
                 try {
-                    imageSrc = await readFileAsDataUrl(selectedFile);
+                    imageSrc = await compressImageFile(selectedFile);
                 } catch (_) {
                     statusEl.className = 'text-xs sm:text-sm text-red-300 font-semibold';
-                    statusEl.textContent = 'Could not read the selected image file.';
+                    statusEl.textContent = 'Could not process the selected image file.';
                     return;
                 }
             }
@@ -582,15 +578,18 @@
                 postedAt: Date.now()
             };
 
+            let savedToStorage = true;
             try {
                 const updatedPosts = [newPost, ...loadCustomPosts()].slice(0, MAX_DISPLAY_IMAGES);
                 saveCustomPosts(updatedPosts);
-                localStorage.setItem(PAO_LAST_POST_STORAGE_KEY, String(Date.now()));
             } catch (_) {
-                statusEl.className = 'text-xs sm:text-sm text-red-300 font-semibold';
-                statusEl.textContent = 'Image is too large for browser storage. Use a smaller image or an image URL.';
-                return;
+                savedToStorage = false;
+                sessionOnlyPosts = [newPost, ...sessionOnlyPosts].slice(0, MAX_DISPLAY_IMAGES);
             }
+
+            try {
+                localStorage.setItem(PAO_LAST_POST_STORAGE_KEY, String(Date.now()));
+            } catch (_) {}
 
             codeInput.value = '';
             titleInput.value = '';
@@ -599,7 +598,9 @@
             captionInput.value = '';
 
             statusEl.className = 'text-xs sm:text-sm text-emerald-300 font-semibold';
-            statusEl.textContent = 'Published! Feed updated to show the 15 most recent images.';
+            statusEl.textContent = savedToStorage
+                ? 'Published to gallery (latest 15 shown). Discord spotlight remains unchanged.'
+                : 'Published for this session (image was too large to save across reloads).';
 
             updateDailyLimitBadge();
             renderPaoGallery();
