@@ -19,14 +19,14 @@
                     },
                     colors: {
                         chp: {
-                            navy: '#060D1A',
-                            surface: '#0C1629',
-                            card: '#111E36',
-                            border: '#1E3154',
-                            gold: '#D4AF37',
-                            goldLight: '#F3D060',
-                            goldDark: '#A6851E',
-                            blue: '#1E40AF',
+                            navy: '#07170E',
+                            surface: '#0C2417',
+                            card: '#123220',
+                            border: '#1F4D33',
+                            gold: '#DC2626',
+                            goldLight: '#FCA5A5',
+                            goldDark: '#991B1B',
+                            blue: '#15803D',
                         }
                     }
                 }
@@ -35,76 +35,57 @@
     </script>
 
     <style>
-        .holiday-ribbon {
-            height: 4px;
-            width: 100%;
-            background: repeating-linear-gradient(
-                90deg,
-                #991b1b 0px,
-                #991b1b 22px,
-                #f3d060 22px,
-                #f3d060 30px,
-                #15803d 30px,
-                #15803d 52px,
-                #f3d060 52px,
-                #f3d060 60px
-            );
-        }
-
-        .snow-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .snowflake {
-            position: absolute;
-            top: -12px;
-            color: rgba(248, 250, 252, 0.45);
-            user-select: none;
-            animation: chpSnowFall linear infinite;
-        }
-
-        @keyframes chpSnowFall {
+        @keyframes snowflakeFall {
             0% {
-                transform: translateY(-12px) translateX(0);
+                transform: translateY(-10vh) translateX(0px);
                 opacity: 0;
             }
             15% {
-                opacity: 0.7;
+                opacity: 0.75;
             }
             85% {
-                opacity: 0.7;
+                opacity: 0.75;
             }
             100% {
                 transform: translateY(105vh) translateX(24px);
                 opacity: 0;
             }
         }
-
+        .snowflake {
+            position: fixed;
+            top: -10vh;
+            color: rgba(248, 250, 252, 0.55);
+            pointer-events: none;
+            z-index: 30;
+            user-select: none;
+            animation-name: snowflakeFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
             .snowflake {
-                animation: none;
                 display: none;
             }
         }
     </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden relative">
-    <div class="holiday-ribbon" aria-hidden="true"></div>
-    <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-red-600 selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Subtle Festive Snowflakes -->
+    <div id="snow-layer" aria-hidden="true"></div>
+
+    <!-- Holiday Garland Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-emerald-500 to-red-600"></div>
 
     <!-- Lightbox Modal -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-200" onclick="closeLightbox(event)">
-        <div class="relative max-w-5xl w-full bg-chp-surface border border-chp-gold/40 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+        <div class="relative max-w-5xl w-full bg-chp-surface border border-red-500/45 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-5 py-3.5 bg-chp-navy border-b border-chp-border">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-chp-gold"></span>
-                    <h3 id="lightbox-title" class="font-tactical text-lg font-bold tracking-wide text-chp-goldLight uppercase">Division Media</h3>
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    <h3 id="lightbox-title" class="font-tactical text-lg font-bold tracking-wide text-red-200 uppercase">Division Media</h3>
                 </div>
-                <button onclick="closeLightbox()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-chp-card transition">
+                <button onclick="closeLightbox()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-chp-card transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -112,7 +93,7 @@
                 <img id="lightbox-img" src="" alt="CHP Division Showcase" class="max-h-[75vh] w-auto object-contain">
                 <p id="lightbox-missing" class="hidden text-slate-400 text-sm p-6 text-center">Image file not found in folder. Check the file name and path.</p>
             </div>
-            <div class="px-5 py-3 bg-chp-navy border-t border-chp-border flex justify-between items-center text-xs text-slate-400">
+            <div class="px-5 py-3.5 bg-chp-navy border-t border-chp-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-slate-300">
                 <span id="lightbox-caption">California Highway Patrol — Safety, Service, and Security</span>
                 <span>Click outside or press ESC to close</span>
             </div>
@@ -120,51 +101,51 @@
     </div>
 
     <!-- Sticky Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+    <header class="sticky top-0 z-40 bg-chp-navy/95 backdrop-blur-lg border-b border-chp-border shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-18 py-3 gap-3">
-                <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
-                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
-                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
-                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
-                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
-                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+            <div class="flex items-center justify-between py-3.5 gap-3">
+                <a href="index.html" class="flex items-center gap-3 group min-w-0">
+                    <div class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_8px_rgba(220,38,38,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C2417" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#15803D" stroke="#DC2626" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
                         </svg>
                     </div>
-                    <div>
-                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span> 🎄
+                    <div class="min-w-0">
+                        <span class="block font-tactical text-lg sm:text-2xl font-bold tracking-wider text-white leading-none truncate">
+                            CALIFORNIA <span class="text-red-400">HIGHWAY PATROL</span>
                         </span>
-                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            Department Divisions • Holiday Edition
+                        <span class="block text-[10px] sm:text-[11px] font-medium tracking-wider text-emerald-300 uppercase mt-1 truncate">
+                            Department Divisions • Holiday Patrol
                         </span>
                     </div>
                 </a>
 
-                <div class="flex items-center gap-2 flex-wrap justify-end">
-                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-chp-gold"></i>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-red-200 hover:text-white border border-red-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-red-300"></i>
                         <span>Main Page</span>
                     </a>
-                    <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                    <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="camera" class="w-4 h-4 text-emerald-300"></i>
                         <span>Public Affairs Office</span>
                     </a>
-                    <a href="chain-of-command.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="git-branch" class="w-4 h-4 text-blue-300"></i>
+                    <a href="chain-of-command.html" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-emerald-300"></i>
                         <span>Chain of Command</span>
                     </a>
-                    <a href="transfer-policy.html" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-300"></i>
+                    <a href="transfer-policy.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-emerald-300"></i>
                         <span>Transfer Policy</span>
                     </a>
-                    <a href="codes-and-policy.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="shield-alert" class="w-4 h-4 text-blue-300"></i>
+                    <a href="codes-and-policy.html" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-300"></i>
                         <span>Use of Force &amp; 10-11 Codes</span>
                     </a>
-                    <a href="certifications.html" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="award" class="w-4 h-4 text-blue-300"></i>
+                    <a href="certifications.html" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="award" class="w-4 h-4 text-emerald-300"></i>
                         <span>Certifications</span>
                     </a>
                 </div>
@@ -173,17 +154,23 @@
     </header>
 
     <!-- Main Content -->
-    <main class="relative z-10 py-14 lg:py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
-                    <i data-lucide="snowflake" class="w-3.5 h-3.5 text-chp-goldLight"></i>
-                    <span>Specialized Units • Season's Greetings</span>
+    <main class="flex-1 py-12 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chp-card border border-emerald-500/40 text-emerald-200 text-xs font-semibold tracking-wider uppercase">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Specialized Units</span>
+                    </div>
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold tracking-wider uppercase">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-300"></i>
+                        <span>Merry Christmas • Safe Travels</span>
+                    </div>
                 </div>
-                <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                    Department <span class="text-chp-goldLight">Divisions</span>
+                <h1 class="font-tactical text-3xl sm:text-5xl font-bold text-white uppercase tracking-wide leading-tight">
+                    Department <span class="text-red-400">Divisions</span>
                 </h1>
-                <p class="text-slate-300 text-sm sm:text-base mt-2">
+                <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
                     Specialized operational units supporting highway patrol, tactical response, investigations, and commercial enforcement.
                 </p>
             </div>
@@ -193,18 +180,18 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 bg-chp-surface border-t border-chp-gold/25 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <footer class="bg-chp-surface border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Happy Holidays • California State Roleplay
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Merry Christmas &amp; Happy Holidays
             </div>
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center gap-5">
                 <a href="index.html" class="hover:text-white transition">Main Page</a>
                 <a href="public-affairs.html" class="hover:text-white transition">Public Affairs Office</a>
                 <a href="chain-of-command.html" class="hover:text-white transition">Chain of Command</a>
                 <a href="transfer-policy.html" class="hover:text-white transition">Transfer Policy</a>
                 <a href="codes-and-policy.html" class="hover:text-white transition">Use of Force &amp; 10-11 Codes</a>
-                <a href="divisions.html" class="text-chp-goldLight hover:underline">Divisions</a>
+                <a href="divisions.html" class="text-red-300 hover:underline">Divisions</a>
                 <a href="certifications.html" class="hover:text-white transition">Certifications</a>
                 <a href="copyright.html" class="hover:text-white transition">Copyright Intent</a>
             </div>
@@ -269,19 +256,19 @@
         function renderDivisions() {
             const grid = document.getElementById('divisions-grid');
             grid.innerHTML = divisions.map(div => `
-                <div class="rounded-2xl bg-chp-card/95 border border-chp-border hover:border-emerald-400/50 overflow-hidden shadow-lg flex flex-col group transition">
+                <div class="rounded-2xl bg-chp-card hover:bg-emerald-950/60 border border-chp-border hover:border-red-400/50 overflow-hidden shadow-lg flex flex-col group transition">
                     <div class="aspect-video bg-chp-surface overflow-hidden cursor-pointer relative" onclick="openLightbox('${div.img}', '${div.name}', '${div.desc}')">
                         <img src="${div.img}" alt="${div.name}" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-chp-surface">
-                            <span class="font-tactical text-lg font-bold text-chp-goldLight uppercase">${div.name}</span>
+                            <span class="font-tactical text-lg font-bold text-red-200 uppercase">${div.name}</span>
                             <span class="text-xs text-slate-400 mt-1">${div.img}</span>
                         </div>
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-950/90 border border-red-500/35 text-chp-goldLight text-xs font-bold uppercase pointer-events-none">${div.tag}</span>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/90 border border-red-500/40 text-red-200 text-xs font-bold uppercase pointer-events-none">${div.tag}</span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
                             <h2 class="font-tactical text-xl font-bold text-white uppercase tracking-wide">${div.name}</h2>
-                            <p class="text-slate-300 text-sm mt-1.5 leading-relaxed">${div.desc}</p>
+                            <p class="text-slate-200 text-sm mt-1.5 leading-relaxed">${div.desc}</p>
                         </div>
                     </div>
                 </div>
@@ -319,21 +306,24 @@
             if (e.key === 'Escape') closeLightbox();
         });
 
-        (function initSnow() {
-            const snowLayer = document.getElementById('snow-layer');
-            if (!snowLayer) return;
-            for (let i = 0; i < 20; i++) {
+        function initSnowflakes() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const layer = document.getElementById('snow-layer');
+            if (!layer) return;
+            const count = 24;
+            for (let i = 0; i < count; i++) {
                 const flake = document.createElement('span');
                 flake.className = 'snowflake';
                 flake.textContent = '❄';
-                flake.style.left = (Math.random() * 100) + '%';
-                flake.style.fontSize = (Math.random() * 9 + 10) + 'px';
-                flake.style.animationDuration = (Math.random() * 8 + 9) + 's';
-                flake.style.animationDelay = (Math.random() * 8) + 's';
-                snowLayer.appendChild(flake);
+                flake.style.left = `${(i * 4.2) % 100}%`;
+                flake.style.fontSize = `${10 + (i % 4) * 4}px`;
+                flake.style.animationDuration = `${8 + (i % 7) * 2}s`;
+                flake.style.animationDelay = `${-((i * 1.3) % 10)}s`;
+                layer.appendChild(flake);
             }
-        })();
+        }
 
+        initSnowflakes();
         renderDivisions();
         lucide.createIcons();
     </script>
