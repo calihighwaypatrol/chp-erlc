@@ -210,6 +210,103 @@
             </div>
         </section>
 
+        <!-- Code-Protected Media Publisher (1 Post Per Day) -->
+        <section class="rounded-2xl bg-gradient-to-br from-chp-card via-chp-surface to-chp-card border border-red-500/45 p-6 sm:p-8 shadow-xl space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-chp-border pb-4">
+                <div class="space-y-1">
+                    <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Authorized Publisher</span>
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
+                        Post Public Affairs Media
+                    </h2>
+                    <p class="text-slate-200 text-xs sm:text-sm">
+                        Enter the access code to publish <strong>1 image per 24 hours</strong>. The feed automatically displays only the <strong>15 most recent images</strong>.
+                    </p>
+                </div>
+                <span id="daily-limit-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-200 text-xs font-semibold uppercase tracking-wider self-start sm:self-auto shrink-0">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-300"></i>
+                    <span>1 Post / 24h Available</span>
+                </span>
+            </div>
+
+            <form id="pao-post-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="pao-access-code" class="block text-xs font-bold uppercase tracking-wider text-red-300 mb-1.5">
+                        Access Code *
+                    </label>
+                    <input
+                        id="pao-access-code"
+                        type="password"
+                        required
+                        autocomplete="off"
+                        placeholder="Enter access code"
+                        class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-400"
+                    >
+                </div>
+
+                <div>
+                    <label for="pao-media-title" class="block text-xs font-bold uppercase tracking-wider text-red-300 mb-1.5">
+                        Media Title *
+                    </label>
+                    <input
+                        id="pao-media-title"
+                        type="text"
+                        required
+                        maxlength="80"
+                        placeholder="e.g., Holiday Highway Patrol Showcase"
+                        class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-400"
+                    >
+                </div>
+
+                <div>
+                    <label for="pao-image-url" class="block text-xs font-bold uppercase tracking-wider text-red-300 mb-1.5">
+                        Image URL or Local Filename
+                    </label>
+                    <input
+                        id="pao-image-url"
+                        type="text"
+                        placeholder="e.g., 9.png or https://..."
+                        class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-400"
+                    >
+                </div>
+
+                <div>
+                    <label for="pao-image-file" class="block text-xs font-bold uppercase tracking-wider text-red-300 mb-1.5">
+                        Or Upload Image File
+                    </label>
+                    <input
+                        id="pao-image-file"
+                        type="file"
+                        accept="image/*"
+                        class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-emerald-400 focus:outline-none px-3 py-2 text-xs sm:text-sm text-slate-200 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-900 file:text-emerald-200 hover:file:bg-emerald-800"
+                    >
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="pao-media-caption" class="block text-xs font-bold uppercase tracking-wider text-red-300 mb-1.5">
+                        Caption (Optional)
+                    </label>
+                    <input
+                        id="pao-media-caption"
+                        type="text"
+                        maxlength="140"
+                        placeholder="Short description for the gallery and lightbox"
+                        class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-emerald-400 focus:outline-none px-4 py-2.5 text-sm text-white placeholder-slate-400"
+                    >
+                </div>
+
+                <div class="md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                    <p id="pao-form-status" class="text-xs sm:text-sm text-slate-300 min-h-[1.25rem]"></p>
+                    <button
+                        type="submit"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm shadow-lg transition shrink-0"
+                    >
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>Publish Media (1 / Day)</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
         <!-- Most Recent Image from Discord Channel -->
         <section class="space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -228,14 +325,14 @@
                 </a>
             </div>
 
-            <div class="rounded-2xl overflow-hidden border border-red-500/45 bg-chp-card shadow-2xl cursor-pointer" onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Most Recent Channel Media', 'Discord Channel: 1431416920770482258 / 1431416922976682125')">
+            <div id="spotlight-card" class="rounded-2xl overflow-hidden border border-red-500/45 bg-chp-card shadow-2xl cursor-pointer">
                 <img id="recent-channel-img" src="Screenshot_2026-07-18_001622.png" alt="Most Recent Image from CHP Discord Channel" onerror="handleImageFallback(this)" class="w-full max-h-[560px] object-cover">
                 <div class="img-fallback hidden w-full min-h-[240px] flex-col items-center justify-center p-6 text-center bg-chp-card">
                     <span class="font-tactical text-xl font-bold text-red-200 uppercase">Most Recent Channel Image</span>
-                    <span class="text-xs text-slate-400 mt-1">Screenshot_2026-07-18_001622.png</span>
+                    <span id="spotlight-fallback-src" class="text-xs text-slate-400 mt-1">Screenshot_2026-07-18_001622.png</span>
                 </div>
                 <div class="p-4 sm:p-5 bg-chp-surface border-t border-chp-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="text-slate-100 font-semibold">Latest Channel Capture: <span class="text-red-300">Screenshot_2026-07-18_001622.png</span></span>
+                    <span class="text-slate-100 font-semibold">Latest Channel Capture: <span id="spotlight-label" class="text-red-300">Screenshot_2026-07-18_001622.png</span></span>
                     <span class="text-emerald-300">Click image to expand</span>
                 </div>
             </div>
@@ -246,10 +343,10 @@
             <div class="space-y-1.5">
                 <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Media Archive</span>
                 <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
-                    More Department Media
+                    More Department Media (Latest 15)
                 </h2>
                 <p class="text-slate-200 text-sm">
-                    All repository images from the Public Affairs collection.
+                    Showing the 15 most recent images in the Public Affairs feed.
                 </p>
             </div>
 
@@ -272,7 +369,11 @@
     </footer>
 
     <script>
-        const recentChannelImage = 'Screenshot_2026-07-18_001622.png';
+        const PAO_ACCESS_CODE = 'PAO1234SIMPLY';
+        const PAO_POSTS_STORAGE_KEY = 'chp_pao_custom_posts_v1';
+        const PAO_LAST_POST_STORAGE_KEY = 'chp_pao_last_post_v1';
+        const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+        const MAX_DISPLAY_IMAGES = 15;
 
         const paoMedia = [
             { src: 'Screenshot_2026-07-18_001622.png', title: 'Channel Media — Screenshot_2026-07-18_001622.png', caption: 'California Highway Patrol — Public Affairs' },
@@ -298,6 +399,58 @@
         // Add direct image URL or local filename for Chief of Public Affairs Office (SimplyDazed)
         const chiefAvatarUrl = '';
 
+        function loadCustomPosts() {
+            try {
+                const raw = localStorage.getItem(PAO_POSTS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveCustomPosts(posts) {
+            localStorage.setItem(PAO_POSTS_STORAGE_KEY, JSON.stringify(posts.slice(0, MAX_DISPLAY_IMAGES)));
+        }
+
+        function getRecentMediaList() {
+            const customPosts = loadCustomPosts();
+            return [...customPosts, ...paoMedia].slice(0, MAX_DISPLAY_IMAGES);
+        }
+
+        function getRemainingCooldownMs() {
+            try {
+                const lastPost = Number(localStorage.getItem(PAO_LAST_POST_STORAGE_KEY) || 0);
+                if (!lastPost) return 0;
+                const remaining = ONE_DAY_MS - (Date.now() - lastPost);
+                return remaining > 0 ? remaining : 0;
+            } catch (_) {
+                return 0;
+            }
+        }
+
+        function formatRemainingTime(ms) {
+            const totalMinutes = Math.ceil(ms / 60000);
+            const hours = Math.floor(totalMinutes / 60);
+            const minutes = totalMinutes % 60;
+            if (hours <= 0) return `${minutes}m`;
+            return `${hours}h ${minutes}m`;
+        }
+
+        function updateDailyLimitBadge() {
+            const badge = document.getElementById('daily-limit-badge');
+            if (!badge) return;
+            const remaining = getRemainingCooldownMs();
+            if (remaining > 0) {
+                badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold uppercase tracking-wider self-start sm:self-auto shrink-0';
+                badge.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-red-300"></i><span>Next Post in ${formatRemainingTime(remaining)}</span>`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-200 text-xs font-semibold uppercase tracking-wider self-start sm:self-auto shrink-0';
+                badge.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-300"></i><span>1 Post / 24h Available</span>`;
+            }
+            lucide.createIcons();
+        }
+
         function handleImageFallback(img) {
             img.classList.add('hidden');
             const fallback = img.parentElement && img.parentElement.querySelector('.img-fallback');
@@ -307,12 +460,35 @@
             }
         }
 
-        function renderPaoGallery() {
-            const recentImg = document.getElementById('recent-channel-img');
-            if (recentImg && recentChannelImage) {
-                recentImg.src = recentChannelImage;
+        function renderSpotlight(latestItem) {
+            const card = document.getElementById('spotlight-card');
+            const img = document.getElementById('recent-channel-img');
+            const fallback = card && card.querySelector('.img-fallback');
+            const fallbackSrc = document.getElementById('spotlight-fallback-src');
+            const label = document.getElementById('spotlight-label');
+            if (!card || !img || !latestItem) return;
+
+            if (fallback) {
+                fallback.classList.add('hidden');
+                fallback.classList.remove('flex');
+            }
+            img.classList.remove('hidden');
+            img.src = latestItem.src;
+            img.alt = latestItem.title;
+
+            if (fallbackSrc) {
+                fallbackSrc.textContent = latestItem.src.startsWith('data:') ? latestItem.title : latestItem.src;
+            }
+            if (label) {
+                label.textContent = latestItem.src.startsWith('data:') ? latestItem.title : latestItem.src;
             }
 
+            card.onclick = () => {
+                openLightbox(latestItem.src, latestItem.title, latestItem.caption);
+            };
+        }
+
+        function renderPaoGallery() {
             const avatar = document.getElementById('pao-chief-avatar');
             if (avatar && chiefAvatarUrl) {
                 avatar.onload = () => avatar.classList.remove('hidden');
@@ -320,21 +496,115 @@
                 avatar.src = chiefAvatarUrl;
             }
 
+            const recentList = getRecentMediaList();
+            if (recentList.length > 0) {
+                renderSpotlight(recentList[0]);
+            }
+
             const grid = document.getElementById('pao-gallery');
-            grid.innerHTML = paoMedia.map(item => `
-                <button onclick="openLightbox('${item.src}', '${item.title.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-red-400/50 bg-chp-card aspect-video relative text-left transition shadow-lg">
-                    <img src="${item.src}" alt="${item.title}" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-chp-card">
-                        <span class="text-xs font-bold text-red-200">${item.title}</span>
-                        <span class="text-[11px] text-slate-400 mt-1">${item.src}</span>
-                    </div>
-                    <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-chp-navy/95 via-chp-navy/70 to-transparent pointer-events-none">
-                        <span class="block text-xs font-bold text-red-200 truncate">${item.title}</span>
-                        <span class="block text-[11px] text-slate-300 truncate">${item.src}</span>
-                    </div>
-                </button>
-            `).join('');
+            grid.innerHTML = recentList.map(item => {
+                const subText = item.src.startsWith('data:') ? 'Uploaded Image' : item.src;
+                return `
+                    <button onclick="openLightbox('${item.src.replace(/'/g, "\\'")}', '${item.title.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-red-400/50 bg-chp-card aspect-video relative text-left transition shadow-lg">
+                        <img src="${item.src}" alt="${item.title}" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-chp-card">
+                            <span class="text-xs font-bold text-red-200">${item.title}</span>
+                            <span class="text-[11px] text-slate-400 mt-1">${subText}</span>
+                        </div>
+                        <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-chp-navy/95 via-chp-navy/70 to-transparent pointer-events-none">
+                            <span class="block text-xs font-bold text-red-200 truncate">${item.title}</span>
+                            <span class="block text-[11px] text-slate-300 truncate">${subText}</span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
         }
+
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Could not read file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('pao-post-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const statusEl = document.getElementById('pao-form-status');
+            const codeInput = document.getElementById('pao-access-code');
+            const titleInput = document.getElementById('pao-media-title');
+            const urlInput = document.getElementById('pao-image-url');
+            const fileInput = document.getElementById('pao-image-file');
+            const captionInput = document.getElementById('pao-media-caption');
+
+            const enteredCode = codeInput.value.trim();
+            if (enteredCode !== PAO_ACCESS_CODE) {
+                statusEl.className = 'text-xs sm:text-sm text-red-300 font-semibold';
+                statusEl.textContent = 'Invalid access code. Media was not posted.';
+                return;
+            }
+
+            const remainingMs = getRemainingCooldownMs();
+            if (remainingMs > 0) {
+                statusEl.className = 'text-xs sm:text-sm text-red-300 font-semibold';
+                statusEl.textContent = `Daily limit reached: only 1 post per 24 hours is allowed. Try again in ${formatRemainingTime(remainingMs)}.`;
+                updateDailyLimitBadge();
+                return;
+            }
+
+            const title = titleInput.value.trim();
+            const caption = captionInput.value.trim() || 'California Highway Patrol — Public Affairs';
+            const typedUrl = urlInput.value.trim();
+            const selectedFile = fileInput.files && fileInput.files[0];
+
+            let imageSrc = typedUrl;
+            if (selectedFile) {
+                try {
+                    imageSrc = await readFileAsDataUrl(selectedFile);
+                } catch (_) {
+                    statusEl.className = 'text-xs sm:text-sm text-red-300 font-semibold';
+                    statusEl.textContent = 'Could not read the selected image file.';
+                    return;
+                }
+            }
+
+            if (!imageSrc) {
+                statusEl.className = 'text-xs sm:text-sm text-red-300 font-semibold';
+                statusEl.textContent = 'Provide an image URL/filename or upload an image file.';
+                return;
+            }
+
+            const newPost = {
+                src: imageSrc,
+                title,
+                caption,
+                postedAt: Date.now()
+            };
+
+            try {
+                const updatedPosts = [newPost, ...loadCustomPosts()].slice(0, MAX_DISPLAY_IMAGES);
+                saveCustomPosts(updatedPosts);
+                localStorage.setItem(PAO_LAST_POST_STORAGE_KEY, String(Date.now()));
+            } catch (_) {
+                statusEl.className = 'text-xs sm:text-sm text-red-300 font-semibold';
+                statusEl.textContent = 'Image is too large for browser storage. Use a smaller image or an image URL.';
+                return;
+            }
+
+            codeInput.value = '';
+            titleInput.value = '';
+            urlInput.value = '';
+            fileInput.value = '';
+            captionInput.value = '';
+
+            statusEl.className = 'text-xs sm:text-sm text-emerald-300 font-semibold';
+            statusEl.textContent = 'Published! Feed updated to show the 15 most recent images.';
+
+            updateDailyLimitBadge();
+            renderPaoGallery();
+            lucide.createIcons();
+        });
 
         function openLightbox(src, title, caption) {
             const img = document.getElementById('lightbox-img');
@@ -347,7 +617,9 @@
             };
             img.onerror = () => {
                 img.classList.add('hidden');
-                missing.textContent = `Could not load "${src}". Make sure the file exists in your project folder.`;
+                missing.textContent = src.startsWith('data:')
+                    ? 'Could not display uploaded image.'
+                    : `Could not load "${src}". Make sure the file exists in your project folder or check the URL.`;
                 missing.classList.remove('hidden');
             };
             img.src = src;
@@ -384,6 +656,7 @@
         }
 
         initSnowflakes();
+        updateDailyLimitBadge();
         renderPaoGallery();
         lucide.createIcons();
     </script>
