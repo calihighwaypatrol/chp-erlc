@@ -19,14 +19,14 @@
                     },
                     colors: {
                         chp: {
-                            navy: '#060D1A',
-                            surface: '#0C1629',
-                            card: '#111E36',
-                            border: '#1E3154',
-                            gold: '#D4AF37',
-                            goldLight: '#F3D060',
-                            goldDark: '#A6851E',
-                            blue: '#1E40AF',
+                            navy: '#07170E',
+                            surface: '#0C2417',
+                            card: '#123220',
+                            border: '#1F4D33',
+                            gold: '#DC2626',
+                            goldLight: '#FCA5A5',
+                            goldDark: '#991B1B',
+                            blue: '#15803D',
                         }
                     }
                 }
@@ -34,36 +34,39 @@
         }
     </script>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy min-h-screen flex flex-col">
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-red-600 selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Holiday Garland Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-emerald-500 to-red-600"></div>
 
     <!-- Top Bar -->
-    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-            <a href="index.html" class="flex items-center gap-3 group">
+    <header class="sticky top-0 z-40 bg-chp-navy/95 backdrop-blur-lg border-b border-chp-border shadow-lg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
                 <div class="w-10 h-10 flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)]">
-                        <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
-                        <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
-                        <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
-                        <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_8px_rgba(220,38,38,0.45)]">
+                        <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+                        <circle cx="50" cy="51" r="24" fill="#0C2417" stroke="#FCA5A5" stroke-width="2"/>
+                        <circle cx="50" cy="51" r="18" fill="#15803D" stroke="#DC2626" stroke-width="1.5"/>
+                        <text x="50" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
                     </svg>
                 </div>
-                <div>
-                    <span class="block font-tactical text-xl font-bold tracking-wider text-white leading-none">
-                        WEBSITE <span class="text-chp-gold">CHANGES</span>
+                <div class="min-w-0">
+                    <span class="block font-tactical text-lg sm:text-xl font-bold tracking-wider text-white leading-none truncate">
+                        WEBSITE <span class="text-red-400">CHANGES</span>
                     </span>
-                    <span class="block text-[11px] text-slate-400 uppercase tracking-widest mt-0.5">
+                    <span class="block text-[10px] sm:text-[11px] text-emerald-300 uppercase tracking-wider mt-0.5 truncate">
                         California Highway Patrol
                     </span>
                 </div>
             </a>
 
-            <div class="flex items-center gap-2.5">
-                <a href="public-affairs.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                    <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                    <i data-lucide="camera" class="w-4 h-4 text-emerald-300"></i>
                     <span>Public Affairs Office</span>
                 </a>
-                <a href="index.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-chp-goldLight border border-chp-gold/40 font-semibold text-sm transition">
+                <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-red-200 border border-red-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition">
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
                     <span>Back to Home</span>
                 </a>
@@ -72,30 +75,66 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-8">
         <div>
-            <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Change Log</span>
+            <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Change Log</span>
             <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                 Website Changes
             </h1>
-            <p class="text-slate-400 text-sm sm:text-base mt-1">
-                Showing the 5 most recent <code class="text-chp-goldLight">WEBSITE CHANGE LETTER:</code> entries.
+            <p class="text-slate-300 text-sm sm:text-base mt-1">
+                Showing the 5 most recent <code class="text-red-200">WEBSITE CHANGE LETTER:</code> entries.
             </p>
         </div>
 
-        <!-- Optional Quick Logger for WEBSITE CHANGE LETTER: -->
-        <form id="change-letter-form" onsubmit="addChangeLetter(event)" class="rounded-2xl bg-chp-card border border-chp-gold/35 p-6 shadow-xl space-y-4">
-            <label for="change-letter-input" class="block text-xs font-bold uppercase tracking-wider text-chp-goldLight">
-                Log a Website Change Letter
-            </label>
-            <div class="flex flex-col sm:flex-row gap-3">
-                <input id="change-letter-input" type="text" required placeholder="WEBSITE CHANGE LETTER: Updated section..." class="flex-1 rounded-xl bg-chp-navy border border-chp-border focus:border-chp-gold focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-500">
-                <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-sm hover:brightness-110 transition shrink-0">
-                    <i data-lucide="plus" class="w-4 h-4"></i>
-                    <span>Add Entry</span>
-                </button>
+        <!-- Protected Writer Gate -->
+        <div class="rounded-2xl bg-chp-card border border-red-500/40 p-6 shadow-xl space-y-5">
+            <div id="code-gate" class="space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-red-600/20 border border-red-500/40 flex items-center justify-center text-red-300 shrink-0">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-tactical text-xl font-bold text-white uppercase tracking-wide">
+                            Unlock Website Change Writer
+                        </h2>
+                        <p class="text-xs text-slate-300">
+                            Enter the access code to open the website change message writer.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="access-code-form" onsubmit="unlockWriter(event)" class="flex flex-col sm:flex-row gap-3">
+                    <input id="access-code-input" type="password" autocomplete="off" required placeholder="Enter access code..." class="flex-1 rounded-xl bg-chp-navy border border-chp-border focus:border-red-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-400">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold text-sm hover:brightness-110 transition shrink-0">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                        <span>Unlock Writer</span>
+                    </button>
+                </form>
+                <p id="access-code-error" class="hidden text-xs font-semibold text-red-300">
+                    Invalid code. Please enter the correct code to access the writer.
+                </p>
             </div>
-        </form>
+
+            <!-- Revealed Writer Form -->
+            <form id="change-letter-form" onsubmit="addChangeLetter(event)" class="hidden space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <label for="change-letter-input" class="block text-xs font-bold uppercase tracking-wider text-emerald-300">
+                        Website Change Message Writer
+                    </label>
+                    <button type="button" onclick="lockWriter()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-chp-navy hover:bg-chp-surface text-slate-300 hover:text-white border border-chp-border text-xs font-semibold transition">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                        <span>Lock</span>
+                    </button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input id="change-letter-input" type="text" required placeholder="WEBSITE CHANGE LETTER: Updated section..." class="flex-1 rounded-xl bg-chp-navy border border-chp-border focus:border-emerald-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-400">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-600 text-white font-extrabold text-sm hover:brightness-110 transition shrink-0">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Add Entry</span>
+                    </button>
+                </div>
+            </form>
+        </div>
 
         <!-- 5 Most Recent Change Letters -->
         <div class="space-y-4">
@@ -103,24 +142,52 @@
                 <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">
                     5 Most Recent Entries
                 </h2>
-                <span id="change-count" class="text-xs font-semibold text-chp-goldLight">1 / 5 shown</span>
+                <span id="change-count" class="text-xs font-semibold text-red-200">1 / 5 shown</span>
             </div>
             <div id="changes-list" class="space-y-3"></div>
         </div>
     </main>
 
-    <footer class="bg-chp-surface border-t border-chp-border py-8 text-xs text-slate-400">
+    <footer class="bg-chp-surface border-t border-chp-border py-8 text-xs text-slate-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <span>California Highway Patrol • Website Changes</span>
-            <a href="index.html" class="text-chp-goldLight hover:underline">Return to Main Page</a>
+            <a href="index.html" class="text-red-300 hover:underline">Return to Main Page</a>
         </div>
     </footer>
 
     <script>
+        const WRITER_ACCESS_CODE = 'CHP1234FOOL';
         const CHANGES_STORAGE_KEY = 'chp_website_change_letters_v1';
         const INITIAL_CHANGE_LETTERS = [
             'Added website changes page, fixed buttons that are in the wrong place, added public announcements on the main page.'
         ];
+
+        function unlockWriter(event) {
+            event.preventDefault();
+            const codeInput = document.getElementById('access-code-input');
+            const errorEl = document.getElementById('access-code-error');
+            const gateEl = document.getElementById('code-gate');
+            const writerForm = document.getElementById('change-letter-form');
+
+            if (codeInput.value.trim() === WRITER_ACCESS_CODE) {
+                errorEl.classList.add('hidden');
+                gateEl.classList.add('hidden');
+                writerForm.classList.remove('hidden');
+                codeInput.value = '';
+                document.getElementById('change-letter-input').focus();
+                lucide.createIcons();
+            } else {
+                errorEl.classList.remove('hidden');
+            }
+        }
+
+        function lockWriter() {
+            document.getElementById('change-letter-form').classList.add('hidden');
+            document.getElementById('code-gate').classList.remove('hidden');
+            document.getElementById('access-code-error').classList.add('hidden');
+            document.getElementById('access-code-input').value = '';
+            lucide.createIcons();
+        }
 
         function normalizeChangeText(raw) {
             const trimmed = String(raw || '').trim();
@@ -167,10 +234,10 @@
             listEl.innerHTML = items.map((entry, index) => `
                 <article class="rounded-2xl bg-chp-card border border-chp-border p-5 shadow-md space-y-1.5">
                     <div class="flex items-center justify-between gap-2 text-xs">
-                        <span class="font-bold uppercase tracking-wider text-chp-goldLight">WEBSITE CHANGE LETTER:</span>
-                        <span class="text-slate-400">#${index + 1}</span>
+                        <span class="font-bold uppercase tracking-wider text-red-200">WEBSITE CHANGE LETTER:</span>
+                        <span class="text-emerald-300 font-semibold">#${index + 1}</span>
                     </div>
-                    <p class="text-sm text-slate-200 leading-relaxed">${escapeHtml(entry)}</p>
+                    <p class="text-sm text-slate-100 leading-relaxed">${escapeHtml(entry)}</p>
                 </article>
             `).join('');
 
