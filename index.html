@@ -69,9 +69,9 @@
     <!-- Sticky Navigation Bar -->
     <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-18 py-3">
+            <div class="flex items-center justify-between h-18 py-3 gap-3">
                 <!-- Brand / Logo -->
-                <a href="#top" class="flex items-center gap-3 group">
+                <a href="#top" class="flex items-center gap-3 group shrink-0">
                     <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
                         <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
                             <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
@@ -91,9 +91,8 @@
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden xl:flex items-center gap-1">
+                <nav class="hidden 2xl:flex items-center gap-1">
                     <a href="#command" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Executive Board</a>
-                    <a href="#chain" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Chain of Command</a>
                     <a href="#divisions" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Divisions</a>
                     <a href="#codes" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">10 &amp; 11 Codes</a>
                     <a href="#events" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Upcoming Events</a>
@@ -101,41 +100,46 @@
                 </nav>
 
                 <!-- Desktop & Mobile Right Actions -->
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 flex-wrap justify-end">
                     <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
                         <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
                         <span>Public Affairs Office</span>
                     </a>
-                    <a href="certifications.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                    <a href="chain-of-command.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-blue-300"></i>
+                        <span>Chain of Command</span>
+                    </a>
+                    <a href="transfer-policy.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-300"></i>
+                        <span>Transfer Policy</span>
+                    </a>
+                    <a href="certifications.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
                         <i data-lucide="award" class="w-4 h-4 text-blue-300"></i>
                         <span>Certifications</span>
-                    </a>
-                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
-                        <i data-lucide="message-square" class="w-4 h-4 text-chp-gold"></i>
-                        <span>CHP Discord</span>
                     </a>
                     <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-bold text-sm shadow-md shadow-chp-gold/20 hover:brightness-110 active:scale-95 transition">
                         <span>Apply Now</span>
                         <i data-lucide="external-link" class="w-4 h-4"></i>
                     </a>
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-chp-card border border-chp-border text-slate-200 hover:text-chp-gold transition" aria-label="Toggle Menu">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="2xl:hidden p-2.5 rounded-xl bg-chp-card border border-chp-border text-slate-200 hover:text-chp-gold transition" aria-label="Toggle Menu">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Mobile Dropdown Menu -->
-            <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-chp-border/70">
-                <div class="grid grid-cols-2 gap-2">
+            <!-- Mobile / Tablet Dropdown Menu -->
+            <div id="mobile-menu" class="hidden 2xl:hidden pb-4 pt-2 border-t border-chp-border/70">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     <a href="#command" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Executive Board</a>
-                    <a href="#chain" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Chain of Command</a>
                     <a href="#divisions" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Divisions</a>
                     <a href="#codes" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">10 &amp; 11 Codes</a>
                     <a href="#events" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Upcoming Events</a>
                     <a href="#policy" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Use of Force</a>
                     <a href="public-affairs.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Public Affairs Office</a>
+                    <a href="chain-of-command.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Chain of Command</a>
+                    <a href="transfer-policy.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Transfer Policy</a>
                     <a href="certifications.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Certifications</a>
-                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="col-span-2 px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-chp-goldLight border border-chp-border/50">CHP Discord</a>
+                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-3 px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-chp-goldLight border border-chp-border/50">CHP Discord</a>
                 </div>
             </div>
         </div>
@@ -511,31 +515,8 @@
         </div>
     </section>
 
-    <!-- CHAIN OF COMMAND SECTION -->
-    <section id="chain" class="py-16 lg:py-20 bg-chp-surface border-b border-chp-border">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Rank Structure</span>
-                    <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                        Chain of Command
-                    </h2>
-                    <p class="text-slate-400 text-sm sm:text-base mt-1">
-                        Official departmental rank order from Commissioner down to Officer.
-                    </p>
-                </div>
-                <button onclick="toggleChainOrder()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-navy text-chp-goldLight border border-chp-border hover:border-chp-gold/50 text-sm font-semibold transition self-start sm:self-auto">
-                    <i data-lucide="arrow-up-down" class="w-4 h-4"></i>
-                    <span id="chain-order-label">Order: Highest to Lowest</span>
-                </button>
-            </div>
-
-            <div id="chain-list" class="space-y-2.5"></div>
-        </div>
-    </section>
-
     <!-- DIVISIONS SECTION -->
-    <section id="divisions" class="py-16 lg:py-20 border-b border-chp-border">
+    <section id="divisions" class="py-16 lg:py-20 bg-chp-surface border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Specialized Units</span>
@@ -552,7 +533,7 @@
     </section>
 
     <!-- 10 & 11 RADIO CODES SECTION -->
-    <section id="codes" class="py-16 lg:py-20 bg-chp-surface border-b border-chp-border">
+    <section id="codes" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                 <div>
@@ -585,7 +566,7 @@
     </section>
 
     <!-- UPCOMING EVENTS SECTION -->
-    <section id="events" class="py-16 lg:py-20 border-b border-chp-border">
+    <section id="events" class="py-16 lg:py-20 bg-chp-surface border-b border-chp-border">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Department Schedule</span>
@@ -802,6 +783,14 @@
                         <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
                         <span>Visit Public Affairs Office</span>
                     </a>
+                    <a href="chain-of-command.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 border border-blue-400/40 text-sm font-semibold transition">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-blue-300"></i>
+                        <span>Chain of Command</span>
+                    </a>
+                    <a href="transfer-policy.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 border border-blue-400/40 text-sm font-semibold transition">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-300"></i>
+                        <span>Transfer Policy</span>
+                    </a>
                     <a href="certifications.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 border border-blue-400/40 text-sm font-semibold transition">
                         <i data-lucide="award" class="w-4 h-4 text-blue-300"></i>
                         <span>View Certifications</span>
@@ -845,6 +834,8 @@
                 <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CHP Discord</a>
                 <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Main Server</a>
                 <a href="public-affairs.html" class="hover:text-white transition">Public Affairs Office</a>
+                <a href="chain-of-command.html" class="hover:text-white transition">Chain of Command</a>
+                <a href="transfer-policy.html" class="hover:text-white transition">Transfer Policy</a>
                 <a href="certifications.html" class="hover:text-white transition">Certifications</a>
                 <a href="#codes" class="hover:text-white transition">10 &amp; 11 Codes</a>
                 <a href="#policy" class="hover:text-white transition">Use of Force</a>
@@ -854,21 +845,6 @@
     </footer>
 
     <script>
-        const chainOfCommand = [
-            { rank: 'Commissioner', tier: 'Board of Commissioners' },
-            { rank: 'Deputy Commissioner', tier: 'Board of Commissioners' },
-            { rank: 'Assistant Commissioner', tier: 'Board of Commissioners' },
-            { rank: 'Chief', tier: 'Board of Chiefs' },
-            { rank: 'Assistant Chief', tier: 'Board of Chiefs' },
-            { rank: 'Captain', tier: 'Administrative Personnel' },
-            { rank: 'Lieutenant', tier: 'Administrative Personnel' },
-            { rank: 'First Sergeant', tier: 'Supervisory Staff' },
-            { rank: 'Sergeant', tier: 'Supervisory Staff' },
-            { rank: 'Corporal', tier: 'Field Supervision' },
-            { rank: 'Senior Officer', tier: 'Patrol Personnel' },
-            { rank: 'Officer', tier: 'Patrol Personnel' },
-        ];
-
         const divisions = [
             {
                 name: 'Commercial Operations Sector',
@@ -980,7 +956,6 @@
             '788882753742962759': ''  // Arthur (Assistant Chief)
         };
 
-        let chainDescending = true;
         let currentCodeFilter = 'all';
 
         function handleImageFallback(img) {
@@ -1005,34 +980,6 @@
 
         function toggleMobileMenu() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        function toggleChainOrder() {
-            chainDescending = !chainDescending;
-            document.getElementById('chain-order-label').textContent = chainDescending
-                ? 'Order: Highest to Lowest'
-                : 'Order: Lowest to Highest';
-            renderChainOfCommand();
-        }
-
-        function renderChainOfCommand() {
-            const list = document.getElementById('chain-list');
-            const items = chainDescending ? [...chainOfCommand] : [...chainOfCommand].reverse();
-            list.innerHTML = items.map((item, idx) => {
-                const rankNumber = chainDescending ? idx + 1 : chainOfCommand.length - idx;
-                return `
-                    <div class="flex items-center justify-between p-4 rounded-xl bg-chp-card border border-chp-border hover:border-chp-gold/40 transition">
-                        <div class="flex items-center gap-3.5">
-                            <span class="w-8 h-8 rounded-lg bg-chp-navy border border-chp-gold/30 flex items-center justify-center font-tactical font-bold text-chp-goldLight text-sm">
-                                ${rankNumber}
-                            </span>
-                            <span class="font-bold text-white text-base">${item.rank}</span>
-                        </div>
-                        <span class="text-xs px-2.5 py-1 rounded-md bg-chp-navy text-slate-300 border border-chp-border">${item.tier}</span>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
         }
 
         function renderDivisions() {
@@ -1134,7 +1081,6 @@
             if (e.key === 'Escape') closeLightbox();
         });
 
-        renderChainOfCommand();
         renderDivisions();
         renderCodes();
         initDiscordAvatars();
