@@ -95,6 +95,7 @@
                     <a href="#command" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Executive Board</a>
                     <a href="#divisions" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Divisions</a>
                     <a href="#events" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Upcoming Events</a>
+                    <a href="#reviews" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Reviews</a>
                 </nav>
 
                 <!-- Desktop & Mobile Right Actions -->
@@ -143,6 +144,7 @@
                     <a href="#command" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Executive Board</a>
                     <a href="#divisions" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Divisions Section</a>
                     <a href="#events" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Upcoming Events</a>
+                    <a href="#reviews" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Reviews</a>
                     <a href="public-affairs.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Public Affairs Office</a>
                     <a href="chain-of-command.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Chain of Command</a>
                     <a href="transfer-policy.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Transfer Policy</a>
@@ -574,7 +576,7 @@
     </section>
 
     <!-- MEDIA GALLERY SECTION -->
-    <section id="gallery" class="py-16 lg:py-20">
+    <section id="gallery" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
                 <div>
@@ -643,8 +645,78 @@
         </div>
     </section>
 
+    <!-- WEBSITE REVIEWS SECTION -->
+    <section id="reviews" class="py-16 lg:py-20 bg-chp-surface">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Community Feedback</span>
+                <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
+                    Website Reviews
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                    Pick 1 to 5 stars and write a review. The 10 most recent reviews appear below.
+                </p>
+            </div>
+
+            <!-- Simple Star + Review Form -->
+            <form id="review-form" onsubmit="submitReview(event)" class="rounded-2xl bg-chp-card border border-chp-gold/35 p-6 sm:p-8 shadow-xl space-y-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-chp-goldLight mb-2">
+                        Star Rating (1–5)
+                    </label>
+                    <div id="star-selector" class="inline-flex items-center gap-1.5" role="radiogroup" aria-label="1 to 5 stars">
+                        <button type="button" data-star="1" onclick="setReviewStars(1)" aria-label="1 star" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                            <i data-lucide="star" class="w-7 h-7"></i>
+                        </button>
+                        <button type="button" data-star="2" onclick="setReviewStars(2)" aria-label="2 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                            <i data-lucide="star" class="w-7 h-7"></i>
+                        </button>
+                        <button type="button" data-star="3" onclick="setReviewStars(3)" aria-label="3 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                            <i data-lucide="star" class="w-7 h-7"></i>
+                        </button>
+                        <button type="button" data-star="4" onclick="setReviewStars(4)" aria-label="4 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                            <i data-lucide="star" class="w-7 h-7"></i>
+                        </button>
+                        <button type="button" data-star="5" onclick="setReviewStars(5)" aria-label="5 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                            <i data-lucide="star" class="w-7 h-7"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="review-text" class="block text-xs font-bold uppercase tracking-wider text-chp-goldLight mb-2">
+                        Write Your Review
+                    </label>
+                    <textarea id="review-text" rows="3" maxlength="500" required placeholder="Write your review of the website..." class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-chp-gold focus:outline-none p-3.5 text-sm text-white placeholder-slate-500 resize-y"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-sm shadow-md shadow-chp-gold/20 hover:brightness-110 active:scale-95 transition">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Post Review</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- 10 Most Recent Reviews List -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">
+                        Recent Reviews
+                    </h3>
+                    <span id="review-count" class="text-xs font-semibold text-chp-goldLight">0 / 10 shown</span>
+                </div>
+
+                <div id="reviews-list" class="space-y-3"></div>
+                <p id="reviews-empty" class="rounded-2xl bg-chp-card border border-chp-border p-6 text-center text-sm text-slate-400">
+                    No reviews yet. Be the first to leave a review above.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- FOOTER -->
-    <footer class="bg-chp-surface border-t border-chp-border py-10">
+    <footer class="bg-chp-navy border-t border-chp-border py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
                 <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
@@ -720,6 +792,97 @@
             '1445529638062391387': '', // helooopppo (Assistant Chief)
             '788882753742962759': ''  // Arthur (Assistant Chief)
         };
+
+        const REVIEWS_STORAGE_KEY = 'chp_website_reviews_v1';
+        let selectedStars = 5;
+
+        function setReviewStars(stars) {
+            selectedStars = stars;
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                const val = Number(btn.dataset.star);
+                const svg = btn.querySelector('svg');
+                if (val <= selectedStars) {
+                    btn.classList.remove('text-slate-500');
+                    btn.classList.add('text-chp-goldLight');
+                    if (svg) svg.setAttribute('fill', 'currentColor');
+                } else {
+                    btn.classList.remove('text-chp-goldLight');
+                    btn.classList.add('text-slate-500');
+                    if (svg) svg.setAttribute('fill', 'none');
+                }
+            });
+        }
+
+        function loadReviews() {
+            try {
+                const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveReviews(list) {
+            try {
+                localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(list.slice(0, 10)));
+            } catch {
+                // Ignore storage quota errors
+            }
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function renderReviews() {
+            const recent = loadReviews().slice(0, 10);
+            const listEl = document.getElementById('reviews-list');
+            const emptyEl = document.getElementById('reviews-empty');
+            const countEl = document.getElementById('review-count');
+
+            countEl.textContent = `${recent.length} / 10 shown`;
+            emptyEl.classList.toggle('hidden', recent.length > 0);
+
+            listEl.innerHTML = recent.map(rev => {
+                const starsCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
+                const starIcons = Array.from({ length: 5 }, (_, idx) => {
+                    const active = idx < starsCount;
+                    return `<i data-lucide="star" class="w-4 h-4 ${active ? 'text-chp-goldLight fill-chp-goldLight' : 'text-slate-600'}"></i>`;
+                }).join('');
+
+                return `
+                    <article class="rounded-2xl bg-chp-card border border-chp-border p-5 shadow-md space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1" aria-label="${starsCount} out of 5 stars">${starIcons}</div>
+                            <span class="text-xs font-bold text-chp-goldLight">${starsCount} / 5</span>
+                        </div>
+                        <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(rev.text)}</p>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function submitReview(event) {
+            event.preventDefault();
+            const textarea = document.getElementById('review-text');
+            const text = textarea.value.trim();
+            if (!text) return;
+
+            const updated = [{ stars: selectedStars, text }, ...loadReviews()].slice(0, 10);
+            saveReviews(updated);
+            textarea.value = '';
+            setReviewStars(5);
+            renderReviews();
+            showToast('Review posted!');
+        }
 
         function handleImageFallback(img) {
             img.classList.add('hidden');
@@ -813,6 +976,8 @@
 
         renderDivisions();
         initDiscordAvatars();
+        setReviewStars(5);
+        renderReviews();
         lucide.createIcons();
     </script>
 </body>
