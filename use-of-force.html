@@ -33,8 +33,68 @@
             }
         }
     </script>
+
+    <style>
+        .holiday-ribbon {
+            height: 4px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #991b1b 0px,
+                #991b1b 22px,
+                #f3d060 22px,
+                #f3d060 30px,
+                #15803d 30px,
+                #15803d 52px,
+                #f3d060 52px,
+                #f3d060 60px
+            );
+        }
+
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: rgba(248, 250, 252, 0.45);
+            user-select: none;
+            animation: chpSnowFall linear infinite;
+        }
+
+        @keyframes chpSnowFall {
+            0% {
+                transform: translateY(-12px) translateX(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) translateX(24px);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden relative">
+    <div class="holiday-ribbon" aria-hidden="true"></div>
+    <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
 
     <!-- Sticky Navigation Bar -->
     <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
@@ -51,10 +111,10 @@
                     </div>
                     <div>
                         <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span> 🎄
                         </span>
                         <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            Use of Force Policy
+                            Use of Force Policy • Holiday Edition
                         </span>
                     </div>
                 </a>
@@ -94,19 +154,22 @@
     </header>
 
     <!-- CHP USE OF FORCE POLICY SECTION -->
-    <main class="py-14 lg:py-20">
+    <main class="relative z-10 py-14 lg:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="text-center max-w-3xl mx-auto">
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Safety, Service, and Security</span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
+                    <i data-lucide="snowflake" class="w-3.5 h-3.5 text-chp-goldLight"></i>
+                    <span>Safety, Service, and Security • Season's Greetings</span>
+                </div>
                 <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                    CHP Use of Force Policy
+                    CHP Use of <span class="text-chp-goldLight">Force Policy</span>
                 </h1>
                 <p class="text-chp-goldLight font-semibold text-sm sm:text-base mt-1">
                     Introduction to Use of Force
                 </p>
             </div>
 
-            <div class="rounded-2xl bg-chp-card border border-chp-gold/40 p-6 sm:p-8 shadow-xl space-y-6">
+            <div class="rounded-2xl bg-chp-card/95 border border-chp-gold/40 p-6 sm:p-8 shadow-xl space-y-6">
                 <blockquote class="border-l-4 border-chp-gold pl-4 sm:pl-5 text-slate-200 text-sm sm:text-base leading-relaxed">
                     <strong class="text-chp-goldLight">What is Use of Force?</strong> Use of force is a highly important policy used across departments across the United States. This explains how Troopers are supposed to escalate with different stages and how to properly handle situations. However, California is unique and has something called reasonable versus necessary. What does this change you may ask? This means that California has a strict policy where deadly force is authorized to defend a human life whether your own or another rather than reasonable. Troopers are required to attempt de-escalation methods unless the threat is imminent.
                 </blockquote>
@@ -114,16 +177,16 @@
                 <div class="space-y-3">
                     <p class="text-xs font-bold uppercase tracking-wider text-chp-goldLight">Escalation Stages (Top to Bottom):</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-chp-border">
-                            <span class="w-7 h-7 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-emerald-500/30">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-950/90 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">1</span>
                             <span class="text-sm font-semibold text-white">Physical Force</span>
                         </div>
-                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-chp-border">
-                            <span class="w-7 h-7 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-emerald-500/30">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-950/90 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">2</span>
                             <span class="text-sm font-semibold text-white">Use of Pepper Spray</span>
                         </div>
-                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-chp-border">
-                            <span class="w-7 h-7 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                        <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-emerald-500/30">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-950/90 border border-chp-gold/40 text-chp-goldLight font-tactical font-bold text-sm flex items-center justify-center shrink-0">3</span>
                             <span class="text-sm font-semibold text-white">Deployment of a Taser</span>
                         </div>
                         <div class="flex items-center gap-3 p-3.5 rounded-xl bg-chp-navy/90 border border-red-500/40">
@@ -141,15 +204,15 @@
                         <strong class="text-red-300 block uppercase text-xs tracking-wider mb-1">Last Resort Directive</strong>
                         Firearms are usually the last resort where the suspect poses an immediate danger to a Trooper, another LEO department, or a Civilian.
                     </div>
-                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-chp-border text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-emerald-500/25 text-xs sm:text-sm text-slate-200 leading-relaxed">
                         <strong class="text-chp-goldLight block uppercase text-xs tracking-wider mb-1">Hostage Situations</strong>
                         An example could be a hostage situation, lethal is authorized if the hostage taker poses a threat and/or threatening the life of their hostage.
                     </div>
-                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-chp-border text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-emerald-500/25 text-xs sm:text-sm text-slate-200 leading-relaxed">
                         <strong class="text-chp-goldLight block uppercase text-xs tracking-wider mb-1">Firing on Vehicles</strong>
                         Firing on a suspect's vehicle is allowed, <strong>ONLY</strong> when necessary and should mostly be at the tires.
                     </div>
-                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-chp-border text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <div class="p-4 rounded-xl bg-chp-navy/80 border border-emerald-500/25 text-xs sm:text-sm text-slate-200 leading-relaxed">
                         <strong class="text-chp-goldLight block uppercase text-xs tracking-wider mb-1">Post-Shooting Aid &amp; Crossfire</strong>
                         Once a suspect is down by lethal, first aid should be immediately administered to the suspect unless loss of life. Discharging a firearm after a suspect has been shot down will result in an infraction. Crossfire should <strong>ALWAYS</strong> be watched in case other LEO or Civilians are nearby.
                     </div>
@@ -158,10 +221,10 @@
 
             <!-- Stages A–D -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg space-y-4 transition">
+                <div class="rounded-2xl bg-chp-card/95 border border-chp-border hover:border-emerald-400/50 p-6 shadow-lg space-y-4 transition">
                     <div class="flex items-center justify-between gap-2">
                         <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">A. Use of Physical Force</h2>
-                        <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 1</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-950/90 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 1</span>
                     </div>
                     <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
                         Physical Force is the act of using your body to restrain someone, and the amount of physical force may vary depending on situation to situation, but the amount should <strong>ALWAYS</strong> be reasonable. Physical Force shall only be authorized if the following scenarios occur:
@@ -175,10 +238,10 @@
                     </ul>
                 </div>
 
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/40 p-6 shadow-lg space-y-4 transition">
+                <div class="rounded-2xl bg-chp-card/95 border border-chp-border hover:border-emerald-400/50 p-6 shadow-lg space-y-4 transition">
                     <div class="flex items-center justify-between gap-2">
                         <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">B. Use of Pepper Spray</h2>
-                        <span class="px-2.5 py-1 rounded-md bg-chp-gold/15 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 2</span>
+                        <span class="px-2.5 py-1 rounded-md bg-emerald-950/90 border border-chp-gold/35 text-chp-goldLight text-xs font-bold uppercase">Stage 2</span>
                     </div>
                     <blockquote class="border-l-2 border-chp-gold pl-3.5 text-sm text-slate-300 leading-relaxed">
                         Pepper Spray is a non-lethal weapon causing a burning sensation inside of someone's eyes once sprayed, causing them temporary blindness or a burning feeling. This should be used before a taser and if one of the following happens:
@@ -190,7 +253,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg space-y-4 transition">
+                <div class="rounded-2xl bg-chp-card/95 border border-chp-border hover:border-emerald-400/50 p-6 shadow-lg space-y-4 transition">
                     <div class="flex items-center justify-between gap-2">
                         <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">C. Deployment of a Taser</h2>
                         <span class="px-2.5 py-1 rounded-md bg-blue-500/15 border border-blue-400/35 text-blue-300 text-xs font-bold uppercase">Stage 3</span>
@@ -206,7 +269,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-2xl bg-chp-card border border-red-500/45 p-6 shadow-lg space-y-4 transition">
+                <div class="rounded-2xl bg-chp-card/95 border border-red-500/45 p-6 shadow-lg space-y-4 transition">
                     <div class="flex items-center justify-between gap-2">
                         <h2 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">D. Deadly Force / Discharge of a Firearm</h2>
                         <span class="px-2.5 py-1 rounded-md bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-bold uppercase">Stage 4 • Final Resort</span>
@@ -228,7 +291,7 @@
                     <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-chp-goldLight uppercase tracking-wide">
                         E. What is Tennessee v. Garner?
                     </h2>
-                    <span class="px-3 py-1 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase self-start sm:self-auto">
+                    <span class="px-3 py-1 rounded-lg bg-emerald-950/90 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase self-start sm:self-auto">
                         1985 Federal Ruling
                     </span>
                 </div>
@@ -248,8 +311,8 @@
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-blue-400/35 space-y-1.5">
-                        <span class="text-xs font-bold uppercase tracking-wider text-blue-300 block">Announcement &amp; Support</span>
+                    <div class="p-4 rounded-xl bg-chp-navy/85 border border-emerald-500/35 space-y-1.5">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block">Announcement &amp; Support</span>
                         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
                             If possible, a warning by the Officer or another should be announced before using your firearm. Further questions regarding this topic or confusions can be addressed via a general support ticket.
                         </p>
@@ -260,7 +323,7 @@
                     <div class="text-slate-300">
                         <strong class="text-white">Signed,</strong> <em class="text-chp-goldLight">Office of the Commissioners</em>
                     </div>
-                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-chp-gold/15 hover:bg-chp-gold/25 text-chp-goldLight border border-chp-gold/40 font-semibold transition">
+                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-chp-goldLight border border-emerald-500/40 font-semibold transition">
                         <i data-lucide="life-buoy" class="w-4 h-4"></i>
                         <span>Open General Support Ticket</span>
                     </a>
@@ -270,10 +333,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-chp-surface border-t border-chp-border py-10">
+    <footer class="relative z-10 bg-chp-surface border-t border-chp-gold/25 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Happy Holidays • California State Roleplay
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="index.html" class="hover:text-white transition">Main Page</a>
@@ -290,6 +353,21 @@
     </footer>
 
     <script>
+        (function initSnow() {
+            const snowLayer = document.getElementById('snow-layer');
+            if (!snowLayer) return;
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = (Math.random() * 100) + '%';
+                flake.style.fontSize = (Math.random() * 9 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                snowLayer.appendChild(flake);
+            }
+        })();
+
         lucide.createIcons();
     </script>
 </body>
