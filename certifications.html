@@ -31,14 +31,76 @@
                             goldLight: '#F3D060',
                             goldDark: '#A6851E',
                             blue: '#1E40AF',
+                            pine: '#14532D',
+                            crimson: '#991B1B',
                         }
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        .holiday-ribbon {
+            height: 4px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #991b1b 0px,
+                #991b1b 22px,
+                #f3d060 22px,
+                #f3d060 30px,
+                #15803d 30px,
+                #15803d 52px,
+                #f3d060 52px,
+                #f3d060 60px
+            );
+        }
+
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: rgba(248, 250, 252, 0.45);
+            user-select: none;
+            animation: chpSnowFall linear infinite;
+        }
+
+        @keyframes chpSnowFall {
+            0% {
+                transform: translateY(-12px) translateX(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) translateX(24px);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden relative">
+    <div class="holiday-ribbon" aria-hidden="true"></div>
+    <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -58,10 +120,10 @@
                     </div>
                     <div>
                         <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            CHP <span class="text-chp-gold">CERTIFICATIONS</span>
+                            CHP <span class="text-chp-gold">CERTIFICATIONS</span> 🎄
                         </span>
                         <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            Department Qualification Codes
+                            Department Qualification Codes • Holiday Edition
                         </span>
                     </div>
                 </a>
@@ -80,18 +142,18 @@
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
         <!-- Page Header & Controls -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase tracking-wider">
-                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
-                    <span>Official Qualification Roster</span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-200 text-xs font-bold uppercase tracking-wider">
+                    <i data-lucide="snowflake" class="w-3.5 h-3.5 text-chp-goldLight"></i>
+                    <span>Official Qualification Roster • Season's Greetings</span>
                 </div>
                 <h1 class="font-tactical text-3xl sm:text-5xl font-bold text-white uppercase tracking-wide">
-                    Department Certifications
+                    Department <span class="text-chp-goldLight">Certifications</span>
                 </h1>
-                <p class="text-slate-400 text-sm sm:text-base">
+                <p class="text-slate-300 text-sm sm:text-base">
                     Authorized CHP certification codes (C.1.1 – C.5.3) covering pursuit tactics, specialized vehicles, tactical operations, weapons, and medical/maritime qualifications. Click any card to copy.
                 </p>
             </div>
@@ -100,9 +162,9 @@
             <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input id="cert-search" type="text" oninput="renderCertifications()" placeholder="Search code or certification..." class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl bg-chp-card border border-chp-border focus:border-chp-gold focus:outline-none text-sm text-white placeholder-slate-400">
+                    <input id="cert-search" type="text" oninput="renderCertifications()" placeholder="Search code or certification..." class="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl bg-chp-card/95 border border-chp-border focus:border-chp-gold focus:outline-none text-sm text-white placeholder-slate-400">
                 </div>
-                <div class="inline-flex flex-wrap rounded-xl bg-chp-card p-1 border border-chp-border">
+                <div class="inline-flex flex-wrap rounded-xl bg-chp-card/95 p-1 border border-chp-border">
                     <button data-series="all" onclick="setCertFilter('all')" class="cert-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-chp-gold text-chp-navy transition">All (25)</button>
                     <button data-series="C.1" onclick="setCertFilter('C.1')" class="cert-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">C.1</button>
                     <button data-series="C.2" onclick="setCertFilter('C.2')" class="cert-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">C.2</button>
@@ -119,10 +181,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-chp-surface border-t border-chp-border py-10">
+    <footer class="relative z-10 bg-chp-surface border-t border-chp-gold/25 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Certifications
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Holiday Certifications
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="index.html" class="text-chp-goldLight hover:underline">Main Portal</a>
@@ -187,8 +249,8 @@
             empty.classList.toggle('hidden', filtered.length > 0);
 
             grid.innerHTML = filtered.map(item => `
-                <button onclick="copyTextToClipboard('${item.code} (${item.name.replace(/'/g, "\\'")})', 'Copied ${item.code}')" class="text-left p-4 rounded-xl bg-chp-card hover:bg-chp-surface border border-chp-border hover:border-chp-gold/50 transition flex items-center gap-3.5 shadow-md">
-                    <span class="px-2.5 py-1 rounded-lg font-tactical font-bold text-sm shrink-0 bg-chp-gold/15 text-chp-goldLight border border-chp-gold/35">
+                <button onclick="copyTextToClipboard('${item.code} (${item.name.replace(/'/g, "\\'")})', 'Copied ${item.code}')" class="text-left p-4 rounded-xl bg-chp-card/95 hover:bg-chp-surface border border-chp-border hover:border-emerald-400/50 transition flex items-center gap-3.5 shadow-md">
+                    <span class="px-2.5 py-1 rounded-lg font-tactical font-bold text-sm shrink-0 bg-emerald-950/90 text-chp-goldLight border border-red-500/35">
                         ${item.code}
                     </span>
                     <span class="text-sm font-semibold text-white leading-snug">${item.name}</span>
@@ -208,6 +270,21 @@
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 2500);
         }
+
+        (function initSnow() {
+            const snowLayer = document.getElementById('snow-layer');
+            if (!snowLayer) return;
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = (Math.random() * 100) + '%';
+                flake.style.fontSize = (Math.random() * 9 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                snowLayer.appendChild(flake);
+            }
+        })();
 
         renderCertifications();
         lucide.createIcons();
