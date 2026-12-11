@@ -23,14 +23,14 @@
                     },
                     colors: {
                         chp: {
-                            navy: '#060D1A',
-                            surface: '#0C1629',
-                            card: '#111E36',
-                            border: '#1E3154',
-                            gold: '#D4AF37',
-                            goldLight: '#F3D060',
-                            goldDark: '#A6851E',
-                            blue: '#1E40AF',
+                            navy: '#07170E',
+                            surface: '#0C2417',
+                            card: '#123220',
+                            border: '#1F4D33',
+                            gold: '#DC2626',
+                            goldLight: '#FCA5A5',
+                            goldDark: '#991B1B',
+                            blue: '#15803D',
                         }
                     }
                 }
@@ -39,76 +39,57 @@
     </script>
 
     <style>
-        .holiday-ribbon {
-            height: 4px;
-            width: 100%;
-            background: repeating-linear-gradient(
-                90deg,
-                #991b1b 0px,
-                #991b1b 22px,
-                #f3d060 22px,
-                #f3d060 30px,
-                #15803d 30px,
-                #15803d 52px,
-                #f3d060 52px,
-                #f3d060 60px
-            );
-        }
-
-        .snow-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .snowflake {
-            position: absolute;
-            top: -12px;
-            color: rgba(248, 250, 252, 0.45);
-            user-select: none;
-            animation: chpSnowFall linear infinite;
-        }
-
-        @keyframes chpSnowFall {
+        @keyframes snowflakeFall {
             0% {
-                transform: translateY(-12px) translateX(0);
+                transform: translateY(-10vh) translateX(0px);
                 opacity: 0;
             }
             15% {
-                opacity: 0.7;
+                opacity: 0.75;
             }
             85% {
-                opacity: 0.7;
+                opacity: 0.75;
             }
             100% {
                 transform: translateY(105vh) translateX(24px);
                 opacity: 0;
             }
         }
-
+        .snowflake {
+            position: fixed;
+            top: -10vh;
+            color: rgba(248, 250, 252, 0.55);
+            pointer-events: none;
+            z-index: 30;
+            user-select: none;
+            animation-name: snowflakeFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
         @media (prefers-reduced-motion: reduce) {
             .snowflake {
-                animation: none;
                 display: none;
             }
         }
     </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden relative">
-    <div class="holiday-ribbon" aria-hidden="true"></div>
-    <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-red-600 selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Subtle Festive Snowflakes -->
+    <div id="snow-layer" aria-hidden="true"></div>
+
+    <!-- Holiday Garland Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-emerald-500 to-red-600"></div>
 
     <!-- Lightbox Modal -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
-        <div class="relative max-w-5xl w-full bg-chp-surface border border-chp-gold/40 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+        <div class="relative max-w-5xl w-full bg-chp-surface border border-red-500/45 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between px-5 py-3.5 bg-chp-navy border-b border-chp-border">
-                <div class="flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-chp-gold"></span>
-                    <h3 id="lightbox-title" class="font-tactical text-lg font-bold tracking-wide text-chp-goldLight uppercase">Public Affairs Media</h3>
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                    <h3 id="lightbox-title" class="font-tactical text-lg font-bold tracking-wide text-red-200 uppercase">Public Affairs Media</h3>
                 </div>
-                <button onclick="closeLightbox()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-chp-card transition">
+                <button onclick="closeLightbox()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-chp-card transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -116,7 +97,7 @@
                 <img id="lightbox-img" src="" alt="Public Affairs Media Showcase" class="max-h-[75vh] w-auto object-contain">
                 <p id="lightbox-missing" class="hidden text-slate-400 text-sm p-6 text-center">Image file not found in folder. Check the file name and path.</p>
             </div>
-            <div class="px-5 py-3 bg-chp-navy border-t border-chp-border flex justify-between items-center text-xs text-slate-400">
+            <div class="px-5 py-3.5 bg-chp-navy border-t border-chp-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-slate-300">
                 <span id="lightbox-caption">California Highway Patrol — Public Affairs Office</span>
                 <span>Click outside or press ESC to close</span>
             </div>
@@ -124,31 +105,31 @@
     </div>
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
+    <header class="sticky top-0 z-40 bg-chp-navy/95 backdrop-blur-lg border-b border-chp-border shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3">
-                <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
-                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
-                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
-                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
-                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
-                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+            <div class="flex items-center justify-between py-3.5 gap-3">
+                <a href="index.html" class="flex items-center gap-3 group min-w-0">
+                    <div class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_8px_rgba(220,38,38,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C2417" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#15803D" stroke="#DC2626" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
                         </svg>
                     </div>
-                    <div>
-                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            PUBLIC AFFAIRS <span class="text-chp-gold">OFFICE</span> 🎄
+                    <div class="min-w-0">
+                        <span class="block font-tactical text-lg sm:text-2xl font-bold tracking-wider text-white leading-none truncate">
+                            PUBLIC AFFAIRS <span class="text-red-400">OFFICE</span>
                         </span>
-                        <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            CHP Media &amp; Communications Team • Holiday Edition
+                        <span class="block text-[10px] sm:text-[11px] font-medium tracking-wider text-emerald-300 uppercase mt-1 truncate">
+                            CHP Media &amp; Communications Team • Holiday Patrol
                         </span>
                     </div>
                 </a>
 
-                <div class="flex items-center gap-2.5">
-                    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-chp-surface text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 font-semibold text-sm transition">
-                        <i data-lucide="arrow-left" class="w-4 h-4 text-chp-gold"></i>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="index.html" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-red-200 hover:text-white border border-red-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-red-300"></i>
                         <span>Back to Main Site</span>
                     </a>
                 </div>
@@ -156,48 +137,48 @@
         </div>
     </header>
 
-    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-14">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-14">
 
         <!-- Chief of Public Affairs Office + How to Apply -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div class="lg:col-span-6 rounded-2xl bg-gradient-to-br from-chp-card via-chp-surface to-chp-card border-2 border-chp-gold/45 p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
+            <div class="lg:col-span-6 rounded-2xl bg-gradient-to-br from-chp-card via-chp-surface to-chp-card border border-red-500/45 p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
                 <div class="space-y-4">
-                    <div class="inline-flex flex-wrap items-center gap-2">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase tracking-wider">
-                            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chp-navy border border-emerald-500/40 text-emerald-200 text-xs font-semibold uppercase tracking-wider">
+                            <i data-lucide="camera" class="w-3.5 h-3.5 text-emerald-300"></i>
                             <span>Department Media Team</span>
                         </div>
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-200 text-xs font-bold uppercase tracking-wider">
-                            <i data-lucide="snowflake" class="w-3.5 h-3.5 text-chp-goldLight"></i>
-                            <span>Season's Greetings</span>
+                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold uppercase tracking-wider">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-300"></i>
+                            <span>Merry Christmas • Safe Travels</span>
                         </div>
                     </div>
-                    <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide">
-                        Public Affairs <span class="text-chp-goldLight">Office</span>
+                    <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide leading-tight">
+                        Public Affairs <span class="text-red-400">Office</span>
                     </h1>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
                         The Public Affairs Office serves as the official media and visual communications team for the California Highway Patrol, capturing division operations, recruitment banners, and department showcases.
                     </p>
                 </div>
 
-                <div class="p-4 rounded-xl bg-chp-navy/90 border border-emerald-500/35 flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-2xl bg-emerald-950/80 border border-red-500/35 flex items-center justify-center text-chp-goldLight shrink-0">
+                <div class="p-4 rounded-xl bg-chp-navy border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-red-700/30 border border-red-500/40 flex items-center justify-center text-red-200 shrink-0">
                             <i data-lucide="badge-check" class="w-6 h-6"></i>
                         </div>
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-chp-goldLight block">Chief of Public Affairs Office</span>
-                            <span class="text-lg font-extrabold text-white">SimplyDazed</span>
-                            <span class="block text-xs text-slate-400">Chief • Callsign: <strong class="text-chp-goldLight">2M-006</strong></span>
+                        <div class="min-w-0">
+                            <span class="text-xs font-bold uppercase tracking-wider text-red-300 block">Chief of Public Affairs Office</span>
+                            <span class="text-lg font-extrabold text-white truncate block">SimplyDazed</span>
+                            <span class="block text-xs text-slate-300">Chief • Callsign: <strong class="text-emerald-300">2M-006</strong></span>
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-3 shrink-0">
-                        <div class="relative w-14 h-14 rounded-2xl bg-chp-card border border-chp-gold/40 flex items-center justify-center text-chp-goldLight overflow-hidden" title="SimplyDazed Discord Profile Picture">
+                    <div class="flex items-center gap-3 shrink-0 self-end sm:self-center">
+                        <div class="relative w-14 h-14 rounded-2xl bg-chp-card border border-red-500/40 flex items-center justify-center text-red-200 overflow-hidden" title="SimplyDazed Discord Profile Picture">
                             <i data-lucide="user" class="w-6 h-6"></i>
                             <img id="pao-chief-avatar" data-discord-id="1463650953377874046" src="" alt="SimplyDazed Discord Profile Picture" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                         </div>
-                        <a href="https://discord.com/users/1463650953377874046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-900/80 text-chp-goldLight border border-emerald-500/40 text-xs font-semibold transition">
+                        <a href="https://discord.com/users/1463650953377874046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 text-xs font-semibold transition">
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             <span>Profile</span>
                         </a>
@@ -206,22 +187,22 @@
             </div>
 
             <!-- How to Apply -->
-            <div class="lg:col-span-6 rounded-2xl bg-chp-card/95 border border-emerald-500/30 p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
+            <div class="lg:col-span-6 rounded-2xl bg-chp-card border border-emerald-500/35 p-6 sm:p-8 shadow-xl flex flex-col justify-between space-y-6">
                 <div class="space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/70 border border-red-500/35 text-red-200 text-xs font-bold uppercase tracking-wider">
-                        <i data-lucide="life-buoy" class="w-3.5 h-3.5 text-chp-goldLight"></i>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold uppercase tracking-wider">
+                        <i data-lucide="life-buoy" class="w-3.5 h-3.5 text-red-300"></i>
                         <span>How to Apply</span>
                     </div>
-                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide leading-tight">
                         Apply via a General Support Ticket
                     </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
                         To apply for the Public Affairs Office media team, open a <strong class="text-white">general support ticket</strong> in the official CHP Discord server and let command know you are applying for Public Affairs along with examples of your photography or graphic design work.
                     </p>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-sm sm:text-base shadow-lg hover:brightness-110 transition">
+                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm sm:text-base shadow-lg transition">
                         <i data-lucide="message-square" class="w-4 h-4"></i>
                         <span>Open General Support Ticket in CHP Discord</span>
                     </a>
@@ -231,43 +212,43 @@
 
         <!-- Most Recent Image from Discord Channel -->
         <section class="space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Channel Spotlight</span>
-                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide mt-1">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div class="space-y-1.5 min-w-0">
+                    <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Channel Spotlight</span>
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
                         Most Recent Media Channel Image
                     </h2>
-                    <p class="text-slate-400 text-xs sm:text-sm mt-1">
-                        Source channel: <a href="https://discord.com/channels/1431416920770482258/1431416922976682125" target="_blank" rel="noopener noreferrer" class="text-chp-goldLight underline">discord.com/channels/1431416920770482258/1431416922976682125</a>
+                    <p class="text-slate-300 text-xs sm:text-sm break-all">
+                        Source channel: <a href="https://discord.com/channels/1431416920770482258/1431416922976682125" target="_blank" rel="noopener noreferrer" class="text-red-300 underline">discord.com/channels/1431416920770482258/1431416922976682125</a>
                     </p>
                 </div>
-                <a href="https://discord.com/channels/1431416920770482258/1431416922976682125" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-chp-card hover:bg-chp-surface text-chp-goldLight border border-chp-border hover:border-chp-gold/50 text-xs font-semibold transition self-start sm:self-auto">
+                <a href="https://discord.com/channels/1431416920770482258/1431416922976682125" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-red-200 hover:text-white border border-red-500/40 text-xs font-semibold whitespace-nowrap shrink-0 transition self-start sm:self-auto">
                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     <span>View Discord Channel</span>
                 </a>
             </div>
 
-            <div class="rounded-2xl overflow-hidden border-2 border-chp-gold/45 bg-chp-card shadow-2xl cursor-pointer" onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Most Recent Channel Media', 'Discord Channel: 1431416920770482258 / 1431416922976682125')">
+            <div class="rounded-2xl overflow-hidden border border-red-500/45 bg-chp-card shadow-2xl cursor-pointer" onclick="openLightbox('Screenshot_2026-07-18_001622.png', 'Most Recent Channel Media', 'Discord Channel: 1431416920770482258 / 1431416922976682125')">
                 <img id="recent-channel-img" src="Screenshot_2026-07-18_001622.png" alt="Most Recent Image from CHP Discord Channel" onerror="handleImageFallback(this)" class="w-full max-h-[560px] object-cover">
                 <div class="img-fallback hidden w-full min-h-[240px] flex-col items-center justify-center p-6 text-center bg-chp-card">
-                    <span class="font-tactical text-xl font-bold text-chp-goldLight uppercase">Most Recent Channel Image</span>
+                    <span class="font-tactical text-xl font-bold text-red-200 uppercase">Most Recent Channel Image</span>
                     <span class="text-xs text-slate-400 mt-1">Screenshot_2026-07-18_001622.png</span>
                 </div>
                 <div class="p-4 sm:p-5 bg-chp-surface border-t border-chp-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span class="text-slate-200 font-semibold">Latest Channel Capture: <span class="text-chp-goldLight">Screenshot_2026-07-18_001622.png</span></span>
-                    <span class="text-slate-400">Click image to expand</span>
+                    <span class="text-slate-100 font-semibold">Latest Channel Capture: <span class="text-red-300">Screenshot_2026-07-18_001622.png</span></span>
+                    <span class="text-emerald-300">Click image to expand</span>
                 </div>
             </div>
         </section>
 
         <!-- More Public Affairs Media -->
         <section class="space-y-6">
-            <div>
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Media Archive</span>
-                <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide mt-1">
+            <div class="space-y-1.5">
+                <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Media Archive</span>
+                <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
                     More Department Media
                 </h2>
-                <p class="text-slate-300 text-sm mt-1">
+                <p class="text-slate-200 text-sm">
                     All repository images from the Public Affairs collection.
                 </p>
             </div>
@@ -277,13 +258,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative z-10 bg-chp-surface border-t border-chp-gold/25 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <footer class="bg-chp-surface border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Happy Holidays • Public Affairs Office
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Merry Christmas &amp; Happy Holidays
             </div>
-            <div class="flex flex-wrap items-center gap-4">
-                <a href="index.html" class="text-chp-goldLight hover:underline">Main Portal</a>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="index.html" class="text-red-300 hover:underline">Main Portal</a>
                 <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CHP Discord</a>
                 <a href="copyright.html" class="hover:text-white transition">Copyright Intent</a>
             </div>
@@ -341,14 +322,14 @@
 
             const grid = document.getElementById('pao-gallery');
             grid.innerHTML = paoMedia.map(item => `
-                <button onclick="openLightbox('${item.src}', '${item.title.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-emerald-400/50 bg-chp-card/95 aspect-video relative text-left transition shadow-lg">
+                <button onclick="openLightbox('${item.src}', '${item.title.replace(/'/g, "\\'")}', '${item.caption.replace(/'/g, "\\'")}')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-red-400/50 bg-chp-card aspect-video relative text-left transition shadow-lg">
                     <img src="${item.src}" alt="${item.title}" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-chp-card">
-                        <span class="text-xs font-bold text-chp-goldLight">${item.title}</span>
+                        <span class="text-xs font-bold text-red-200">${item.title}</span>
                         <span class="text-[11px] text-slate-400 mt-1">${item.src}</span>
                     </div>
                     <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-chp-navy/95 via-chp-navy/70 to-transparent pointer-events-none">
-                        <span class="block text-xs font-bold text-chp-goldLight truncate">${item.title}</span>
+                        <span class="block text-xs font-bold text-red-200 truncate">${item.title}</span>
                         <span class="block text-[11px] text-slate-300 truncate">${item.src}</span>
                     </div>
                 </button>
@@ -385,21 +366,24 @@
             if (e.key === 'Escape') closeLightbox();
         });
 
-        (function initSnow() {
-            const snowLayer = document.getElementById('snow-layer');
-            if (!snowLayer) return;
-            for (let i = 0; i < 20; i++) {
+        function initSnowflakes() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const layer = document.getElementById('snow-layer');
+            if (!layer) return;
+            const count = 24;
+            for (let i = 0; i < count; i++) {
                 const flake = document.createElement('span');
                 flake.className = 'snowflake';
                 flake.textContent = '❄';
-                flake.style.left = (Math.random() * 100) + '%';
-                flake.style.fontSize = (Math.random() * 9 + 10) + 'px';
-                flake.style.animationDuration = (Math.random() * 8 + 9) + 's';
-                flake.style.animationDelay = (Math.random() * 8) + 's';
-                snowLayer.appendChild(flake);
+                flake.style.left = `${(i * 4.2) % 100}%`;
+                flake.style.fontSize = `${10 + (i % 4) * 4}px`;
+                flake.style.animationDuration = `${8 + (i % 7) * 2}s`;
+                flake.style.animationDelay = `${-((i * 1.3) % 10)}s`;
+                layer.appendChild(flake);
             }
-        })();
+        }
 
+        initSnowflakes();
         renderPaoGallery();
         lucide.createIcons();
     </script>
