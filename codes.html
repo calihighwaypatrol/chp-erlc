@@ -33,8 +33,68 @@
             }
         }
     </script>
+
+    <style>
+        .holiday-ribbon {
+            height: 4px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                #991b1b 0px,
+                #991b1b 22px,
+                #f3d060 22px,
+                #f3d060 30px,
+                #15803d 30px,
+                #15803d 52px,
+                #f3d060 52px,
+                #f3d060 60px
+            );
+        }
+
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: rgba(248, 250, 252, 0.45);
+            user-select: none;
+            animation: chpSnowFall linear infinite;
+        }
+
+        @keyframes chpSnowFall {
+            0% {
+                transform: translateY(-12px) translateX(0);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) translateX(24px);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                animation: none;
+                display: none;
+            }
+        }
+    </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden relative">
+    <div class="holiday-ribbon" aria-hidden="true"></div>
+    <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -54,10 +114,10 @@
                     </div>
                     <div>
                         <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span> 🎄
                         </span>
                         <span class="block text-[11px] font-medium tracking-widest text-slate-400 uppercase mt-0.5">
-                            10 &amp; 11 Radio Codes
+                            10 &amp; 11 Radio Codes • Holiday Edition
                         </span>
                     </div>
                 </a>
@@ -97,15 +157,18 @@
     </header>
 
     <!-- 10 & 11 RADIO CODES SECTION -->
-    <main class="py-14 lg:py-20 bg-chp-surface">
+    <main class="relative z-10 py-14 lg:py-20 bg-chp-surface/95">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
                 <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Radio Communications</span>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/35 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-2">
+                        <i data-lucide="snowflake" class="w-3.5 h-3.5 text-chp-goldLight"></i>
+                        <span>Radio Communications • Season's Greetings</span>
+                    </div>
                     <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
-                        10 &amp; 11 Radio Codes
+                        10 &amp; 11 Radio <span class="text-chp-goldLight">Codes</span>
                     </h1>
-                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                    <p class="text-slate-300 text-sm sm:text-base mt-1">
                         Click any code card to copy it. Emergency and confidential codes are highlighted for quick dispatch reference.
                     </p>
                 </div>
@@ -129,10 +192,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-chp-navy border-t border-chp-border py-10">
+    <footer class="relative z-10 bg-chp-navy border-t border-chp-gold/25 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div>
-                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • California State Roleplay
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Happy Holidays • California State Roleplay
             </div>
             <div class="flex flex-wrap items-center gap-4">
                 <a href="index.html" class="hover:text-white transition">Main Page</a>
@@ -231,8 +294,8 @@
             empty.classList.toggle('hidden', filtered.length > 0);
 
             grid.innerHTML = filtered.map(item => `
-                <button onclick="copyTextToClipboard('${item.code} - ${item.meaning.replace(/'/g, "\\'")}', 'Copied ${item.code}')" class="text-left p-4 rounded-xl bg-chp-card hover:bg-chp-navy border ${item.urgent ? 'border-red-500/50 hover:border-red-400' : 'border-chp-border hover:border-chp-gold/50'} transition flex items-start gap-3.5">
-                    <span class="px-2.5 py-1 rounded-lg font-tactical font-bold text-sm shrink-0 ${item.urgent ? 'bg-red-500/20 text-red-300 border border-red-500/40' : 'bg-chp-gold/15 text-chp-goldLight border border-chp-gold/30'}">
+                <button onclick="copyTextToClipboard('${item.code} - ${item.meaning.replace(/'/g, "\\'")}', 'Copied ${item.code}')" class="text-left p-4 rounded-xl bg-chp-card/95 hover:bg-chp-navy border ${item.urgent ? 'border-red-500/50 hover:border-red-400' : 'border-chp-border hover:border-emerald-400/50'} transition flex items-start gap-3.5">
+                    <span class="px-2.5 py-1 rounded-lg font-tactical font-bold text-sm shrink-0 ${item.urgent ? 'bg-red-500/20 text-red-300 border border-red-500/40' : 'bg-emerald-950/90 text-chp-goldLight border border-red-500/35'}">
                         ${item.code}
                     </span>
                     <span class="text-sm text-slate-200 leading-snug">${item.meaning}</span>
@@ -252,6 +315,21 @@
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 2500);
         }
+
+        (function initSnow() {
+            const snowLayer = document.getElementById('snow-layer');
+            if (!snowLayer) return;
+            for (let i = 0; i < 20; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = (Math.random() * 100) + '%';
+                flake.style.fontSize = (Math.random() * 9 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                flake.style.animationDelay = (Math.random() * 8) + 's';
+                snowLayer.appendChild(flake);
+            }
+        })();
 
         renderCodes();
         lucide.createIcons();
