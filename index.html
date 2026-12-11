@@ -23,14 +23,14 @@
                     },
                     colors: {
                         chp: {
-                            navy: '#060D1A',
-                            surface: '#0C1629',
-                            card: '#111E36',
-                            border: '#1E3154',
-                            gold: '#D4AF37',
-                            goldLight: '#F3D060',
-                            goldDark: '#A6851E',
-                            blue: '#1E40AF',
+                            navy: '#07170E',
+                            surface: '#0C2417',
+                            card: '#123220',
+                            border: '#1F4D33',
+                            gold: '#DC2626',
+                            goldLight: '#FCA5A5',
+                            goldDark: '#991B1B',
+                            blue: '#15803D',
                             holly: '#166534',
                             crimson: '#B91C1C',
                         }
@@ -74,7 +74,7 @@
         }
     </style>
 </head>
-<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-chp-navy overflow-x-hidden">
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-chp-gold selection:text-white overflow-x-hidden">
 
     <!-- Subtle Festive Snowflakes -->
     <div id="snow-layer" aria-hidden="true"></div>
@@ -106,80 +106,80 @@
     </div>
 
     <!-- Holiday Garland Accent Bar -->
-    <div class="h-1.5 w-full bg-gradient-to-r from-red-700 via-chp-gold to-emerald-700"></div>
+    <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-emerald-500 to-red-600"></div>
 
     <!-- Sticky Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-chp-navy/90 backdrop-blur-lg border-b border-chp-gold/25 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-18 py-3 gap-3">
+    <header class="sticky top-0 z-40 bg-chp-navy/95 backdrop-blur-lg border-b border-chp-border shadow-lg">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3 gap-2">
                 <!-- Brand / Logo -->
-                <a href="#top" class="flex items-center gap-3 group shrink-0">
-                    <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
-                        <svg viewBox="0 0 100 100" class="w-11 h-11 drop-shadow-[0_0_8px_rgba(212,175,55,0.45)] group-hover:scale-105 transition-transform">
-                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#D4AF37" stroke="#F3D060" stroke-width="2"/>
-                            <circle cx="50" cy="51" r="24" fill="#0C1629" stroke="#F3D060" stroke-width="2"/>
-                            <circle cx="50" cy="51" r="18" fill="#1E3A8A" stroke="#D4AF37" stroke-width="1.5"/>
-                            <text x="50" y="55" text-anchor="middle" fill="#F3D060" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+                    <div class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_8px_rgba(220,38,38,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C2417" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#15803D" stroke="#DC2626" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
                         </svg>
                     </div>
-                    <div>
-                        <span class="block font-tactical text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">
-                            CALIFORNIA <span class="text-chp-gold">HIGHWAY PATROL</span>
+                    <div class="min-w-0">
+                        <span class="block font-tactical text-base sm:text-2xl font-bold tracking-wider text-white leading-tight truncate">
+                            CALIFORNIA <span class="text-red-400">HIGHWAY PATROL</span>
                         </span>
-                        <span class="block text-[11px] font-medium tracking-widest text-emerald-300/90 uppercase mt-0.5">
-                            ER:LC Whitelisted Division • Holiday Patrol
+                        <span class="block text-[10px] sm:text-[11px] font-medium tracking-wider text-emerald-300 uppercase truncate">
+                            ER:LC Whitelisted • Holiday Patrol
                         </span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden 2xl:flex items-center gap-1">
-                    <a href="#command" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Executive Board</a>
-                    <a href="#divisions" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Divisions</a>
-                    <a href="#events" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Upcoming Events</a>
-                    <a href="#announcements" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Public Announcements</a>
-                    <a href="#reviews" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-chp-goldLight hover:bg-chp-card transition">Reviews</a>
+                    <a href="#command" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-red-300 hover:bg-chp-card transition">Executive Board</a>
+                    <a href="#divisions" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-red-300 hover:bg-chp-card transition">Divisions</a>
+                    <a href="#events" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-red-300 hover:bg-chp-card transition">Upcoming Events</a>
+                    <a href="#announcements" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-red-300 hover:bg-chp-card transition">Public Announcements</a>
+                    <a href="#reviews" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-red-300 hover:bg-chp-card transition">Reviews</a>
                 </nav>
 
-                <!-- Desktop & Mobile Right Actions -->
-                <div class="flex items-center gap-2 flex-wrap justify-end">
-                    <a href="public-affairs.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                <!-- Right Actions -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <a href="public-affairs.html" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="camera" class="w-4 h-4 text-emerald-300"></i>
                         <span>Public Affairs Office</span>
                     </a>
-                    <a href="website-changes.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="file-diff" class="w-4 h-4 text-blue-300"></i>
+                    <a href="website-changes.html" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="file-diff" class="w-4 h-4 text-emerald-300"></i>
                         <span>Website Changes</span>
                     </a>
-                    <a href="chain-of-command.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="git-branch" class="w-4 h-4 text-blue-300"></i>
+                    <a href="chain-of-command.html" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="git-branch" class="w-4 h-4 text-emerald-300"></i>
                         <span>Chain of Command</span>
                     </a>
-                    <a href="transfer-policy.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-blue-300"></i>
+                    <a href="transfer-policy.html" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 text-emerald-300"></i>
                         <span>Transfer Policy</span>
                     </a>
-                    <a href="codes.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="radio" class="w-4 h-4 text-blue-300"></i>
+                    <a href="codes.html" class="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="radio" class="w-4 h-4 text-emerald-300"></i>
                         <span>10 &amp; 11 Codes</span>
                     </a>
-                    <a href="use-of-force.html" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="shield-alert" class="w-4 h-4 text-blue-300"></i>
+                    <a href="use-of-force.html" class="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-300"></i>
                         <span>Use of Force</span>
                     </a>
-                    <a href="divisions.html" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="layers" class="w-4 h-4 text-blue-300"></i>
+                    <a href="divisions.html" class="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="layers" class="w-4 h-4 text-emerald-300"></i>
                         <span>Divisions</span>
                     </a>
-                    <a href="certifications.html" class="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="award" class="w-4 h-4 text-blue-300"></i>
+                    <a href="certifications.html" class="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="award" class="w-4 h-4 text-emerald-300"></i>
                         <span>Certifications</span>
                     </a>
-                    <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-bold text-sm shadow-md shadow-chp-gold/20 hover:brightness-110 active:scale-95 transition">
+                    <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-white font-bold text-xs sm:text-sm whitespace-nowrap shrink-0 shadow-md shadow-red-900/40 hover:brightness-110 active:scale-95 transition">
                         <span>Apply Now</span>
-                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                     </a>
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="2xl:hidden p-2.5 rounded-xl bg-chp-card border border-chp-border text-slate-200 hover:text-chp-gold transition" aria-label="Toggle Menu">
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="2xl:hidden p-2 sm:p-2.5 rounded-xl bg-chp-card border border-chp-border text-slate-200 hover:text-red-300 shrink-0 transition" aria-label="Toggle Menu">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -188,124 +188,124 @@
             <!-- Mobile / Tablet Dropdown Menu -->
             <div id="mobile-menu" class="hidden 2xl:hidden pb-4 pt-2 border-t border-chp-border/70">
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    <a href="#command" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Executive Board</a>
-                    <a href="#divisions" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Divisions Section</a>
-                    <a href="#events" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Upcoming Events</a>
-                    <a href="#announcements" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Public Announcements</a>
-                    <a href="#reviews" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-chp-gold border border-chp-border/50">Reviews</a>
-                    <a href="public-affairs.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Public Affairs Office</a>
-                    <a href="website-changes.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Website Changes</a>
-                    <a href="chain-of-command.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Chain of Command</a>
-                    <a href="transfer-policy.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Transfer Policy</a>
-                    <a href="codes.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">10 &amp; 11 Codes</a>
-                    <a href="use-of-force.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Use of Force</a>
-                    <a href="divisions.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Divisions Page</a>
-                    <a href="certifications.html" class="px-3 py-2.5 rounded-xl bg-blue-950/70 text-sm font-semibold text-blue-200 border border-blue-400/40">Certifications</a>
-                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-3 px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-chp-goldLight border border-chp-border/50">CHP Discord</a>
+                    <a href="#command" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-red-300 border border-chp-border/60">Executive Board</a>
+                    <a href="#divisions" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-red-300 border border-chp-border/60">Divisions Section</a>
+                    <a href="#events" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-red-300 border border-chp-border/60">Upcoming Events</a>
+                    <a href="#announcements" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-red-300 border border-chp-border/60">Public Announcements</a>
+                    <a href="#reviews" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-chp-surface text-sm font-medium text-slate-200 hover:text-red-300 border border-chp-border/60">Reviews</a>
+                    <a href="public-affairs.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">Public Affairs Office</a>
+                    <a href="website-changes.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">Website Changes</a>
+                    <a href="chain-of-command.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">Chain of Command</a>
+                    <a href="transfer-policy.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">Transfer Policy</a>
+                    <a href="codes.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">10 &amp; 11 Codes</a>
+                    <a href="use-of-force.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">Use of Force</a>
+                    <a href="divisions.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">Divisions Page</a>
+                    <a href="certifications.html" class="px-3 py-2.5 rounded-xl bg-emerald-950/80 text-sm font-semibold text-emerald-200 border border-emerald-500/40">Certifications</a>
+                    <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="col-span-2 sm:col-span-3 px-3 py-2.5 rounded-xl bg-red-950/70 text-sm font-medium text-red-200 border border-red-500/40">CHP Discord</a>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <section id="top" class="relative overflow-hidden border-b border-chp-gold/20">
+    <section id="top" class="relative overflow-hidden border-b border-chp-border">
         <div class="absolute inset-0 pointer-events-none">
-            <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl"></div>
-            <div class="absolute top-1/4 left-1/3 w-80 h-80 bg-red-600/10 rounded-full blur-3xl"></div>
-            <div class="absolute top-1/3 right-0 w-96 h-96 bg-chp-gold/12 rounded-full blur-3xl"></div>
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/4 left-1/3 w-80 h-80 bg-red-600/15 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/3 right-0 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <!-- Left Column: Mission & CTAs -->
-                <div class="lg:col-span-6 space-y-6">
+                <div class="lg:col-span-6 space-y-5 sm:space-y-6 min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
-                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-chp-card border border-chp-gold/40 text-chp-goldLight text-xs font-semibold tracking-wider uppercase">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chp-card border border-emerald-500/40 text-emerald-200 text-xs font-semibold tracking-wider uppercase">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             <span>Whitelisted Department • Applications Open</span>
                         </div>
-                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-950/70 border border-red-400/40 text-red-200 text-xs font-semibold tracking-wider uppercase">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-chp-goldLight"></i>
-                            <span>Season’s Greetings &amp; Safe Travels</span>
+                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold tracking-wider uppercase">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-300"></i>
+                            <span>Merry Christmas • Safe Travels</span>
                         </div>
                     </div>
 
                     <h1 class="font-tactical text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white uppercase leading-[1.05]">
                         Safety, Service, <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-chp-gold via-chp-goldLight to-amber-300">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-300 to-emerald-300">
                             and Security.
                         </span>
                     </h1>
 
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                    <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">
                         Welcome to the official portal of the <strong class="text-white">California Highway Patrol</strong> for Emergency Response: Liberty County inside <strong class="text-white">California State Roleplay</strong>. Wishing all troopers, staff, and citizens a safe and joyful Christmas season on the highways.
                     </p>
 
                     <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-2">
-                        <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-base shadow-lg shadow-chp-gold/25 hover:brightness-110 transition">
+                        <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold text-base shadow-lg shadow-red-950/50 hover:brightness-110 transition">
                             <i data-lucide="file-check-2" class="w-5 h-5"></i>
                             <span>Submit CHP Application</span>
                         </a>
-                        <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-chp-card hover:bg-chp-surface text-white font-semibold text-base border border-chp-border hover:border-chp-gold/50 transition">
-                            <i data-lucide="shield" class="w-5 h-5 text-chp-gold"></i>
+                        <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-white font-semibold text-base border border-emerald-500/40 transition">
+                            <i data-lucide="shield" class="w-5 h-5 text-red-400"></i>
                             <span>CHP Server</span>
                         </a>
-                        <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-chp-card hover:bg-chp-surface text-blue-200 font-semibold text-base border border-chp-border hover:border-blue-400/50 transition">
-                            <i data-lucide="globe" class="w-5 h-5 text-blue-400"></i>
+                        <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-emerald-200 font-semibold text-base border border-emerald-500/40 transition">
+                            <i data-lucide="globe" class="w-5 h-5 text-emerald-300"></i>
                             <span>Main Server (Calist)</span>
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-chp-border/70">
-                        <div class="bg-chp-surface/80 border border-chp-border rounded-xl p-3">
-                            <div class="font-tactical text-2xl font-bold text-chp-goldLight">7</div>
-                            <div class="text-xs text-slate-400">Active Divisions</div>
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-4 border-t border-chp-border/80">
+                        <div class="bg-chp-surface/90 border border-chp-border rounded-xl p-3">
+                            <div class="font-tactical text-2xl font-bold text-red-300">7</div>
+                            <div class="text-xs text-slate-300">Active Divisions</div>
                         </div>
-                        <div class="bg-chp-surface/80 border border-chp-border rounded-xl p-3">
-                            <div class="font-tactical text-2xl font-bold text-chp-goldLight">54</div>
-                            <div class="text-xs text-slate-400">10 &amp; 11 Radio Codes</div>
+                        <div class="bg-chp-surface/90 border border-chp-border rounded-xl p-3">
+                            <div class="font-tactical text-2xl font-bold text-emerald-300">54</div>
+                            <div class="text-xs text-slate-300">10 &amp; 11 Radio Codes</div>
                         </div>
-                        <div class="bg-chp-surface/80 border border-chp-border rounded-xl p-3">
-                            <div class="font-tactical text-2xl font-bold text-chp-goldLight">12</div>
-                            <div class="text-xs text-slate-400">Command Ranks</div>
+                        <div class="bg-chp-surface/90 border border-chp-border rounded-xl p-3">
+                            <div class="font-tactical text-2xl font-bold text-red-300">12</div>
+                            <div class="text-xs text-slate-300">Command Ranks</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Column: Featured Patrol Visual -->
-                <div class="lg:col-span-6">
-                    <div class="relative rounded-2xl overflow-hidden border-2 border-chp-gold/40 bg-chp-surface shadow-2xl group cursor-pointer aspect-video" onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Official ER:LC CHP Fleet & Personnel')">
+                <div class="lg:col-span-6 min-w-0">
+                    <div class="relative rounded-2xl overflow-hidden border-2 border-red-500/45 bg-chp-surface shadow-2xl group cursor-pointer aspect-video" onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Official ER:LC CHP Fleet & Personnel')">
                         <img src="image.png" alt="California Highway Patrol Apply Today" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500">
                         <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-6 text-center bg-chp-card">
-                            <span class="font-tactical text-xl font-bold text-chp-goldLight uppercase">California Highway Patrol</span>
+                            <span class="font-tactical text-xl font-bold text-red-300 uppercase">California Highway Patrol</span>
                             <span class="text-xs text-slate-400 mt-1">image.png</span>
                         </div>
                         <div class="absolute inset-0 bg-gradient-to-t from-chp-navy/90 via-transparent to-transparent flex items-end justify-between p-5 pointer-events-none">
                             <div>
-                                <span class="px-2.5 py-1 rounded-md bg-chp-gold text-chp-navy text-xs font-extrabold uppercase tracking-wider">Holiday Fleet</span>
+                                <span class="px-2.5 py-1 rounded-md bg-red-600 text-white text-xs font-extrabold uppercase tracking-wider">Holiday Fleet</span>
                                 <p class="text-white font-semibold text-sm mt-1.5">Statewide Highway Enforcement &amp; Winter Safety</p>
                             </div>
-                            <span class="p-2.5 rounded-xl bg-chp-navy/80 border border-chp-gold/40 text-chp-goldLight">
+                            <span class="p-2.5 rounded-xl bg-chp-navy/80 border border-red-400/40 text-red-200">
                                 <i data-lucide="maximize-2" class="w-4 h-4"></i>
                             </span>
                         </div>
                     </div>
 
                     <!-- Mini Preview Strip of Department Photos -->
-                    <div class="grid grid-cols-4 gap-2.5 mt-3">
-                        <button onclick="openLightbox('9.png', 'California Highway Patrol — Official Seal & Cruiser', 'Department Showcase')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                    <div class="grid grid-cols-4 gap-2 sm:gap-2.5 mt-3">
+                        <button onclick="openLightbox('9.png', 'California Highway Patrol — Official Seal & Cruiser', 'Department Showcase')" class="rounded-xl overflow-hidden border border-chp-border hover:border-red-400 transition aspect-video bg-chp-card relative">
                             <img src="9.png" alt="CHP Seal" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
                             <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">9.png</span>
                         </button>
-                        <button onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', 'CHP High Speed & Panda Unit', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                        <button onclick="openLightbox('Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg', 'CHP High Speed & Panda Unit', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-red-400 transition aspect-video bg-chp-card relative">
                             <img src="Black_Beige_and_Red_Bold_Portfolio_Presentation.jpeg" alt="CHP Panda Unit" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
                             <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">Panda Unit</span>
                         </button>
-                        <button onclick="openLightbox('CHP_.png', 'CHP Patrol & Tactical Showcase', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                        <button onclick="openLightbox('CHP_.png', 'CHP Patrol & Tactical Showcase', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-red-400 transition aspect-video bg-chp-card relative">
                             <img src="CHP_.png" alt="CHP Showcase" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
                             <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">CHP_.png</span>
                         </button>
-                        <button onclick="openLightbox('Just_Keep.png', 'CHP Fleet Lineup', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-chp-gold transition aspect-video bg-chp-card relative">
+                        <button onclick="openLightbox('Just_Keep.png', 'CHP Fleet Lineup', 'Safety, Service and Security')" class="rounded-xl overflow-hidden border border-chp-border hover:border-red-400 transition aspect-video bg-chp-card relative">
                             <img src="Just_Keep.png" alt="CHP Fleet Lineup" onerror="handleImageFallback(this)" class="w-full h-full object-cover">
                             <span class="img-fallback hidden w-full h-full items-center justify-center text-[11px] text-slate-400 px-1 text-center">Just_Keep.png</span>
                         </button>
@@ -318,36 +318,36 @@
     <!-- APPLICATION / RECRUITMENT BANNER SECTION -->
     <section id="apply" class="py-12 bg-chp-surface border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-2xl bg-gradient-to-r from-chp-card via-[#142544] to-chp-card border border-chp-gold/40 p-6 sm:p-8 lg:p-10 shadow-xl relative overflow-hidden">
-                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none"></div>
+            <div class="rounded-2xl bg-gradient-to-r from-chp-card via-emerald-950/80 to-chp-card border border-red-500/40 p-6 sm:p-8 lg:p-10 shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-red-600/15 to-transparent pointer-events-none"></div>
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
                     <div class="space-y-2.5 max-w-2xl">
-                        <div class="inline-flex items-center gap-2 text-chp-goldLight text-xs font-bold uppercase tracking-widest">
-                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                        <div class="inline-flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-widest">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-red-400"></i>
                             <span>Whitelisted Recruitment • Merry Christmas from CHP</span>
                         </div>
                         <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
                             Ready to Serve on the Highways of Liberty County?
                         </h2>
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
                             Submit your Melonly application, join the CHP department Discord server, and make sure you are in the main California State Roleplay server before patrol.
                         </p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0">
-                        <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-chp-gold hover:bg-chp-goldLight text-chp-navy font-extrabold text-sm sm:text-base shadow-lg transition">
+                        <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm sm:text-base shadow-lg transition">
                             <span>Open Application Form</span>
                             <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
                         </a>
-                        <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-chp-navy/90 hover:bg-chp-navy text-chp-goldLight border border-chp-gold/40 text-sm font-semibold transition">
+                        <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-chp-navy/90 hover:bg-chp-navy text-red-200 border border-red-500/40 text-sm font-semibold transition">
                             <i data-lucide="message-square" class="w-4 h-4"></i>
                             <span>Join CHP Server</span>
                         </a>
-                        <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-chp-navy/90 hover:bg-chp-navy text-blue-300 border border-blue-400/40 text-sm font-semibold transition">
+                        <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-chp-navy/90 hover:bg-chp-navy text-emerald-200 border border-emerald-500/40 text-sm font-semibold transition">
                             <i data-lucide="globe" class="w-4 h-4"></i>
                             <span>Main Server</span>
                         </a>
-                        <button onclick="copyTextToClipboard('https://melonly.com/forms/7510003350029471744', 'Application link copied to clipboard!')" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-chp-navy/90 hover:bg-chp-navy text-slate-200 hover:text-chp-goldLight border border-chp-border hover:border-chp-gold/50 text-sm font-semibold transition">
+                        <button onclick="copyTextToClipboard('https://melonly.com/forms/7510003350029471744', 'Application link copied to clipboard!')" class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-chp-navy/90 hover:bg-chp-navy text-slate-200 hover:text-red-200 border border-chp-border hover:border-red-400/50 text-sm font-semibold transition">
                             <i data-lucide="copy" class="w-4 h-4"></i>
                             <span>Copy App Link</span>
                         </button>
@@ -361,11 +361,11 @@
     <section id="command" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Department Leadership</span>
+                <span class="text-red-400 font-bold text-xs uppercase tracking-[0.2em]">Department Leadership</span>
                 <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                     Executive Command Staff
                 </h2>
-                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                <p class="text-slate-300 text-sm sm:text-base mt-2">
                     Governing leadership overseeing policy, departmental operations, division commanders, and media communications.
                 </p>
             </div>
@@ -373,34 +373,34 @@
             <!-- Sub-Group 1: Board of Commissioners -->
             <div class="mb-14">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="p-2 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-gold">
+                    <div class="p-2 rounded-lg bg-red-600/20 border border-red-500/40 text-red-300">
                         <i data-lucide="award" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-tactical text-2xl font-bold text-chp-goldLight uppercase tracking-wide">Board of Commissioners</h3>
+                        <h3 class="font-tactical text-2xl font-bold text-red-200 uppercase tracking-wide">Board of Commissioners</h3>
                         <p class="text-xs text-slate-400">Office of the Commissioner — Highest Departmental Authority</p>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Commissioner -->
-                    <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border-2 border-chp-gold/60 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border-2 border-red-500/60 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
                         <div>
-                            <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-001</div>
+                            <div class="absolute top-0 right-0 px-3 py-1 bg-red-600 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-001</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="relative w-14 h-14 rounded-2xl bg-chp-gold/20 border border-chp-gold flex items-center justify-center text-chp-goldLight shrink-0 overflow-hidden">
-                                    <i data-lucide="star" class="w-7 h-7 fill-chp-gold/40"></i>
+                                <div class="relative w-14 h-14 rounded-2xl bg-red-600/20 border border-red-400 flex items-center justify-center text-red-200 shrink-0 overflow-hidden">
+                                    <i data-lucide="star" class="w-7 h-7 fill-red-400/40"></i>
                                     <img data-discord-id="902016995820716042" src="" alt="1577HP Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-chp-gold block">Commissioner</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-red-300 block">Commissioner</span>
                                     <h4 class="text-xl font-extrabold text-white tracking-tight mt-0.5 truncate">1577HP</h4>
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-400">
-                            <span>Callsign: <strong class="text-chp-goldLight">2M-001</strong></span>
-                            <a href="https://discord.com/users/902016995820716042" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-chp-gold/15 hover:bg-chp-gold/25 text-chp-goldLight border border-chp-gold/40 font-semibold transition">
+                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-300">
+                            <span>Callsign: <strong class="text-red-200">2M-001</strong></span>
+                            <a href="https://discord.com/users/902016995820716042" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-200 border border-red-500/40 font-semibold transition">
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 <span>Discord Profile</span>
                             </a>
@@ -408,23 +408,23 @@
                     </div>
 
                     <!-- Deputy Commissioner -->
-                    <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border border-chp-gold/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border border-emerald-500/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
                         <div>
-                            <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-002</div>
+                            <div class="absolute top-0 right-0 px-3 py-1 bg-emerald-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-002</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="relative w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0 overflow-hidden">
+                                <div class="relative w-14 h-14 rounded-2xl bg-emerald-700/20 border border-emerald-500/60 flex items-center justify-center text-emerald-200 shrink-0 overflow-hidden">
                                     <i data-lucide="shield" class="w-7 h-7"></i>
                                     <img data-discord-id="539152876761776149" src="" alt="nummnutsfr Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-chp-goldLight block">Deputy Commissioner</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block">Deputy Commissioner</span>
                                     <h4 class="text-xl font-extrabold text-white tracking-tight mt-0.5 truncate">nummnutsfr</h4>
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-400">
-                            <span>Callsign: <strong class="text-chp-goldLight">2M-002</strong></span>
-                            <a href="https://discord.com/users/539152876761776149" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-chp-gold/15 hover:bg-chp-gold/25 text-chp-goldLight border border-chp-gold/40 font-semibold transition">
+                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-300">
+                            <span>Callsign: <strong class="text-emerald-200">2M-002</strong></span>
+                            <a href="https://discord.com/users/539152876761776149" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700/20 hover:bg-emerald-700/30 text-emerald-200 border border-emerald-500/40 font-semibold transition">
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 <span>Discord Profile</span>
                             </a>
@@ -432,23 +432,23 @@
                     </div>
 
                     <!-- Assistant Commissioner -->
-                    <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border border-chp-gold/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="rounded-2xl bg-gradient-to-b from-chp-card to-chp-surface border border-emerald-500/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
                         <div>
-                            <div class="absolute top-0 right-0 px-3 py-1 bg-chp-gold/90 text-chp-navy font-tactical font-bold text-sm rounded-bl-xl">2M-003</div>
+                            <div class="absolute top-0 right-0 px-3 py-1 bg-emerald-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-003</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="relative w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/60 flex items-center justify-center text-chp-goldLight shrink-0 overflow-hidden">
+                                <div class="relative w-14 h-14 rounded-2xl bg-emerald-700/20 border border-emerald-500/60 flex items-center justify-center text-emerald-200 shrink-0 overflow-hidden">
                                     <i data-lucide="shield" class="w-7 h-7"></i>
                                     <img data-discord-id="1502410633352839168" src="" alt="texanboy203 Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-chp-goldLight block">Assistant Commissioner</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block">Assistant Commissioner</span>
                                     <h4 class="text-xl font-extrabold text-white tracking-tight mt-0.5 truncate">texanboy203</h4>
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-400">
-                            <span>Callsign: <strong class="text-chp-goldLight">2M-003</strong></span>
-                            <a href="https://discord.com/users/1502410633352839168" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-chp-gold/15 hover:bg-chp-gold/25 text-chp-goldLight border border-chp-gold/40 font-semibold transition">
+                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-300">
+                            <span>Callsign: <strong class="text-emerald-200">2M-003</strong></span>
+                            <a href="https://discord.com/users/1502410633352839168" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700/20 hover:bg-emerald-700/30 text-emerald-200 border border-emerald-500/40 font-semibold transition">
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 <span>Discord Profile</span>
                             </a>
@@ -460,7 +460,7 @@
             <!-- Sub-Group 2: Board of Chiefs -->
             <div class="mb-14">
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="p-2 rounded-lg bg-blue-500/15 border border-blue-400/40 text-blue-300">
+                    <div class="p-2 rounded-lg bg-emerald-700/20 border border-emerald-500/40 text-emerald-300">
                         <i data-lucide="badge-check" class="w-5 h-5"></i>
                     </div>
                     <div>
@@ -471,23 +471,23 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Chief -->
-                    <div class="rounded-2xl bg-chp-card border border-blue-400/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="rounded-2xl bg-chp-card border border-emerald-500/45 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
                         <div>
-                            <div class="absolute top-0 right-0 px-3 py-1 bg-blue-600 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-006</div>
+                            <div class="absolute top-0 right-0 px-3 py-1 bg-emerald-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-006</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="relative w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/50 flex items-center justify-center text-blue-300 shrink-0 overflow-hidden">
+                                <div class="relative w-14 h-14 rounded-2xl bg-emerald-700/20 border border-emerald-500/50 flex items-center justify-center text-emerald-200 shrink-0 overflow-hidden">
                                     <i data-lucide="chevrons-up" class="w-7 h-7"></i>
                                     <img data-discord-id="1463650953377874046" src="" alt="SimplyDazed Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300 block">Chief</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300 block">Chief</span>
                                     <h4 class="text-xl font-extrabold text-white tracking-tight mt-0.5 truncate">SimplyDazed</h4>
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-400">
-                            <span>Callsign: <strong class="text-blue-300">2M-006</strong></span>
-                            <a href="https://discord.com/users/1463650953377874046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-200 border border-blue-400/40 font-semibold transition">
+                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-300">
+                            <span>Callsign: <strong class="text-emerald-200">2M-006</strong></span>
+                            <a href="https://discord.com/users/1463650953377874046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-700/20 hover:bg-emerald-700/30 text-emerald-200 border border-emerald-500/40 font-semibold transition">
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 <span>Discord Profile</span>
                             </a>
@@ -495,23 +495,23 @@
                     </div>
 
                     <!-- Assistant Chief (helooopppo) -->
-                    <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-red-400/50 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
                         <div>
-                            <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-004</div>
+                            <div class="absolute top-0 right-0 px-3 py-1 bg-red-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-004</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="relative w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0 overflow-hidden">
+                                <div class="relative w-14 h-14 rounded-2xl bg-red-700/20 border border-red-500/50 flex items-center justify-center text-red-200 shrink-0 overflow-hidden">
                                     <i data-lucide="chevron-up" class="w-7 h-7"></i>
                                     <img data-discord-id="1445529638062391387" src="" alt="helooopppo Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-300 block">Assistant Chief</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-red-300 block">Assistant Chief</span>
                                     <h4 class="text-xl font-extrabold text-white tracking-tight mt-0.5 truncate">helooopppo</h4>
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-400">
-                            <span>Callsign: <strong class="text-slate-200">2M-004</strong></span>
-                            <a href="https://discord.com/users/1445529638062391387" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold transition">
+                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-300">
+                            <span>Callsign: <strong class="text-red-200">2M-004</strong></span>
+                            <a href="https://discord.com/users/1445529638062391387" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-700/20 hover:bg-red-700/30 text-red-200 border border-red-500/40 font-semibold transition">
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 <span>Discord Profile</span>
                             </a>
@@ -519,23 +519,23 @@
                     </div>
 
                     <!-- Assistant Chief (Arthur) -->
-                    <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-blue-400/40 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
+                    <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-red-400/50 p-6 shadow-lg relative overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between">
                         <div>
-                            <div class="absolute top-0 right-0 px-3 py-1 bg-slate-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-005</div>
+                            <div class="absolute top-0 right-0 px-3 py-1 bg-red-700 text-white font-tactical font-bold text-sm rounded-bl-xl">2M-005</div>
                             <div class="flex items-center gap-4 mb-4">
-                                <div class="relative w-14 h-14 rounded-2xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-200 shrink-0 overflow-hidden">
+                                <div class="relative w-14 h-14 rounded-2xl bg-red-700/20 border border-red-500/50 flex items-center justify-center text-red-200 shrink-0 overflow-hidden">
                                     <i data-lucide="chevron-up" class="w-7 h-7"></i>
                                     <img data-discord-id="788882753742962759" src="" alt="Arthur Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                                 </div>
                                 <div class="min-w-0">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-300 block">Assistant Chief</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-red-300 block">Assistant Chief</span>
                                     <h4 class="text-xl font-extrabold text-white tracking-tight mt-0.5 truncate">Arthur</h4>
                                 </div>
                             </div>
                         </div>
-                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-400">
-                            <span>Callsign: <strong class="text-slate-200">2M-005</strong></span>
-                            <a href="https://discord.com/users/788882753742962759" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold transition">
+                        <div class="pt-4 border-t border-chp-border/80 flex items-center justify-between gap-2 text-xs text-slate-300">
+                            <span>Callsign: <strong class="text-red-200">2M-005</strong></span>
+                            <a href="https://discord.com/users/788882753742962759" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-700/20 hover:bg-red-700/30 text-red-200 border border-red-500/40 font-semibold transition">
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                                 <span>Discord Profile</span>
                             </a>
@@ -547,7 +547,7 @@
             <!-- Sub-Group 3: Chief of Public Affairs Office -->
             <div>
                 <div class="flex items-center gap-3 mb-6">
-                    <div class="p-2 rounded-lg bg-chp-gold/15 border border-chp-gold/40 text-chp-goldLight">
+                    <div class="p-2 rounded-lg bg-red-600/20 border border-red-500/40 text-red-300">
                         <i data-lucide="camera" class="w-5 h-5"></i>
                     </div>
                     <div>
@@ -556,25 +556,25 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl bg-gradient-to-r from-chp-card via-chp-surface to-chp-card border border-chp-gold/45 p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="rounded-2xl bg-gradient-to-r from-chp-card via-chp-surface to-chp-card border border-red-500/45 p-6 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div class="flex items-center gap-4">
-                        <div class="relative w-14 h-14 rounded-2xl bg-chp-gold/15 border border-chp-gold/50 flex items-center justify-center text-chp-goldLight shrink-0 overflow-hidden">
+                        <div class="relative w-14 h-14 rounded-2xl bg-red-600/20 border border-red-500/50 flex items-center justify-center text-red-200 shrink-0 overflow-hidden">
                             <i data-lucide="camera" class="w-7 h-7"></i>
                             <img data-discord-id="1463650953377874046" src="" alt="SimplyDazed Public Affairs Discord Avatar" class="discord-avatar hidden w-full h-full object-cover absolute inset-0">
                         </div>
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-chp-goldLight block">Chief of Public Affairs Office</span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-red-300 block">Chief of Public Affairs Office</span>
                             <h4 class="text-xl font-extrabold text-white tracking-tight mt-0.5">SimplyDazed</h4>
-                            <span class="text-xs text-slate-400">Chief • Callsign: <strong class="text-blue-300">2M-006</strong></span>
+                            <span class="text-xs text-slate-400">Chief • Callsign: <strong class="text-emerald-300">2M-006</strong></span>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5 text-xs">
-                        <a href="public-affairs.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-chp-gold/15 hover:bg-chp-gold/25 text-chp-goldLight border border-chp-gold/40 font-semibold transition">
+                        <a href="public-affairs.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-200 border border-red-500/40 font-semibold transition">
                             <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                             <span>Public Affairs Office</span>
                         </a>
-                        <a href="https://discord.com/users/1463650953377874046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 text-blue-200 border border-blue-400/40 font-semibold transition">
+                        <a href="https://discord.com/users/1463650953377874046" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700/20 hover:bg-emerald-700/30 text-emerald-200 border border-emerald-500/40 font-semibold transition">
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             <span>Discord Profile</span>
                         </a>
@@ -589,16 +589,16 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
                 <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Specialized Units</span>
+                    <span class="text-red-400 font-bold text-xs uppercase tracking-[0.2em]">Specialized Units</span>
                     <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                         Department Divisions
                     </h2>
-                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
                         Specialized operational units supporting highway patrol, tactical response, investigations, and commercial enforcement.
                     </p>
                 </div>
-                <a href="divisions.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition self-start sm:self-auto">
-                    <i data-lucide="layers" class="w-4 h-4 text-blue-300"></i>
+                <a href="divisions.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-sm transition self-start sm:self-auto">
+                    <i data-lucide="layers" class="w-4 h-4 text-emerald-300"></i>
                     <span>Divisions Page</span>
                 </a>
             </div>
@@ -611,20 +611,20 @@
     <section id="events" class="py-16 lg:py-20 border-b border-chp-border">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-emerald-400 font-bold text-xs uppercase tracking-[0.2em]">Holiday Schedule</span>
+                <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Holiday Schedule</span>
                 <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                     Upcoming Events
                 </h2>
             </div>
 
-            <div class="rounded-2xl bg-chp-card border border-emerald-500/30 p-8 sm:p-10 text-center shadow-lg space-y-3">
-                <div class="w-12 h-12 rounded-2xl bg-chp-surface border border-chp-gold/30 text-chp-goldLight flex items-center justify-center mx-auto">
+            <div class="rounded-2xl bg-chp-card border border-emerald-500/35 p-8 sm:p-10 text-center shadow-lg space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-chp-surface border border-red-500/40 text-red-300 flex items-center justify-center mx-auto">
                     <i data-lucide="tree-pine" class="w-6 h-6 text-emerald-400"></i>
                 </div>
                 <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">
                     No Current Events Happening
                 </h3>
-                <p class="text-slate-400 text-sm sm:text-base max-w-md mx-auto">
+                <p class="text-slate-300 text-sm sm:text-base max-w-md mx-auto">
                     There are no current events happening at this time. Check back later or join the CHP Discord server for holiday patrol and event announcements.
                 </p>
             </div>
@@ -636,42 +636,42 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
                 <div>
-                    <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Field Captures</span>
+                    <span class="text-red-400 font-bold text-xs uppercase tracking-[0.2em]">Field Captures</span>
                     <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                         Department Media Showcase
                     </h2>
-                    <p class="text-slate-400 text-sm sm:text-base mt-1">
+                    <p class="text-slate-300 text-sm sm:text-base mt-1">
                         Click any screenshot to inspect it in full view, or open dedicated department pages below.
                     </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-                    <a href="public-affairs.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition">
-                        <i data-lucide="camera" class="w-4 h-4 text-blue-300"></i>
+                    <a href="public-affairs.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-sm transition">
+                        <i data-lucide="camera" class="w-4 h-4 text-emerald-300"></i>
                         <span>Public Affairs Office</span>
                     </a>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <button onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Department Recruitment Banner')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                <button onclick="openLightbox('image.png', 'California Highway Patrol — Apply Today', 'Department Recruitment Banner')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-red-400 bg-chp-card aspect-video relative text-left transition">
                     <img src="image.png" alt="image.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">image.png</span>
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">image.png</span>
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/90 text-xs font-semibold text-red-200">image.png</span>
                 </button>
-                <button onclick="openLightbox('Just_Keep.png', 'Safety, Service and Security Lineup', 'CHP Cruisers & Troopers')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                <button onclick="openLightbox('Just_Keep.png', 'Safety, Service and Security Lineup', 'CHP Cruisers & Troopers')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-red-400 bg-chp-card aspect-video relative text-left transition">
                     <img src="Just_Keep.png" alt="Just_Keep.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">Just_Keep.png</span>
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">Just_Keep.png</span>
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/90 text-xs font-semibold text-red-200">Just_Keep.png</span>
                 </button>
-                <button onclick="openLightbox('CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png', 'California Department of Fish and Wildlife', 'Wildlife & Natural Resource Enforcement')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                <button onclick="openLightbox('CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png', 'California Department of Fish and Wildlife', 'Wildlife & Natural Resource Enforcement')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-red-400 bg-chp-card aspect-video relative text-left transition">
                     <img src="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png" alt="CALIFORNIA_DEPARTMENT_OF_FISH_AND_WILDLIFE_1.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">CDFW</span>
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">CDFW</span>
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/90 text-xs font-semibold text-red-200">CDFW</span>
                 </button>
-                <button onclick="openLightbox('CHP_.png', 'Highway Patrol Showcase', 'Field Patrol & Unit Showcase')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-chp-gold bg-chp-card aspect-video relative text-left transition">
+                <button onclick="openLightbox('CHP_.png', 'Highway Patrol Showcase', 'Field Patrol & Unit Showcase')" class="group rounded-2xl overflow-hidden border border-chp-border hover:border-red-400 bg-chp-card aspect-video relative text-left transition">
                     <img src="CHP_.png" alt="CHP_.png" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     <span class="img-fallback hidden w-full h-full items-center justify-center text-xs text-slate-400 px-2 text-center">CHP_.png</span>
-                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/85 text-xs font-semibold text-chp-goldLight">CHP_.png</span>
+                    <span class="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-chp-navy/90 text-xs font-semibold text-red-200">CHP_.png</span>
                 </button>
             </div>
         </div>
@@ -682,26 +682,26 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
-                    <span class="text-emerald-400 font-bold text-xs uppercase tracking-[0.2em]">Discord Feed</span>
+                    <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Discord Feed</span>
                     <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                         Public Announcements
                     </h2>
-                    <p class="text-slate-400 text-sm sm:text-base mt-1">
-                        Showing the most recent message from channel <code class="text-chp-goldLight">1431416923308036172</code>.
+                    <p class="text-slate-300 text-sm sm:text-base mt-1">
+                        Showing the most recent message from channel <code class="text-red-200">1431416923308036172</code>.
                     </p>
                 </div>
-                <a href="https://discord.com/channels/1431416920770482258/1431416923308036172" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-blue-950/70 hover:bg-blue-900/70 text-blue-200 hover:text-white border border-blue-400/40 font-semibold text-sm transition self-start sm:self-auto">
-                    <i data-lucide="megaphone" class="w-4 h-4 text-blue-300"></i>
+                <a href="https://discord.com/channels/1431416920770482258/1431416923308036172" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 text-emerald-200 hover:text-white border border-emerald-500/40 font-semibold text-sm transition self-start sm:self-auto">
+                    <i data-lucide="megaphone" class="w-4 h-4 text-emerald-300"></i>
                     <span>Open Discord Channel</span>
                 </a>
             </div>
 
-            <div id="latest-announcement-card" class="rounded-2xl bg-chp-card border border-chp-gold/35 p-6 sm:p-8 shadow-xl space-y-4">
-                <div class="flex items-center justify-between gap-3 text-xs text-slate-400 border-b border-chp-border/80 pb-3">
-                    <span id="announcement-author" class="font-bold text-chp-goldLight uppercase tracking-wider">Public Announcements</span>
+            <div id="latest-announcement-card" class="rounded-2xl bg-chp-card border border-red-500/40 p-6 sm:p-8 shadow-xl space-y-4">
+                <div class="flex items-center justify-between gap-3 text-xs text-slate-300 border-b border-chp-border/80 pb-3">
+                    <span id="announcement-author" class="font-bold text-red-200 uppercase tracking-wider">Public Announcements</span>
                     <span id="announcement-meta">Channel 1431416923308036172</span>
                 </div>
-                <p id="announcement-message" class="text-sm sm:text-base text-slate-200 leading-relaxed whitespace-pre-line">
+                <p id="announcement-message" class="text-sm sm:text-base text-slate-100 leading-relaxed whitespace-pre-line">
                     No announcement loaded yet. Point this section at a JSON feed from channel 1431416923308036172 or view the latest message directly in Discord.
                 </p>
             </div>
@@ -712,49 +712,49 @@
     <section id="reviews" class="py-16 lg:py-20 bg-chp-surface">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div class="text-center max-w-2xl mx-auto">
-                <span class="text-chp-gold font-bold text-xs uppercase tracking-[0.2em]">Community Feedback</span>
+                <span class="text-red-400 font-bold text-xs uppercase tracking-[0.2em]">Community Feedback</span>
                 <h2 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide mt-1">
                     Website Reviews
                 </h2>
-                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                <p class="text-slate-300 text-sm sm:text-base mt-2">
                     Pick 1 to 5 stars and write a review. The 10 most recent reviews appear below.
                 </p>
             </div>
 
             <!-- Simple Star + Review Form -->
-            <form id="review-form" onsubmit="submitReview(event)" class="rounded-2xl bg-chp-card border border-chp-gold/35 p-6 sm:p-8 shadow-xl space-y-5">
+            <form id="review-form" onsubmit="submitReview(event)" class="rounded-2xl bg-chp-card border border-red-500/40 p-6 sm:p-8 shadow-xl space-y-5">
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-chp-goldLight mb-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-red-200 mb-2">
                         Star Rating (1–5)
                     </label>
                     <div id="star-selector" class="inline-flex items-center gap-1.5" role="radiogroup" aria-label="1 to 5 stars">
-                        <button type="button" data-star="1" onclick="setReviewStars(1)" aria-label="1 star" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                        <button type="button" data-star="1" onclick="setReviewStars(1)" aria-label="1 star" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-red-300 transition">
                             <i data-lucide="star" class="w-7 h-7"></i>
                         </button>
-                        <button type="button" data-star="2" onclick="setReviewStars(2)" aria-label="2 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                        <button type="button" data-star="2" onclick="setReviewStars(2)" aria-label="2 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-red-300 transition">
                             <i data-lucide="star" class="w-7 h-7"></i>
                         </button>
-                        <button type="button" data-star="3" onclick="setReviewStars(3)" aria-label="3 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                        <button type="button" data-star="3" onclick="setReviewStars(3)" aria-label="3 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-red-300 transition">
                             <i data-lucide="star" class="w-7 h-7"></i>
                         </button>
-                        <button type="button" data-star="4" onclick="setReviewStars(4)" aria-label="4 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                        <button type="button" data-star="4" onclick="setReviewStars(4)" aria-label="4 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-red-300 transition">
                             <i data-lucide="star" class="w-7 h-7"></i>
                         </button>
-                        <button type="button" data-star="5" onclick="setReviewStars(5)" aria-label="5 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-chp-goldLight transition">
+                        <button type="button" data-star="5" onclick="setReviewStars(5)" aria-label="5 stars" class="star-btn p-1.5 rounded-lg text-slate-500 hover:text-red-300 transition">
                             <i data-lucide="star" class="w-7 h-7"></i>
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <label for="review-text" class="block text-xs font-bold uppercase tracking-wider text-chp-goldLight mb-2">
+                    <label for="review-text" class="block text-xs font-bold uppercase tracking-wider text-red-200 mb-2">
                         Write Your Review
                     </label>
-                    <textarea id="review-text" rows="3" maxlength="500" required placeholder="Write your review of the website..." class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-chp-gold focus:outline-none p-3.5 text-sm text-white placeholder-slate-500 resize-y"></textarea>
+                    <textarea id="review-text" rows="3" maxlength="500" required placeholder="Write your review of the website..." class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-red-400 focus:outline-none p-3.5 text-sm text-white placeholder-slate-400 resize-y"></textarea>
                 </div>
 
                 <div class="flex justify-end">
-                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-chp-gold to-chp-goldLight text-chp-navy font-extrabold text-sm shadow-md shadow-chp-gold/20 hover:brightness-110 active:scale-95 transition">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-white font-extrabold text-sm shadow-md shadow-red-950/50 hover:brightness-110 active:scale-95 transition">
                         <i data-lucide="send" class="w-4 h-4"></i>
                         <span>Post Review</span>
                     </button>
@@ -767,7 +767,7 @@
                     <h3 class="font-tactical text-2xl font-bold text-white uppercase tracking-wide">
                         Recent Reviews
                     </h3>
-                    <span id="review-count" class="text-xs font-semibold text-chp-goldLight">0 / 10 shown</span>
+                    <span id="review-count" class="text-xs font-semibold text-red-200">0 / 10 shown</span>
                 </div>
 
                 <div id="reviews-list" class="space-y-3"></div>
@@ -780,12 +780,12 @@
 
     <!-- FOOTER -->
     <footer class="bg-chp-navy border-t border-chp-border py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
             <div>
                 <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Merry Christmas &amp; Happy Holidays
             </div>
             <div class="flex flex-wrap items-center gap-4">
-                <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="text-chp-goldLight hover:underline">Application Form</a>
+                <a href="https://melonly.com/forms/7510003350029471744" target="_blank" rel="noopener noreferrer" class="text-red-300 hover:underline">Application Form</a>
                 <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CHP Discord</a>
                 <a href="https://discord.gg/calist" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Main Server</a>
                 <a href="public-affairs.html" class="hover:text-white transition">Public Affairs Office</a>
@@ -890,10 +890,10 @@
                 const svg = btn.querySelector('svg');
                 if (val <= selectedStars) {
                     btn.classList.remove('text-slate-500');
-                    btn.classList.add('text-chp-goldLight');
+                    btn.classList.add('text-red-300');
                     if (svg) svg.setAttribute('fill', 'currentColor');
                 } else {
-                    btn.classList.remove('text-chp-goldLight');
+                    btn.classList.remove('text-red-300');
                     btn.classList.add('text-slate-500');
                     if (svg) svg.setAttribute('fill', 'none');
                 }
@@ -940,16 +940,16 @@
                 const starsCount = Math.min(5, Math.max(1, Number(rev.stars) || 5));
                 const starIcons = Array.from({ length: 5 }, (_, idx) => {
                     const active = idx < starsCount;
-                    return `<i data-lucide="star" class="w-4 h-4 ${active ? 'text-chp-goldLight fill-chp-goldLight' : 'text-slate-600'}"></i>`;
+                    return `<i data-lucide="star" class="w-4 h-4 ${active ? 'text-red-300 fill-red-300' : 'text-slate-600'}"></i>`;
                 }).join('');
 
                 return `
                     <article class="rounded-2xl bg-chp-card border border-chp-border p-5 shadow-md space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-1" aria-label="${starsCount} out of 5 stars">${starIcons}</div>
-                            <span class="text-xs font-bold text-chp-goldLight">${starsCount} / 5</span>
+                            <span class="text-xs font-bold text-red-200">${starsCount} / 5</span>
                         </div>
-                        <p class="text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(rev.text)}</p>
+                        <p class="text-sm text-slate-100 leading-relaxed whitespace-pre-line">${escapeHtml(rev.text)}</p>
                     </article>
                 `;
             }).join('');
@@ -1015,19 +1015,19 @@
         function renderDivisions() {
             const grid = document.getElementById('divisions-grid');
             grid.innerHTML = divisions.map(div => `
-                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-chp-gold/50 overflow-hidden shadow-lg flex flex-col group transition">
+                <div class="rounded-2xl bg-chp-card border border-chp-border hover:border-red-400/50 overflow-hidden shadow-lg flex flex-col group transition">
                     <div class="aspect-video bg-chp-surface overflow-hidden cursor-pointer relative" onclick="openLightbox('${div.img}', '${div.name}', '${div.desc}')">
                         <img src="${div.img}" alt="${div.name}" onerror="handleImageFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         <div class="img-fallback hidden w-full h-full flex-col items-center justify-center p-4 text-center bg-chp-surface">
-                            <span class="font-tactical text-lg font-bold text-chp-goldLight uppercase">${div.name}</span>
+                            <span class="font-tactical text-lg font-bold text-red-200 uppercase">${div.name}</span>
                             <span class="text-xs text-slate-400 mt-1">${div.img}</span>
                         </div>
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/85 border border-chp-gold/40 text-chp-goldLight text-xs font-bold uppercase pointer-events-none">${div.tag}</span>
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-chp-navy/90 border border-red-400/40 text-red-200 text-xs font-bold uppercase pointer-events-none">${div.tag}</span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="font-tactical text-xl font-bold text-white uppercase tracking-wide">${div.name}</h3>
-                            <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">${div.desc}</p>
+                            <p class="text-slate-300 text-sm mt-1.5 leading-relaxed">${div.desc}</p>
                         </div>
                     </div>
                 </div>
@@ -1068,7 +1068,7 @@
         function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'px-4 py-2.5 rounded-xl bg-chp-card border border-chp-gold/50 text-white text-xs font-semibold shadow-xl';
+            toast.className = 'px-4 py-2.5 rounded-xl bg-chp-card border border-red-400/50 text-white text-xs font-semibold shadow-xl';
             toast.textContent = message;
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 2500);
