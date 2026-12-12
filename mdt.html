@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Data Terminal | California Highway Patrol</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani for tactical headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tactical: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        chp: {
+                            navy: '#07170E',
+                            surface: '#0C2417',
+                            card: '#123220',
+                            border: '#1F4D33',
+                            gold: '#DC2626',
+                            goldLight: '#FCA5A5',
+                            goldDark: '#991B1B',
+                            blue: '#15803D',
+                            holly: '#166534',
+                            crimson: '#B91C1C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes snowflakeFall {
+            0% {
+                transform: translateY(-10vh) translateX(0px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(105vh) translateX(24px);
+                opacity: 0;
+            }
+        }
+        .snowflake {
+            position: fixed;
+            top: -10vh;
+            color: rgba(248, 250, 252, 0.55);
+            pointer-events: none;
+            z-index: 30;
+            user-select: none;
+            animation-name: snowflakeFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-chp-navy text-slate-100 antialiased selection:bg-red-600 selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Subtle Festive Snowflakes -->
+    <div id="snow-layer" aria-hidden="true"></div>
+
+    <!-- Holiday Garland Accent Bar -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-red-600 via-emerald-500 to-red-600"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-chp-navy/95 backdrop-blur-lg border-b border-chp-border shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-3">
+                <a href="index.html" class="flex items-center gap-3 group min-w-0">
+                    <div class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_8px_rgba(220,38,38,0.45)] group-hover:scale-105 transition-transform">
+                            <polygon points="50,3 63,25 89,22 77,46 95,66 69,72 67,97 50,79 33,97 31,72 5,66 23,46 11,22 37,25" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="24" fill="#0C2417" stroke="#FCA5A5" stroke-width="2"/>
+                            <circle cx="50" cy="51" r="18" fill="#15803D" stroke="#DC2626" stroke-width="1.5"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Rajdhani, sans-serif" font-weight="700" font-size="13">CHP</text>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block font-tactical text-lg sm:text-2xl font-bold tracking-wider text-white leading-none truncate">
+                            MOBILE DATA <span class="text-red-400">TERMINAL</span>
+                        </span>
+                        <span class="block text-[10px] sm:text-[11px] font-medium tracking-wider text-emerald-300 uppercase mt-1 truncate">
+                            CHP Personnel Only • Holiday Dispatch
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="mdt-lock-btn" onclick="lockMdtTerminal()" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-950/80 hover:bg-red-900/80 text-red-200 hover:text-white border border-red-500/40 font-semibold text-xs whitespace-nowrap transition">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-red-300"></i>
+                        <span>Lock MDT</span>
+                    </button>
+                    <a href="index.html" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-red-200 hover:text-white border border-red-500/40 font-semibold text-xs sm:text-sm whitespace-nowrap transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-red-300"></i>
+                        <span>Back to Main Site</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-14">
+
+        <!-- Code Lock Gate -->
+        <section id="mdt-gate" class="max-w-xl mx-auto rounded-2xl bg-gradient-to-br from-chp-card via-chp-surface to-chp-card border-2 border-red-500/50 p-6 sm:p-8 shadow-2xl space-y-6">
+            <div class="space-y-3 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/85 border border-red-500/40 text-red-200 text-xs font-semibold uppercase tracking-wider">
+                    <i data-lucide="tree-pine" class="w-3.5 h-3.5 text-emerald-300"></i>
+                    <span>CHP Restricted Terminal • Holiday Patrol</span>
+                </div>
+                <div class="w-14 h-14 rounded-2xl bg-red-600/20 border border-red-400/50 text-red-300 flex items-center justify-center mx-auto">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide">
+                    CHP MDT <span class="text-red-400">Access Lock</span>
+                </h1>
+                <p class="text-slate-200 text-sm leading-relaxed">
+                    Authorized California Highway Patrol personnel only. Enter the MDT access code to view recent log embeds and forum threads.
+                </p>
+            </div>
+
+            <form id="mdt-unlock-form" onsubmit="unlockMdtTerminal(event)" class="space-y-4">
+                <div>
+                    <label for="mdt-code-input" class="block text-xs font-bold uppercase tracking-wider text-red-300 mb-1.5">
+                        MDT Access Code
+                    </label>
+                    <input
+                        id="mdt-code-input"
+                        type="password"
+                        required
+                        autocomplete="off"
+                        placeholder="Enter CHP MDT code"
+                        class="w-full rounded-xl bg-chp-navy border border-chp-border focus:border-emerald-400 focus:outline-none px-4 py-3 text-sm text-white placeholder-slate-400"
+                    >
+                </div>
+
+                <p id="mdt-gate-error" class="hidden text-xs sm:text-sm text-red-300 font-semibold"></p>
+
+                <button
+                    type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:brightness-110 text-white font-extrabold text-sm sm:text-base shadow-lg transition"
+                >
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span>Unlock Mobile Data Terminal</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Unlocked MDT Content -->
+        <div id="mdt-dashboard" class="hidden space-y-14">
+
+            <!-- Terminal Header Banner -->
+            <section class="rounded-2xl bg-gradient-to-r from-chp-card via-emerald-950/80 to-chp-card border border-red-500/45 p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-200 text-xs font-semibold uppercase tracking-wider">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+                                <span>Terminal Active</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-200 text-xs font-semibold uppercase tracking-wider">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-red-300"></i>
+                                <span>Merry Christmas • CHP Dispatch</span>
+                            </span>
+                        </div>
+                        <h1 class="font-tactical text-3xl sm:text-4xl font-bold text-white uppercase tracking-wide">
+                            CHP Mobile Data <span class="text-red-400">Terminal</span>
+                        </h1>
+                        <p class="text-slate-200 text-sm sm:text-base">
+                            Showing the <strong>3 most recent embeds</strong> from Arrest Logs, Citation Logs, and Shift Logs, plus the <strong>3 most recent forums</strong> from Scene Logs and Weapon Discharge Logs.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Embeds (3 Most Recent per Channel) -->
+            <section class="space-y-8">
+                <div class="space-y-1">
+                    <span class="text-emerald-300 font-bold text-xs uppercase tracking-[0.2em]">Embed Feeds</span>
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
+                        Recent Log Embeds (Latest 3 Per Channel)
+                    </h2>
+                </div>
+
+                <div id="mdt-embed-channels" class="space-y-8"></div>
+            </section>
+
+            <!-- Recent Forums (3 Most Recent per Channel) -->
+            <section class="space-y-8">
+                <div class="space-y-1">
+                    <span class="text-red-400 font-bold text-xs uppercase tracking-[0.2em]">Forum Threads</span>
+                    <h2 class="font-tactical text-2xl sm:text-3xl font-bold text-white uppercase tracking-wide">
+                        Recent Forum Logs (Latest 3 Per Channel)
+                    </h2>
+                </div>
+
+                <div id="mdt-forum-channels" class="space-y-8"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-chp-surface border-t border-chp-border py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+            <div>
+                <strong class="text-white font-tactical text-sm uppercase tracking-wider">California Highway Patrol</strong> • Merry Christmas &amp; Happy Holidays
+            </div>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="index.html" class="text-red-300 hover:underline">Main Portal</a>
+                <a href="https://discord.gg/QZ8Yy5bBa" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">CHP Discord</a>
+                <a href="copyright.html" class="hover:text-white transition">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const MDT_ACCESS_CODE = 'CHP12569MDTerminal';
+        const MDT_UNLOCK_STORAGE_KEY = 'chp_mdt_unlocked_v1';
+        const MDT_FEED_URL = 'mdt-feed.json';
+        const MAX_ITEMS_PER_CHANNEL = 3;
+
+        const embedChannels = [
+            {
+                key: 'arrestlogs',
+                label: 'Arrest Logs',
+                channelId: '1442944897593376910',
+                url: 'https://discord.com/channels/143141690770482258/1442944897593376910'
+            },
+            {
+                key: 'citationlogs',
+                label: 'Citation Logs',
+                channelId: '1454193805183025189',
+                url: 'https://discord.com/channels/1431416920770482258/1454193805183025189'
+            },
+            {
+                key: 'shiftlogs',
+                label: 'Shift Logs',
+                channelId: '1431416924448882879',
+                url: 'https://discord.com/channels/1431416920770482258/1431416924448882879'
+            }
+        ];
+
+        const forumChannels = [
+            {
+                key: 'scenelogs',
+                label: 'Scene Logs',
+                channelId: '1485803560426799144',
+                url: 'https://discord.com/channels/1431416920770482258/1485803560426799144'
+            },
+            {
+                key: 'weapondischargelogs',
+                label: 'Weapon Discharge Logs',
+                channelId: '1485803487567675412',
+                url: 'https://discord.com/channels/1431416920770482258/1485803487567675412'
+            }
+        ];
+
+        let loadedFeedData = null;
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function setMdtUnlocked(unlocked) {
+            const gate = document.getElementById('mdt-gate');
+            const dashboard = document.getElementById('mdt-dashboard');
+            const lockBtn = document.getElementById('mdt-lock-btn');
+
+            gate.classList.toggle('hidden', unlocked);
+            dashboard.classList.toggle('hidden', !unlocked);
+            lockBtn.classList.toggle('hidden', !unlocked);
+
+            try {
+                if (unlocked) {
+                    sessionStorage.setItem(MDT_UNLOCK_STORAGE_KEY, '1');
+                } else {
+                    sessionStorage.removeItem(MDT_UNLOCK_STORAGE_KEY);
+                }
+            } catch (_) {}
+
+            if (unlocked) {
+                renderAllMdtSections();
+                lucide.createIcons();
+            }
+        }
+
+        function unlockMdtTerminal(event) {
+            event.preventDefault();
+            const input = document.getElementById('mdt-code-input');
+            const errorEl = document.getElementById('mdt-gate-error');
+            const entered = input.value.trim();
+
+            if (entered !== MDT_ACCESS_CODE) {
+                errorEl.textContent = 'Invalid MDT access code. Access denied.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            input.value = '';
+            setMdtUnlocked(true);
+        }
+
+        function lockMdtTerminal() {
+            setMdtUnlocked(false);
+        }
+
+        function extractChannelEntries(feed, channel) {
+            if (!feed || typeof feed !== 'object') return [];
+            const rawList =
+                feed[channel.key] ||
+                feed[channel.channelId] ||
+                (feed.channels && (feed.channels[channel.key] || feed.channels[channel.channelId])) ||
+                [];
+            if (!Array.isArray(rawList)) return [];
+            return rawList.slice(0, MAX_ITEMS_PER_CHANNEL);
+        }
+
+        function renderChannelGroup(containerId, channels, typeLabel) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = channels.map(ch => {
+                const entries = extractChannelEntries(loadedFeedData, ch);
+                const cardsHtml = entries.length > 0
+                    ? entries.map(item => {
+                        const title = escapeHtml(item.title || item.threadTitle || `${ch.label} Entry`);
+                        const description = escapeHtml(item.description || item.summary || item.content || '');
+                        const meta = escapeHtml(item.timestamp || item.author || ch.label);
+                        const fieldsHtml = Array.isArray(item.fields) && item.fields.length > 0
+                            ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-chp-border/70">${
+                                item.fields.slice(0, 6).map(f => `
+                                    <div class="rounded-lg bg-chp-surface/90 px-3 py-2 border border-chp-border/60">
+                                        <span class="block text-[11px] font-bold uppercase tracking-wider text-emerald-300">${escapeHtml(f.name || '')}</span>
+                                        <span class="block text-xs text-slate-100 mt-0.5 break-words">${escapeHtml(f.value || '')}</span>
+                                    </div>
+                                `).join('')
+                            }</div>`
+                            : '';
+
+                        return `
+                            <article class="rounded-2xl bg-chp-card border border-emerald-500/35 p-5 shadow-lg space-y-3">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-tactical text-lg font-bold text-white uppercase tracking-wide">${title}</h4>
+                                    <span class="text-[11px] font-semibold text-red-300 shrink-0">${meta}</span>
+                                </div>
+                                ${description ? `<p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${description}</p>` : ''}
+                                ${fieldsHtml}
+                            </article>
+                        `;
+                    }).join('')
+                    : Array.from({ length: MAX_ITEMS_PER_CHANNEL }, (_, idx) => `
+                        <article class="rounded-2xl bg-chp-card/80 border border-chp-border p-5 shadow-md space-y-2">
+                            <div class="flex items-center justify-between gap-2 text-xs">
+                                <span class="font-bold uppercase tracking-wider text-emerald-300">${typeLabel} Slot #${idx + 1}</span>
+                                <span class="text-slate-400">ID: ${ch.channelId}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Awaiting live feed data from <strong>${ch.label}</strong>. Connect <code class="text-red-200">${MDT_FEED_URL}</code> to display the 3 most recent items here.
+                            </p>
+                        </article>
+                    `).join('');
+
+                return `
+                    <div class="rounded-2xl bg-chp-surface border border-red-500/40 p-5 sm:p-6 shadow-xl space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-chp-border pb-3.5">
+                            <div class="min-w-0">
+                                <h3 class="font-tactical text-xl sm:text-2xl font-bold text-white uppercase tracking-wide">${ch.label}</h3>
+                                <p class="text-xs text-slate-400 break-all">Channel ID: <span class="text-emerald-300">${ch.channelId}</span> • Max 3 shown</p>
+                            </div>
+                            <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-chp-card hover:bg-emerald-900/70 text-red-200 hover:text-white border border-red-500/40 text-xs font-semibold whitespace-nowrap shrink-0 transition self-start sm:self-auto">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                <span>Open in Discord</span>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAllMdtSections() {
+            renderChannelGroup('mdt-embed-channels', embedChannels, 'Embed');
+            renderChannelGroup('mdt-forum-channels', forumChannels, 'Forum');
+        }
+
+        async function loadMdtFeed() {
+            try {
+                const res = await fetch(MDT_FEED_URL, { cache: 'no-store' });
+                if (!res.ok) return;
+                loadedFeedData = await res.json();
+                if (!document.getElementById('mdt-dashboard').classList.contains('hidden')) {
+                    renderAllMdtSections();
+                    lucide.createIcons();
+                }
+            } catch (_) {
+                // Keep placeholder slots when feed JSON is not present yet
+            }
+        }
+
+        function initSnowflakes() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const layer = document.getElementById('snow-layer');
+            if (!layer) return;
+            const count = 24;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = `${(i * 4.2) % 100}%`;
+                flake.style.fontSize = `${10 + (i % 4) * 4}px`;
+                flake.style.animationDuration = `${8 + (i % 7) * 2}s`;
+                flake.style.animationDelay = `${-((i * 1.3) % 10)}s`;
+                layer.appendChild(flake);
+            }
+        }
+
+        initSnowflakes();
+        loadMdtFeed();
+        let initiallyUnlocked = false;
+        try {
+            initiallyUnlocked = sessionStorage.getItem(MDT_UNLOCK_STORAGE_KEY) === '1';
+        } catch (_) {}
+        setMdtUnlocked(initiallyUnlocked);
+        lucide.createIcons();
+    </script>
+</body>
+</html>
